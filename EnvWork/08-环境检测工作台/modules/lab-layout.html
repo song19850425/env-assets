@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环境监测实验室完整平面图 · 洁污流转</title>
+<style>
+:root{
+  --paper:#F6F4EF; --room:#FCFAF5; --corr:#E9E5DA; --ink:#15181A; --ink2:#3E464B; --ink3:#7C848A;
+  --rule:#CFCCC1; --seal:#B7342C; --blue:#2E5C8A; --green:#2F6B45; --red:#A83B31; --deep:#1C3B44;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header{border-bottom:2px solid var(--ink);margin-top:34px;padding-bottom:12px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--seal)}
+h1{font-family:var(--serif);font-size:33px;margin:8px 0 4px;line-height:1.3}
+.sub{font-size:13px;color:var(--ink3);max-width:840px}
+h2{font-family:var(--serif);font-size:21px;margin:32px 0 8px}
+h2 span{font-size:11px;letter-spacing:.16em;color:var(--seal);display:block;font-family:var(--sans);margin-bottom:4px}
+.plan{border:1px solid var(--rule);background:var(--paper);padding:6px;margin-top:10px;overflow-x:auto}
+.plan svg{display:block;width:100%;min-width:920px;height:auto}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink2)}
+.legend div{display:flex;align-items:center;gap:7px}
+.sw{width:24px;height:3px;display:inline-block}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--seal);color:var(--seal);font-size:9px;display:flex;align-items:center;justify-content:center}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:#fff;margin-top:16px}
+.notes > div{padding:16px 18px;border-right:1px solid var(--rule)}
+.notes > div:last-child{border-right:0}
+.notes i{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--seal)}
+.notes h3{font-family:var(--serif);font-size:16px;margin:6px 0 6px}
+.notes p{margin:0;font-size:12.5px;color:var(--ink2)}
+.iso{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.iso th,.iso td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:left;vertical-align:top}
+.iso th{font-size:11px;letter-spacing:.1em;background:#EFECE4;font-weight:600}
+.iso td:first-child{width:42px;font-family:var(--serif);color:var(--seal);font-weight:700}
+.gallery{display:flex;gap:12px;overflow-x:auto;padding:10px 2px 14px;margin-top:8px;border-top:1px solid var(--rule)}
+.gallery figure{margin:0;flex:none;width:178px}
+.gallery img{width:178px;display:block;border:1px solid var(--rule);background:#fff}
+.gallery figcaption{font-size:10.5px;color:var(--ink3);margin-top:5px;line-height:1.5}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:4px}
+footer{margin:40px 0 56px;border-top:1px dashed var(--rule);padding-top:12px;font-size:11.5px;color:var(--ink3);display:flex;gap:18px;flex-wrap:wrap}
+footer span:last-child{margin-left:auto}
+@media (max-width:820px){
+  h1{font-size:26px}
+  .notes{grid-template-columns:1fr}
+  .notes > div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media print{.wrap{max-width:none}.plan{overflow:visible}.gallery{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">环境监测实验室 · 平面与流转</div>
+  <h1>一张完整的实验室平面图</h1>
+  <p class="sub">把收样、保存、制备、前处理、分析、留样、辅料、清洗、回收、废物十个环节排进同一张图，三条物流线互不交叉。按评审补充要求的空间独立与防交叉污染条款整理，属示意布局，非施工图。</p>
+</header>
+
+<h2><span>示意 · 非比例</span>平面布局与三条物流线</h2>
+
+<div class="plan">
+<svg viewBox="0 0 1120 660" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#3E464B"/>
+    </marker>
+    <marker id="arwb" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#2E5C8A"/>
+    </marker>
+    <marker id="arwg" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#2F6B45"/>
+    </marker>
+    <marker id="arwr" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#A83B31"/>
+    </marker>
+  </defs>
+
+  <rect x="26" y="26" width="1068" height="612" fill="none" stroke="#3E464B" stroke-width="1.2"/>
+
+  <!-- ===== 顶部房间带 ===== -->
+  <rect x="70" y="78" width="128" height="118" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="134" y="122" text-anchor="middle" font-size="13.5" font-weight="600">收样验收</text>
+  <text x="134" y="142" text-anchor="middle" font-size="9.5" fill="#7C848A">核验 · 登记 · 交接</text>
+  <text x="134" y="160" text-anchor="middle" font-size="9.5" fill="#7C848A">异常样品隔离柜</text>
+  <text x="134" y="178" text-anchor="middle" font-size="9.5" fill="#7C848A">外包装 / 核验 / 登记</text>
+
+  <rect x="198" y="78" width="132" height="118" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="264" y="122" text-anchor="middle" font-size="13.5" font-weight="600">样品保存</text>
+  <text x="264" y="142" text-anchor="middle" font-size="9.5" fill="#7C848A">常规水 / 土壤沉积物</text>
+  <text x="264" y="160" text-anchor="middle" font-size="9.5" fill="#7C848A">固废高污染 / VOC 低背景</text>
+  <text x="264" y="178" text-anchor="middle" font-size="9.5" fill="#7C848A">四柜分区 · 温控点</text>
+
+  <rect x="330" y="78" width="130" height="118" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="395" y="122" text-anchor="middle" font-size="13.5" font-weight="600">固体制备</text>
+  <text x="395" y="142" text-anchor="middle" font-size="9.5" fill="#7C848A">摊样 · 研磨 · 筛分 · 缩分</text>
+  <text x="395" y="160" text-anchor="middle" font-size="9.5" fill="#7C848A">局部集尘 · 尘排独立</text>
+  <text x="395" y="178" text-anchor="middle" font-size="9.5" fill="#7C848A">VOC 原样不进入</text>
+
+  <rect x="460" y="78" width="130" height="118" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="525" y="122" text-anchor="middle" font-size="13.5" font-weight="600">无机前处理</text>
+  <text x="525" y="142" text-anchor="middle" font-size="9.5" fill="#7C848A">加酸 · 消解 · 定容 · 冷却</text>
+  <text x="525" y="160" text-anchor="middle" font-size="9.5" fill="#7C848A">酸雾独立排风</text>
+  <text x="525" y="178" text-anchor="middle" font-size="9.5" fill="#7C848A">与制样室实体墙分隔</text>
+
+  <rect x="590" y="78" width="170" height="118" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="675" y="118" text-anchor="middle" font-size="13.5" font-weight="600">有机前处理</text>
+  <text x="675" y="137" text-anchor="middle" font-size="9.5" fill="#7C848A">萃取 · 浓缩 · 净化</text>
+  <text x="675" y="154" text-anchor="middle" font-size="9.5" fill="#7C848A">内设 VOC 专线（低背景）</text>
+  <text x="675" y="172" text-anchor="middle" font-size="9.5" fill="#A83B31">高浓度标液、溶剂不得入内</text>
+  <text x="675" y="189" text-anchor="middle" font-size="9.5" fill="#A83B31">整层密闭 · 单线专用</text>
+
+  <!-- ===== 中央走廊 ===== -->
+  <rect x="70" y="196" width="830" height="62" fill="#E9E5DA" stroke="#3E464B"/>
+  <text x="80" y="253" font-size="10" fill="#3E464B">中央走廊（实验主通道 · 人与物受控通行）</text>
+
+  <!-- 样品线 -->
+  <path d="M108,238 L852,238" stroke="#2E5C8A" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arwb)"/>
+  <text x="108" y="231" font-size="9.5" fill="#2E5C8A">样品线（收样→保存→制备/前处理→分析→留样）</text>
+
+  <!-- 隔离点 -->
+  <g font-size="9.5">
+    <circle cx="264" cy="212" r="9" fill="#fff" stroke="#A83B31" stroke-width="1.4"/><text x="264" y="215.5" text-anchor="middle" fill="#A83B31" font-size="9">1</text>
+    <circle cx="395" cy="212" r="9" fill="#fff" stroke="#A83B31" stroke-width="1.4"/><text x="395" y="215.5" text-anchor="middle" fill="#A83B31" font-size="9">2</text>
+    <circle cx="525" cy="212" r="9" fill="#fff" stroke="#A83B31" stroke-width="1.4"/><text x="525" y="215.5" text-anchor="middle" fill="#A83B31" font-size="9">3</text>
+    <circle cx="675" cy="212" r="9" fill="#fff" stroke="#A83B31" stroke-width="1.4"/><text x="675" y="215.5" text-anchor="middle" fill="#A83B31" font-size="9">4</text>
+    <circle cx="134" cy="212" r="9" fill="#fff" stroke="#A83B31" stroke-width="1.4"/><text x="134" y="215.5" text-anchor="middle" fill="#A83B31" font-size="9">5</text>
+  </g>
+
+  <!-- ===== 下带房间 ===== -->
+  <rect x="70" y="258" width="150" height="120" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="145" y="300" text-anchor="middle" font-size="13.5" font-weight="600">常规理化</text>
+  <text x="145" y="319" text-anchor="middle" font-size="9.5" fill="#7C848A">pH · 电导 · 分光 · 滴定</text>
+  <text x="145" y="337" text-anchor="middle" font-size="9.5" fill="#7C848A">天平远离门窗与振动</text>
+  <text x="145" y="355" text-anchor="middle" font-size="9.5" fill="#7C848A">独立前处理小间</text>
+
+  <rect x="220" y="258" width="150" height="120" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="295" y="300" text-anchor="middle" font-size="13.5" font-weight="600">无机仪器</text>
+  <text x="295" y="319" text-anchor="middle" font-size="9.5" fill="#7C848A">ICP-MS · ICP-OES</text>
+  <text x="295" y="337" text-anchor="middle" font-size="9.5" fill="#7C848A">独立载气 · 冷却循环</text>
+  <text x="295" y="355" text-anchor="middle" font-size="9.5" fill="#7C848A">远离酸雾与粉尘</text>
+
+  <rect x="370" y="258" width="150" height="120" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="445" y="300" text-anchor="middle" font-size="13.5" font-weight="600">有机仪器</text>
+  <text x="445" y="319" text-anchor="middle" font-size="9.5" fill="#7C848A">GC-MS · LC-MS</text>
+  <text x="445" y="337" text-anchor="middle" font-size="9.5" fill="#7C848A">真空泵排气不排室内</text>
+  <text x="445" y="355" text-anchor="middle" font-size="9.5" fill="#7C848A">溶剂与废液分区</text>
+
+  <rect x="520" y="258" width="170" height="120" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="605" y="300" text-anchor="middle" font-size="13.5" font-weight="600">VOC 分析</text>
+  <text x="605" y="319" text-anchor="middle" font-size="9.5" fill="#7C848A">吹扫捕集 · 热脱附 · GC-MS</text>
+  <text x="605" y="337" text-anchor="middle" font-size="9.5" fill="#7C848A">低背景独立区</text>
+  <text x="605" y="355" text-anchor="middle" font-size="9.5" fill="#7C848A">与萃取室物理隔离</text>
+
+  <rect x="690" y="258" width="190" height="120" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="785" y="300" text-anchor="middle" font-size="13.5" font-weight="600">留样与备样暂存</text>
+  <text x="785" y="319" text-anchor="middle" font-size="9.5" fill="#7C848A">待检 · 在检周转 · 留样</text>
+  <text x="785" y="337" text-anchor="middle" font-size="9.5" fill="#7C848A">沿墙分区 · 领用归还链</text>
+  <text x="785" y="355" text-anchor="middle" font-size="9.5" fill="#7C848A">不与样品保存混放</text>
+
+  <!-- ===== 辅支走廊与辅翼 ===== -->
+  <rect x="900" y="78" width="50" height="460" fill="#E9E5DA" stroke="#3E464B"/>
+  
+
+  <rect x="950" y="78" width="114" height="92" fill="#F4F1E8" stroke="#3E464B"/>
+  <text x="1007" y="112" text-anchor="middle" font-size="12.5" font-weight="600">试剂库</text>
+  <text x="1007" y="130" text-anchor="middle" font-size="9" fill="#7C848A">易燃 / 氧化性</text>
+  <text x="1007" y="146" text-anchor="middle" font-size="9" fill="#7C848A">酸 / 碱 分柜</text>
+
+  <rect x="950" y="170" width="114" height="90" fill="#F4F1E8" stroke="#3E464B"/>
+  <text x="1007" y="203" text-anchor="middle" font-size="12.5" font-weight="600">标准物质</text>
+  <text x="1007" y="221" text-anchor="middle" font-size="9" fill="#7C848A">有证 / 储备液</text>
+  <text x="1007" y="237" text-anchor="middle" font-size="9" fill="#7C848A">工作液 三级分开</text>
+
+  <rect x="950" y="260" width="114" height="90" fill="#F4F1E8" stroke="#3E464B"/>
+  <text x="1007" y="293" text-anchor="middle" font-size="12.5" font-weight="600">清洗室</text>
+  <text x="1007" y="311" text-anchor="middle" font-size="9" fill="#7C848A">无机 / 有机 / 微生物</text>
+  <text x="1007" y="327" text-anchor="middle" font-size="9" fill="#7C848A">三条独立支线</text>
+
+  <rect x="950" y="350" width="114" height="90" fill="#F4F1E8" stroke="#3E464B"/>
+  <text x="1007" y="383" text-anchor="middle" font-size="12.5" font-weight="600">净耗材库</text>
+  <text x="1007" y="401" text-anchor="middle" font-size="9" fill="#7C848A">玻璃 / 塑料 / 滤膜</text>
+  <text x="1007" y="417" text-anchor="middle" font-size="9" fill="#7C848A">密闭分柜 · 合格标识</text>
+
+  <!-- 净耗材线 -->
+  <text x="800" y="116" font-size="9" fill="#2F6B45" text-anchor="end">使用点</text>
+  <path d="M950,395 L926,395 L926,125 L790,125" stroke="#2F6B45" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arwg)" fill="none"/>
+  <text x="912" y="300" text-anchor="middle" font-size="9.5" fill="#2F6B45" transform="rotate(-90 912 300)">净耗材线：验收 / 清洗 → 密闭存放 → 使用点</text>
+
+  <!-- ===== 服务支走廊 ===== -->
+  <rect x="70" y="378" width="830" height="48" fill="#E9E5DA" stroke="#3E464B"/>
+  <text x="80" y="407" font-size="10" fill="#3E464B">服务支走廊（运维与保障）</text>
+
+  <!-- 废物线 -->
+  <path d="M820,402 L424,402 L424,426" stroke="#A83B31" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arwr)" fill="none"/>
+  <text x="600" y="396" text-anchor="middle" font-size="9.5" fill="#A83B31">废物线：产生点分类收集 → 封闭转运 → 暂存 → 合规移交</text>
+
+  <!-- ===== 服务用房带 ===== -->
+  <rect x="70" y="426" width="140" height="94" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="140" y="462" text-anchor="middle" font-size="12.5" font-weight="600">现场设备回收</text>
+  <text x="140" y="480" text-anchor="middle" font-size="9" fill="#7C848A">去污 → 清洗 → 干燥</text>
+  <text x="140" y="496" text-anchor="middle" font-size="9" fill="#7C848A">单向流程 · 不返流</text>
+
+  <rect x="210" y="426" width="130" height="94" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="275" y="462" text-anchor="middle" font-size="12.5" font-weight="600">清洁设备库</text>
+  <text x="275" y="480" text-anchor="middle" font-size="9" fill="#7C848A">合格 / 待核查 / 停用</text>
+  <text x="275" y="496" text-anchor="middle" font-size="9" fill="#7C848A">出入库卡 · 使用前后核查</text>
+
+  <rect x="340" y="426" width="140" height="94" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="410" y="462" text-anchor="middle" font-size="12.5" font-weight="600">废物暂存</text>
+  <text x="410" y="480" text-anchor="middle" font-size="9" fill="#7C848A">酸性 / 含氰 / 含重金属</text>
+  <text x="410" y="496" text-anchor="middle" font-size="9" fill="#7C848A">有机溶剂 分柜 · 台账</text>
+
+  <rect x="480" y="426" width="210" height="94" fill="#FCFAF5" stroke="#3E464B"/>
+  <text x="585" y="462" text-anchor="middle" font-size="12.5" font-weight="600">办公与档案</text>
+  <text x="585" y="480" text-anchor="middle" font-size="9" fill="#7C848A">业务 · 记录 · 报告 · 档案</text>
+  <text x="585" y="496" text-anchor="middle" font-size="9" fill="#7C848A">不进实验主通道</text>
+
+  <rect x="690" y="426" width="190" height="94" fill="#F4F1E8" stroke="#3E464B"/>
+  <text x="785" y="462" text-anchor="middle" font-size="12.5" font-weight="600">危废移交</text>
+  <text x="785" y="480" text-anchor="middle" font-size="9" fill="#7C848A">持证单位 · 转运联单</text>
+  <text x="785" y="496" text-anchor="middle" font-size="9" fill="#7C848A">服务出口在此</text>
+
+  <!-- 入口 -->
+  <path d="M34,140 L70,140" stroke="#3E464B" stroke-width="1.4" marker-end="url(#arw)"/>
+  <text x="52" y="188" font-size="9" fill="#3E464B" transform="rotate(-90 52 188)">机构入口</text>
+
+  <path d="M34,470 L70,470" stroke="#3E464B" stroke-width="1.4" marker-end="url(#arw)"/>
+  <text x="52" y="506" font-size="9" fill="#3E464B" transform="rotate(-90 52 506)">服务入口</text>
+
+  <path d="M880,470 L925,470" stroke="#3E464B" stroke-width="1.4" marker-end="url(#arw)"/>
+  <text x="905" y="487" font-size="9" fill="#3E464B" text-anchor="middle">移交</text>
+
+  <!-- 图内注记 -->
+  <text x="70" y="556" font-size="11" fill="#3E464B" font-weight="600">读图三句：</text>
+  <text x="70" y="576" font-size="10.5" fill="#7C848A">① 三条线不交叉：样品线走主走廊，净耗材线走辅支走廊，废物线走服务支走廊，各自成环、各自出口。</text>
+  <text x="70" y="594" font-size="10.5" fill="#7C848A">② 五个红圈：1 高污染×低浓度样　2 粉尘×天平　3 酸雾×仪器进气　4 萃取×VOC 低背景　5 外来运输箱×洁净台区。</text>
+  <text x="70" y="612" font-size="10.5" fill="#7C848A">③ 房间是示意排布，面积、风量、换气次数与柜体材质须按方法标准和工程设计另定，不能照抄这张图施工。</text>
+
+  <text x="1080" y="628" text-anchor="end" font-size="9.5" fill="#7C848A">示意布局 · 非比例施工图 · 参考评审补充要求整理</text>
+</svg>
+</div>
+
+<div class="legend">
+  <div><span class="sw" style="background:#2E5C8A"></span>样品线（物流）</div>
+  <div><span class="sw" style="background:#2F6B45"></span>净耗材线</div>
+  <div><span class="sw" style="background:#A83B31"></span>废物线</div>
+  <div><span class="dot">1</span>隔离点（须物理隔开）</div>
+  <div><span style="color:#7C848A">浅底＝辅助功能房间</span></div>
+</div>
+
+<h2><span>五个隔离点</span>评审最爱查、也最容易犯的五处</h2>
+<table class="iso">
+  <tr><th>编号</th><th>污染源</th><th>受保护对象</th><th>怎么隔</th></tr>
+  <tr><td>1</td><td>固废、高污染样品</td><td>常规低浓度样品</td><td>不同柜、不同温控点、密闭二次容器；不得以颜色胶带代替物理分隔</td></tr>
+  <tr><td>2</td><td>土壤研磨粉尘</td><td>天平与称量</td><td>制样室尘排独立；天平间不与制备室共用风路，称量前清场</td></tr>
+  <tr><td>3</td><td>无机消解酸雾</td><td>仪器进气与器皿</td><td>酸排独立；消解与仪器分室或实体墙隔；器皿按支线专用</td></tr>
+  <tr><td>4</td><td>萃取浓缩溶剂</td><td>VOC 低背景操作</td><td>VOC 专线单独成区；高浓度标液、溶剂、清洁剂禁入低背景区</td></tr>
+  <tr><td>5</td><td>外来运输箱</td><td>洁净分析台区</td><td>收样间设独立开箱点，脏箱不进洁净台区；开箱即核验、即隔离</td></tr>
+</table>
+
+<div class="notes">
+  <div>
+    <i>用法一</i>
+    <h3>对着自己的楼排</h3>
+    <p>先把十个功能区在现有楼层里落位，再画三条线。线交叉的地方，就是要改的门、要加的隔断。</p>
+  </div>
+  <div>
+    <i>用法二</i>
+    <h3>当评审前的自查表</h3>
+    <p>逐间问一句：这间跟隔壁共用墙吗、共用风路吗、共用器皿吗。三个都"是"，基本就是必改项。</p>
+  </div>
+  <div>
+    <i>用法三</i>
+    <h3>当改造前的沟通图</h3>
+    <p>跟设计、施工、评审三方对齐时，这张图比文字快：房间边界、开门方向、流线走向一眼能对齐。</p>
+  </div>
+</div>
+
+<h2><span>你提供的原始图片</span>16 张图解截图 · 联网加载</h2>
+<p class="hint">下面原始截图仅用于核对条文与细节，需要联网加载；新画的平面图和其余内容可离线使用。</p>
+<div class="gallery">
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/WmV6iCXwsu" alt="原始图解 01"><figcaption>总体布局 · 相邻关系</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/6oPLU9PUDC" alt="原始图解 02"><figcaption>相邻关系 · 收样验收</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/5A9N61AD51" alt="原始图解 03"><figcaption>收样验收 · 样品保存</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/oiHNSlBPyp" alt="原始图解 04"><figcaption>样品保存 · 固体制备</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/1MmzWPOTeY" alt="原始图解 05"><figcaption>固体制备 · 有机前处理</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/5bI15BNNDj" alt="原始图解 06"><figcaption>有机前处理 · 仪器室</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/A47SUO9BSD" alt="原始图解 07"><figcaption>仪器室 · 试剂库</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/2SvypwR3dD" alt="原始图解 08"><figcaption>试剂库 · 标准物质</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/dOGmm9t7Yq" alt="原始图解 09"><figcaption>标准物质 · 耗材清洗</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/U76SssMgVI" alt="原始图解 10"><figcaption>耗材清洗 · 设备回收</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/ola6LBC6UN" alt="原始图解 11"><figcaption>设备回收 · 通风气源</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/RzTUWcV1cG" alt="原始图解 12"><figcaption>通风气源 · 常规理化</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/4sUV2papyj" alt="原始图解 13"><figcaption>常规理化 · 微生物</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/QXq82j5uB1" alt="原始图解 14"><figcaption>微生物 · 滤膜称量</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/hlHnzAY28P" alt="原始图解 15"><figcaption>滤膜称量 · 复查闭环</figcaption></figure>
+  <figure><img loading="lazy" onerror="this.remove()" src="https://aka.doubaocdn.com/s/7JZhS7j2o9" alt="原始图解 16"><figcaption>复查闭环 · 洁污流转</figcaption></figure>
+</div>
+
+<footer>
+  <span>平面图为按评审补充要求整理的示意布局，非比例施工图；面积、风量、换气次数、柜体材质须按方法标准与工程设计另行确定</span>
+  <span>原图出处：公众号「环保守望者」2025 年系列图解</span>
+  <span>宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</span>
+</footer>
+
+</div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

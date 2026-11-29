@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>采样一码到底：只解决标签、记录、交接这一小段</title>
+<style>
+  :root{
+    --bg:#f4f6f5;
+    --surface:#ffffff;
+    --surface-2:#eef3f1;
+    --ink:#16211f;
+    --ink-2:#3d4f4b;
+    --ink-3:#6b7d79;
+    --line:#d9e2df;
+    --teal:#0f766e;
+    --teal-dark:#0b5e57;
+    --teal-soft:#e6f2f0;
+    --amber:#b45309;
+    --amber-soft:#fef3c7;
+    --amber-line:#f59e0b;
+    --red:#b91c1c;
+    --red-soft:#fef2f2;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1514;
+      --surface:#16201e;
+      --surface-2:#1c2a27;
+      --ink:#e8efed;
+      --ink-2:#b8c8c4;
+      --ink-3:#8aa09a;
+      --line:#2a3a37;
+      --teal:#2dd4bf;
+      --teal-dark:#5eead4;
+      --teal-soft:#12302c;
+      --amber:#fbbf24;
+      --amber-soft:#2e2410;
+      --amber-line:#d97706;
+      --red:#f87171;
+      --red-soft:#2e1515;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+
+  /* ---------- header ---------- */
+  .doc-head{padding:28px 0 8px}
+  .doc-head .kicker{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;
+    color:var(--teal-dark);background:var(--teal-soft);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:14px;
+  }
+  h1{font-size:28px;line-height:1.35;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+  h1 .thin{display:block;font-size:20px;font-weight:600;color:var(--ink-2);margin-top:4px}
+  .lead{font-size:16.5px;color:var(--ink-2);margin:0 0 6px;max-width:640px}
+  .lead strong{color:var(--ink)}
+  .meta-line{font-size:13px;color:var(--ink-3);margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .one-liner{
+    margin:20px 0 4px;background:var(--surface);border:1px solid var(--line);
+    border-left:5px solid var(--teal);border-radius:10px;padding:16px 18px;
+  }
+  .one-liner p{margin:0;font-size:17px;font-weight:700;line-height:1.6}
+  .one-liner span{display:block;font-weight:400;font-size:14.5px;color:var(--ink-2);margin-top:4px}
+
+  /* ---------- toc ---------- */
+  .toc{margin:18px 0 6px}
+  .toc-title{font-size:13px;font-weight:700;color:var(--ink-3);margin:0 0 8px}
+  .toc-list{display:flex;flex-wrap:wrap;gap:8px}
+  .toc-list a{
+    display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;
+  }
+  .toc-list a b{color:var(--teal);margin-right:5px;font-weight:800}
+
+  /* ---------- sections ---------- */
+  section{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px 20px;margin-top:18px;
+  }
+  .sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .sec-num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    background:var(--teal);color:#fff;font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  @media (prefers-color-scheme: dark){ .sec-num{color:#06231f} }
+  h2{font-size:20px;line-height:1.4;margin:0;font-weight:800}
+  .sec-sub{font-size:14px;color:var(--ink-3);margin:2px 0 0}
+  section p{margin:8px 0;color:var(--ink-2)}
+  section p strong, section li strong{color:var(--ink)}
+  ul.tight{margin:8px 0;padding-left:20px;color:var(--ink-2)}
+  ul.tight li{margin:6px 0}
+  ul.tight li::marker{color:var(--teal)}
+
+  .pain-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  @media(min-width:560px){.pain-grid{grid-template-columns:1fr 1fr 1fr}}
+  .pain{
+    background:var(--red-soft);border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+  }
+  .pain b{display:block;font-size:15px;margin-bottom:2px}
+  .pain span{font-size:13.5px;color:var(--ink-2);line-height:1.6;display:block}
+
+  /* flow */
+  .flow{display:flex;flex-direction:column;gap:0;margin-top:14px}
+  .step{display:flex;gap:12px;position:relative;padding-bottom:18px}
+  .step:last-child{padding-bottom:2px}
+  .step::before{
+    content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:var(--line);
+  }
+  .step:last-child::before{display:none}
+  .step-dot{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;z-index:1;
+    background:var(--teal-soft);border:2px solid var(--teal);color:var(--teal-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  }
+  .step-body{flex:1;background:var(--surface-2);border-radius:10px;padding:11px 14px}
+  .step-body b{font-size:15.5px}
+  .step-body .who{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);display:inline-block;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+  .step-body p{margin:3px 0 0;font-size:14px}
+  .step.out .step-dot{background:var(--surface);border-color:var(--ink-3);color:var(--ink-3)}
+  .step.out .step-body{background:transparent;border:1px dashed var(--line)}
+
+  /* code chain */
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+  .chain .node{
+    background:var(--teal-soft);border:1px solid var(--line);border-radius:8px;
+    padding:7px 11px;font-size:14px;font-weight:700;color:var(--ink);
+  }
+  .chain .arr{color:var(--ink-3);font-weight:700}
+
+  /* two col do/don't */
+  .cols{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:560px){.cols{grid-template-columns:1fr 1fr}}
+  .col{border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+  .col.do{background:var(--teal-soft)}
+  .col.dont{background:var(--surface-2)}
+  .col h3{margin:0 0 8px;font-size:15px}
+  .col ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+  .col li{margin:5px 0}
+
+  /* role table -> cards on mobile */
+  .roles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  @media(min-width:560px){.roles{grid-template-columns:1fr 1fr}}
+  .role{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--surface)}
+  .role h3{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.badge{color:#06231f}}
+  .badge.later{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+  .role p{margin:0;font-size:14px}
+
+  .callout{
+    margin-top:14px;border-radius:10px;padding:13px 16px;font-size:14.5px;line-height:1.7;
+    background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--ink);
+  }
+  .callout b{color:var(--amber)}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(min-width:560px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:var(--surface-2);border-radius:10px;padding:14px 12px;text-align:center}
+  .metric b{display:block;font-size:15px;line-height:1.45}
+  .metric span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+
+  .ext-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+  @media(min-width:560px){.ext-grid{grid-template-columns:1fr 1fr 1fr}}
+  .ext{border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+  .ext b{font-size:15px}
+  .ext p{margin:2px 0 0;font-size:13.5px}
+
+  footer{margin-top:26px;padding:18px 4px 0;border-top:1px solid var(--line);color:var(--ink-3);font-size:13.5px;line-height:1.7}
+  footer strong{color:var(--ink-2)}
+
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .toc{display:none}
+    section{break-inside:avoid;border-color:#ccc;box-shadow:none}
+    .one-liner{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 头部 ================= -->
+  <header class="doc-head">
+    <span class="kicker">总结文档 · 采样环节小工具</span>
+    <h1>采样一码到底
+      <span class="thin">只解决标签、记录、交接这一小段</span>
+    </h1>
+    <p class="lead">这不是要再做一套大系统。出发点很简单：采样链条很长，先不碰全程，<strong>只把最容易出错的一小段——瓶签、记录、交接单对不上——先解决掉。</strong></p>
+    <div class="meta-line">
+      <span>适用范围：备料 → 采样 → 封箱 → 接收</span>
+      <span>不包含：检测数据、报告、LIMS</span>
+    </div>
+    <div class="one-liner">
+      <p>一句话记住它：一个样品，一个码，从贴上瓶子到实验室接收，中间不换码、不手抄、不对第二遍账。
+        <span>瓶子上是什么码，装箱单、交接单、流转单上就是什么码。三张单和一瓶样，永远能对上。</span>
+      </p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <p class="toc-title">本文目录</p>
+    <div class="toc-list">
+      <a href="#s1"><b>一</b>最初痛点</a>
+      <a href="#s2"><b>二</b>最小方案</a>
+      <a href="#s3"><b>三</b>最小流程</a>
+      <a href="#s4"><b>四</b>防错手段</a>
+      <a href="#s5"><b>五</b>人员分工</a>
+      <a href="#s6"><b>六</b>边界</a>
+      <a href="#s7"><b>七</b>RFID 定位</a>
+      <a href="#s8"><b>八</b>后续查漏</a>
+      <a href="#s9"><b>九</b>验证指标</a>
+    </div>
+  </nav>
+
+  <!-- ================= 一 ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="sec-num">一</div>
+      <div>
+        <h2>最初痛点：三样东西对不上</h2>
+        <p class="sec-sub">瓶签、现场记录、交接单，各写各的</p>
+      </div>
+    </div>
+    <p>采样现场最常见的麻烦，不是技术难题，是<strong>对不上</strong>：瓶子上贴的编号、采样员手写的记录、交接时填的单子，三处只要有一处写错、写漏、写得看不清，后面就全乱。</p>
+    <div class="pain-grid">
+      <div class="pain"><b>错瓶</b><span>编号抄错或贴错，样品张冠李戴，查出来整批都要复核。</span></div>
+      <div class="pain"><b>漏瓶</b><span>少装一瓶、少记一瓶，回到实验室才发现，来回折腾。</span></div>
+      <div class="pain"><b>收样返工</b><span>收样时对不上数，只能打电话回问、翻记录、重新核对，耽误后面检测。</span></div>
+    </div>
+    <p>根子就一个：<strong>同一个样品，在不同环节被人工重复登记了好几次</strong>，每登记一次，就多一次出错机会。一码到底要砍掉的，就是这些重复登记。</p>
+  </section>
+
+  <!-- ================= 二 ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="sec-num">二</div>
+      <div>
+        <h2>最小解决方案：一码到底</h2>
+        <p class="sec-sub">编号只生成一次，后面全靠扫码带过去</p>
+      </div>
+    </div>
+    <p>做法只有一步是新的：<strong>样品信息在实验室先确认好，再统一生成。</strong>信息确认后，系统一次生成五样东西，它们共用同一个编号：</p>
+    <div class="chain">
+      <span class="node">唯一二维码</span><span class="arr">→</span>
+      <span class="node">瓶身信息卡</span><span class="arr">→</span>
+      <span class="node">装箱单</span><span class="arr">→</span>
+      <span class="node">交接单</span><span class="arr">→</span>
+      <span class="node">流转单</span>
+    </div>
+    <ul class="tight">
+      <li><strong>唯一二维码</strong>：贴在瓶身上，是这个样品一辈子的身份证。</li>
+      <li><strong>瓶身信息卡</strong>：和二维码一起打印，写清点位、项目、保存要求，人眼也能看。</li>
+      <li><strong>装箱单 / 交接单 / 流转单</strong>：不再手填编号，全部由同一批码自动生成，谁接手扫一下就接上。</li>
+    </ul>
+    <p>从采样到接收，<strong>不换码、不重编、不手抄</strong>。现场和实验室认的都是这一个码，自然就对得上。</p>
+  </section>
+
+  <!-- ================= 三 ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="sec-num">三</div>
+      <div>
+        <h2>最小流程：四步走完</h2>
+        <p class="sec-sub">只到“接收”为止，后面不归这个工具管</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-body">
+          <b>备料贴签装箱</b><span class="who">样品管理员</span>
+          <p>在实验室把瓶子、标签、保存剂按任务配齐，贴好二维码，装进批次箱。采样员不用自己找瓶、写标签。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">2</div>
+        <div class="step-body">
+          <b>领料 · 现场采样 · 封箱</b><span class="who">采样组</span>
+          <p>整箱领走，到现场逐瓶采样、逐瓶扫码确认，采完当场封箱。封箱前系统对账，数量不对封不了。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">3</div>
+        <div class="step-body">
+          <b>回实验室扫码接收</b><span class="who">样品管理员</span>
+          <p>扫批次箱码整箱接收，再逐瓶核对状态：正常入库，有异常的单独标出处理，不靠人工翻单子。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot">4</div>
+        <div class="step-body">
+          <b>交给后续检测</b><span class="who">交接完成</span>
+          <p>接收无误后，样品按原码流转给检测环节。到这一步，这个小工具的活就干完了。</p>
+        </div>
+      </div>
+      <div class="step out">
+        <div class="step-dot">—</div>
+        <div class="step-body">
+          <b>检测、出数据、出报告</b>
+          <p>属于检测系统 / LIMS 的范围，不在本工具内，本流程到此为止。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 四 ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <div class="sec-num">四</div>
+      <div>
+        <h2>防错手段：让错不好犯</h2>
+        <p class="sec-sub">不靠人仔细，靠规则拦住</p>
+      </div>
+    </div>
+    <ul class="tight">
+      <li><strong>唯一编号</strong>：一个样品只有一个编号，全程不变，杜绝一物多号、对不上账。</li>
+      <li><strong>校验码</strong>：编号里带校验位，手输或扫错一位，系统当场报错，不会悄悄通过。</li>
+      <li><strong>批次箱码</strong>：一箱一个码，箱和箱里的瓶子自动关联。领料、封箱、接收都先扫箱码，整箱核对，不用逐瓶点数。</li>
+      <li><strong>封箱前四数对账</strong>：应采数、实采数、装箱数、扫码确认数，四个数一致才能封箱；差一个，系统不让封。</li>
+      <li><strong>异常作废重发</strong>：标签破损、贴错、瓶子污染，不许涂改凑合——原码作废，重新生成新码，并留下作废记录。</li>
+      <li><strong>禁止手改编号</strong>：任何人不能在系统里手动修改编号。改编号等于换身份，这是错瓶最大的来源，直接从规则上堵死。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 五 ================= -->
+  <section id="s5">
+    <div class="sec-head">
+      <div class="sec-num">五</div>
+      <div>
+        <h2>人员分工：各管一段</h2>
+        <p class="sec-sub">完整分工是四类人，第一版先落地前两段交接</p>
+      </div>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <h3>样品管理员 <span class="badge">第一版落地</span></h3>
+        <p>管样品全程流转：备料、贴签、装箱；样品回来后扫码接收、核对异常、分样。是这条链的“管家”。</p>
+      </div>
+      <div class="role">
+        <h3>采样组 <span class="badge">第一版落地</span></h3>
+        <p>只管现场：领料、采样、逐瓶确认、封箱、运回交接。最好两人配合，一人采样、一人核对记录。</p>
+      </div>
+      <div class="role">
+        <h3>检测人员 <span class="badge later">分工明确即可</span></h3>
+        <p>只负责检测，不再被收样、分样打断。接到的就是已接收、已分好的样品。</p>
+      </div>
+      <div class="role">
+        <h3>复核 / 质量负责人 <span class="badge later">分工明确即可</span></h3>
+        <p>不参与日常流转，只处理例外：异常样品能不能放行、要不要重采重测，由他拍板。</p>
+      </div>
+    </div>
+    <div class="callout">
+      <b>第一版的范围说清楚：</b>先只把「样品管理员备料 → 采样组采样封箱 → 样品管理员接收」这两段交接跑通。检测和质量复核的分工先定下来，但不在第一版里做系统功能。
+    </div>
+  </section>
+
+  <!-- ================= 六 ================= -->
+  <section id="s6">
+    <div class="sec-head">
+      <div class="sec-num">六</div>
+      <div>
+        <h2>边界：不做 LIMS</h2>
+        <p class="sec-sub">再往外扩就是 LIMS，所以边界要卡死</p>
+      </div>
+    </div>
+    <p>这个工具一旦开始管检测数据、管报告、管仪器，就会膨胀成一套 LIMS——那是另一个量级的项目。所以从第一天就把边界写死：</p>
+    <div class="cols">
+      <div class="col do">
+        <h3>✓ 只做这些</h3>
+        <ul>
+          <li>样品编号与二维码生成</li>
+          <li>瓶签、装箱单、交接单、流转单</li>
+          <li>领料、采样确认、封箱对账</li>
+          <li>扫码接收与异常标记</li>
+          <li>交接记录留痕（谁、何时、什么状态）</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h3>✕ 明确不做</h3>
+        <ul>
+          <li>检测数据录入与计算</li>
+          <li>报告编制与审核签发</li>
+          <li>仪器设备管理</li>
+          <li>试剂、标准品管理</li>
+          <li>质量体系文件与评审管理</li>
+        </ul>
+      </div>
+    </div>
+    <p>以后实验室真上了 LIMS，这个工具也不白做：<strong>样品编号和交接记录可以导出，交给 LIMS 接续使用</strong>，前面的扫码交接习惯不用推倒重来。</p>
+  </section>
+
+  <!-- ================= 七 ================= -->
+  <section id="s7">
+    <div class="sec-head">
+      <div class="sec-num">七</div>
+      <div>
+        <h2>RFID 定位：增强项，不是必需品</h2>
+        <p class="sec-sub">二维码管单瓶，RFID 管整箱和设备</p>
+      </div>
+    </div>
+    <ul class="tight">
+      <li><strong>样品瓶：先用二维码。</strong>瓶子是一次性耗材，数量大、成本敏感，二维码打印便宜、手机就能扫，完全够用。逐瓶上 RFID 不划算。</li>
+      <li><strong>批次箱、周转箱：后续可上 RFID。</strong>整箱经过时一次读完，不用逐瓶扫，交接和盘点更快。</li>
+      <li><strong>外采设备：最适合 RFID。</strong>采样泵、流量计这类设备反复使用、价值高，贴一次用很久；出库、归还整批一扫，还能顺带拦住检定过期的设备。</li>
+      <li><strong>采样室 RFID 出入记录：是设想中的增强。</strong>在采样室门口装固定读写设备，物料和设备进出自动记时间，再和领用人绑定——可行，但<strong>不是第一版必需</strong>，等二维码流程跑顺、量大到值得时再加。</li>
+    </ul>
+    <p>一句话：<strong>一码到底的“码”不变，只是以后多一种读取方式。</strong>先二维码，后 RFID，顺序不能反。</p>
+  </section>
+
+  <!-- ================= 八 ================= -->
+  <section id="s8">
+    <div class="sec-head">
+      <div class="sec-num">八</div>
+      <div>
+        <h2>人机料法环测查漏：先记下，不做</h2>
+        <p class="sec-sub">这是后续扩展清单，不纳入第一版</p>
+      </div>
+    </div>
+    <p>之前讨论时按“人机料法环测”查过一遍，确实还有不少可以管的点。但它们都属于把工具往大系统推的方向，<strong>第一版一律不做，只列在这里备查</strong>：</p>
+    <div class="ext-grid">
+      <div class="ext"><b>人</b><p>替补人员、岗位授权、培训确认——谁请假谁顶上，系统里先不管。</p></div>
+      <div class="ext"><b>机</b><p>设备检定/校准到期拦截、扫码失败补扫、离线记录——后续可加。</p></div>
+      <div class="ext"><b>料</b><p>瓶子、保存剂、试剂的批次与有效期管理——属于物料管理，不在第一版。</p></div>
+      <div class="ext"><b>法</b><p>点位变更、项目增减、超时送检的审批规则——先靠线下制度，系统后补。</p></div>
+      <div class="ext"><b>环</b><p>现场天气、运输冷链、储存温度记录——影响样品有效性，后续再接。</p></div>
+      <div class="ext"><b>测</b><p>质控判定、复测规则、报告复核——这是检测与 LIMS 的地盘，明确不碰。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 九 ================= -->
+  <section id="s9">
+    <div class="sec-head">
+      <div class="sec-num">九</div>
+      <div>
+        <h2>验证指标：怎么知道有没有用</h2>
+        <p class="sec-sub">先试点，再看四个数</p>
+      </div>
+    </div>
+    <p>不用讲感觉，先选一个采样组、一个样品类型试点两周，对比上线前后的四个数：</p>
+    <div class="metrics">
+      <div class="metric"><b>错瓶 / 漏瓶次数</b><span>试点期间发生的错瓶、漏瓶事件数，目标是明显下降直至归零</span></div>
+      <div class="metric"><b>交接返工次数</b><span>因对不上账被打回、重新核对的交接次数</span></div>
+      <div class="metric"><b>封箱对账时间</b><span>现场封箱前核对一箱样品平均花多少分钟</span></div>
+      <div class="metric"><b>收样核对时间</b><span>实验室接收一箱样品、核对无误平均花多少分钟</span></div>
+    </div>
+    <p>四个数里只要<strong>错漏明显减少、两个时间明显缩短</strong>，这一小段就算解决，就可以考虑扩到更多采样组；如果没改善，先查流程哪里没跑顺，而不是急着加功能、扩范围。</p>
+  </section>
+
+  <footer>
+    <strong>总结一句：</strong>采样一码到底，就是把“编号只生成一次”这一件事做扎实——瓶签、记录、交接单共用一个码，错瓶、漏瓶、返工自然就少了。它是一个小工具，不是一套系统；边界守住，才做得完、用得起来。
+  </footer>
+
+</div>
+<style>
+.env-contact-card{margin:24px auto 0;max-width:780px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);background:var(--surface);color:var(--ink-2);font:13px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:4px;color:var(--teal);font-size:14px}
+.env-contact-card a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:5px;color:var(--ink-3);font-size:11px}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f766e;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b5e57}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f766e;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

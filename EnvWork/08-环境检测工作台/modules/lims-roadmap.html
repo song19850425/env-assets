@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自研环境检测 LIMS 技术路线图（2026-11-06）</title>
+<meta name="description" content="面向环境检测 LIMS 自研产品线的技术路线图：定位与差异化、目标客户与商业模式、标准条款→受控规则→回归断言三层资产引擎、技术架构与选型、五阶段分期路线与验收判据、合规补齐优先级、风险对策与未核实清单。">
+<style>
+:root{
+  --ink:#1b1f24; --muted:#5b6472; --line:#d9dee6; --soft:#f5f7fa; --soft2:#eef2f6;
+  --accent:#0b6b6b; --accent-soft:#e3f1f1; --ok:#15803d; --warn:#b45309; --bad:#b3261e; --info:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ color:var(--ink);background:#fff;line-height:1.75;font-size:15px;}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 22px 80px}
+header.doc{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:22px}
+header.doc h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+header.doc .sub{color:var(--muted);font-size:14px}
+header.doc .meta{margin-top:10px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+header.doc .meta span{white-space:nowrap}
+h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+h3{font-size:16px;margin:24px 0 8px;color:#123}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--accent)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+a{color:var(--info);text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:13px;background:var(--soft);padding:1px 4px;border-radius:3px}
+pre{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6}
+pre code{background:none;padding:0;font-size:12.5px}
+nav.toc{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-bottom:26px}
+nav.toc ol{margin:4px 0 0 20px;columns:2;column-gap:26px}
+nav.toc li{margin:3px 0;font-size:13.5px}
+nav.toc a{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft2);font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfd}
+table.tight{font-size:12.8px}
+table.tight th,table.tight td{padding:6px 7px}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.b-p0{background:#fde8e6;color:#9a1b12;border-color:#f3c3bd}
+.b-p1{background:#fdf0dd;color:#8a4b08;border-color:#f0d5ac}
+.b-p2{background:#e8eefb;color:#1a3fa8;border-color:#c6d4f2}
+.b-ok{background:#e6f5ec;color:#14622f;border-color:#c2e5cf}
+.b-warn{background:#fdf0dd;color:#8a4b08;border-color:#f0d5ac}
+.b-bad{background:#fde8e6;color:#9a1b12;border-color:#f3c3bd}
+.b-mut{background:#eef1f5;color:#4a5464;border-color:#dde3ea}
+.card{border:1px solid var(--line);border-left:4px solid var(--accent);background:#fcfdfd;border-radius:4px;padding:12px 16px;margin:12px 0}
+.card.warn{border-left-color:var(--warn);background:#fffdf8}
+.card.bad{border-left-color:var(--bad);background:#fffafa}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi div{flex:1 1 210px;border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:var(--soft)}
+.kpi b{display:block;font-size:17px;color:var(--accent);margin-bottom:2px}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.figure{margin:16px 0;border:1px solid var(--line);border-radius:5px;padding:10px;background:#fcfdfe;overflow-x:auto}
+.figure figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+.tag-src{font-size:12px;color:var(--muted)}
+.unverified{color:#8a4b08;font-weight:600}
+.legend{font-size:12.5px;color:var(--muted);margin:6px 0 12px}
+footer.doc{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){
+ nav.toc ol{columns:1}
+ .wrap{padding:18px 14px 60px}
+ header.doc h1{font-size:21px}
+ table{font-size:12.6px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{font-size:10.5pt;line-height:1.55}
+ .wrap{max-width:none;padding:0}
+ nav.toc{page-break-after:always}
+ h2{page-break-after:avoid;page-break-before:auto}
+ h3,h4{page-break-after:avoid}
+ table{page-break-inside:auto;font-size:9pt}
+ tr{page-break-inside:avoid}
+ .figure{page-break-inside:avoid}
+ a{color:#000;text-decoration:none}
+ pre{page-break-inside:avoid}
+ header.doc h1{font-size:19pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+<h1>自研环境检测 LIMS 技术路线图</h1>
+<div class="sub">把评审现场的不符合场景，编译成可回归的合规断言引擎</div>
+<div class="meta">
+<span>编制日期：2026-11-06</span>
+<span>适用对象：自研环境检测 LIMS 产品线（env-assets / EnvLab / greylight-lab / 扩项模块 / 环境采样 App）</span>
+<span>版本：v1.0</span>
+<span>证据口径：逐条标注来源与核实状态，未核实项单列</span>
+</div>
+</header>
+
+<nav class="toc">
+<strong>目录</strong>
+<ol>
+<li><a href="#s0">摘要与核心判断</a></li>
+<li><a href="#s1">定位与差异化主张（含不做什么）</a></li>
+<li><a href="#s2">目标客户画像与商业模式</a></li>
+<li><a href="#s3">三层资产引擎：标准条款 → 受控规则 → 回归断言</a></li>
+<li><a href="#s4">技术架构：分层、数据模型与选型</a></li>
+<li><a href="#s5">模块分期路线（S0–S4）</a></li>
+<li><a href="#s6">合规能力补齐优先级（P0/P1/P2）</a></li>
+<li><a href="#s7">与现有资产的对接</a></li>
+<li><a href="#s8">风险与对策</a></li>
+<li><a href="#s9">未核实与待补清单</a></li>
+<li><a href="#s10">参考来源清单</a></li>
+<li><a href="#s11">立刻动手的三件事</a></li>
+</ol>
+</nav>
+
+<h2 id="s0">一、摘要与核心判断</h2>
+
+<p>这份路线图不回答"要不要做 LIMS"，而是回答一个更窄也更要命的问题：<strong>凭什么这个自研产品能挤进已经有 8 家可核自研厂商、还有大量集成贴牌中标主体的市场</strong>。答案不是功能表更全，而是把"合规"做成产品里唯一不可被廉价复制的资产。</p>
+
+<div class="kpi">
+<div><b>第十七条</b><span>《补充要求（2025）》唯一的信息管理系统专条：直接采集优先、无法直采须可追溯、定期备份、变更先批准再实施、操作手册与电子表格受控、外部运维须监督评价（来源：生态环境部官网 PDF 原文）</span></div>
+<div><b>空白</b><span>已核的国内 8 家自研厂商公开矩阵中，"条款→规则→断言"、报告赋码、监管平台上传三列整列空白（来源：前轮《国内LIMS软件横向对比.html》）</span></div>
+<div><b>40–80 万</b><span>已核公开价格带中唯一没有产品形态的预算档，是自研产品线可直接切入的位置</span></div>
+<div><b>指导书</b><span>《生态环境监测机构信息管理系统现场评审指导书》已确认为条文释义附件2（2026-04-20 印发），存在性不再是未知</span></div>
+</div>
+
+<h3>1.1 六条核心判断</h3>
+<ol>
+<li><strong>定位不是"又一套 LIMS"，而是"环境检测合规证据链操作系统"。</strong>通用 LIMS 的功能清单（委托、样品、报告）在 8 家厂商那里已经是标配，任何新进入者都拼不过项目制集成商的成本。真正稀缺的是把评审条款编译成机器可判定的规则，并在业务动作发生的当下拦截缺陷、留痕证据。</li>
+<li><strong>环境检测侧的合规压力来自国内行政文件，不来自国际标准。</strong>真正生效的是《补充要求（2025）》（2026-01-01 施行）、《生态环境监测条例》、CNAS-CL01:2018 第 7.11 条和 RB/T 系列行业标准。这决定了产品必须按"国内评审现场逻辑"设计，而不是照搬欧盟 GMP 的合规工程范式。</li>
+<li><strong>最有价值的规则源是《补充要求（2025）》第十七至第二十二条这六条。</strong>它们覆盖了信息管理系统、采样、样品流转、质控、报告、归档六个环节，且每条都能直接翻成字段级或流程级断言。第七条（评审现场评审指导书，附件2）补齐了"现场怎么查"的判定细节。</li>
+<li><strong>产品形态应是"模块化单体 + 独立规则引擎进程"，不是微服务。</strong>1–3 人团队要同时维护信创适配、离线采样端、监管对接，微服务的运维与部署成本会直接压垮毛利。规则引擎独立成进程，是为了保证求值隔离与结果可重放，这是审计要求，不是架构美学。</li>
+<li><strong>技术栈以 PostgreSQL 语义子集 + Python/FastAPI 为锚，国产库走兼容模式适配。</strong>理由是团队已有 Python 工具链（扩项模块、EnvFund 规则引擎范式），且规则与快照需要 JSONB 与窗口函数；国产达梦/金仓按 PG 兼容模式跑同一套受限 SQL 子集，不把 PG 专有扩展放进核心依赖。</li>
+<li><strong>商业上主攻 18–55 万首年、7–12 万/年的私有化产品，不进 4.98 万/年的纯租赁价格战，也不接 200 万以上的整体规划包。</strong>前者毛利不成立，后者交付能力与资质不匹配。</li>
+</ol>
+
+<div class="card warn">
+<strong>本轮新核实、且改变了规则设计的事实（三条）</strong>
+<ul>
+<li>RB/T 264-2026《检验检测机构电子记录通用要求》状态已核实：2026-08-06 发布、2026-10-01 实施、备案号 107775-2026、备案公告 2026 年第 8 号、状态"现行"（来源：全国标准信息公共服务平台、国家标准信息公共服务平台）。前轮标记的"标准号与现行状态未核实"已关闭，但条款文本仍未取得。</li>
+<li>《〈补充要求（2025年）〉条文释义》由市场监管总局认可检测司以市监检测（司）函〔2026〕51号于 2026-04-20 印发，附件 1 为《生态环境监测专用设备现场评审指导书》，附件 2 为《生态环境监测机构信息管理系统现场评审指导书》。指导书"存在"已核实，"全文"仍未取得。</li>
+<li>指导书附件 2 的数据采集要求已有可引用的官方转述：总体要求为"具备数据直接采集条件的应采用数据直接采集方式，当无法直接采集时，应实现系统对相关记录的追溯"；4.2 其他采集方式要求核查是否配备可实时录入的电脑/平板/手机，如无则应有纸质记录文件并上传到系统（来源：广东省市场监督管理局 2026-07-03 答复，引述指导书附件 2 第 4 条与 4.2）。</li>
+</ul>
+</div>
+<h2 id="s1">二、定位与差异化主张</h2>
+
+<h3>2.1 卖什么</h3>
+<p>一句话：<strong>卖"评审前就能自证合规"的证据链产品，而不是卖一套记录管理界面。</strong>产品由三块构成，客户能直接感知价值的是前两块，第三块是护城河：</p>
+<ol>
+<li><strong>合规断言引擎</strong>：把条款编译成受控规则，在委托受理、样品接收、原始记录提交、报告编制、签发等节点自动判定并拦截，对外出具一份"评审证据包"。</li>
+<li><strong>采样与样品流转闭环</strong>：离线优先的采样端 + 样品流转状态机，把补充要求第十七条点名的"样品采集—现场测试—样品保存—样品流转"这段最容易在评审现场塌方的流程做成硬约束。</li>
+<li><strong>受控资产库</strong>：标准条款库、规则库、别名映射库、文档受控库，是前两块的燃料，也是最难被低价复制的部分。</li>
+</ol>
+
+<h3>2.2 凭什么替代或补位现有厂商</h3>
+<table class="tight">
+<thead><tr><th style="width:18%">现有格局（已核）</th><th style="width:30%">他们的做法</th><th style="width:30%">留下的空位</th><th style="width:22%">自研产品的切入点</th></tr></thead>
+<tbody>
+<tr><td>8 家可核自研厂商（凌思云、环测链、熙正、得淼、皓狐智检、尚LIMS、白码、帕特）</td><td>模块齐全，投标靠功能清单对齐与本地服务</td><td>无一家公开条款级功能对照，合规停在口号层</td><td>直接给出"补充要求第十七条 ↔ 功能点 ↔ 断言用例"的三向对照表</td></tr>
+<tr><td>通用出身厂商（三维天地、数字堂、远大信息、九顶、明德、中认环宇）</td><td>大而全，200 万以上整体包为主</td><td>40–80 万档无产品形态；环境侧字段深度不足</td><td>标准版 18–28 万首年，做"合规就绪型"而非"全家桶型"</td></tr>
+<tr><td>大量集成/贴牌中标主体</td><td>以本地实施与关系中标</td><td>无规则资产、无版本管理、无跨项目复用</td><td>把规则引擎做成可复制资产，让集成商做渠道而非对手</td></tr>
+<tr><td>设备商系（谱育、雪迪龙、先河）</td><td>设备附带信息化模块</td><td>不是 LIMS 产品对手</td><td>作为仪器直采与联合方案的渠道合作方</td></tr>
+</tbody>
+</table>
+<p class="tag-src">来源：前轮《国内LIMS软件横向对比.html》（含 26 行功能矩阵与 20 条可复核中标记录）；本轮未逐条复核中标公告，引用其价格带与格局结论。</p>
+
+<h3>2.3 明确不做什么（这份清单本身是产品战略）</h3>
+<ul>
+<li><strong>不做通用 LIMS。</strong>不覆盖制药 GMP、临床、冶金、质检等场景的验证与电子签名要求。一进来就扩到通用，等于用环境侧的低成本去补 GMP 级的成本结构。</li>
+<li><strong>不做 GMP 级完整 CSV 验证文档包。</strong>前轮欧中对照已确认：环境检测机构无 GMP 适用性，这个成本换不回收入。</li>
+<li><strong>不做欧盟符合性宣称。</strong>欧盟没有可挂的环境监测 LIMS 合规标志，无标志可挂的宣称是负资产。</li>
+<li><strong>不做硬件整包与实验室整体规划。</strong>信创与硬件适配是成本项，不是差异点；只做必要的接口与适配层。</li>
+<li><strong>不做"符合国家标准"式的云平台叙事。</strong>两项 LIMS 云平台团标 2026-05-15 下达、陕西省 2026-04 立项的指南均未发布，未发布的文件不能写成符合对象。</li>
+<li><strong>不做纯 SaaS。</strong>政务与监测站要求数据不出境与私有化，Saas 只作为中小第三方的轻量选项。</li>
+</ul>
+
+<h2 id="s2">三、目标客户画像与商业模式</h2>
+
+<h3>3.1 三类客户与优先级</h3>
+<table>
+<thead><tr><th style="width:14%">客户</th><th style="width:8%">优先级</th><th style="width:20%">典型规模</th><th style="width:24%">采购动机</th><th style="width:20%">预算来源（已核锚点）</th><th style="width:14%">决策与交付</th></tr></thead>
+<tbody>
+<tr><td>地市/区县生态环境监测站、中心站</td><td>P0</td><td>30–80 人</td><td>补充要求第十七条强制用信息管理系统管理监测全流程；评审现场被查"纸质原始记录无法与系统对应"是高频不符合</td><td>专项信息化采购，单项目约 30–90 万区间（参照已核的西安监测站 29.6 万/年运维、远大信息 82–92 万项目）</td><td>站长/技术负责人决策，周期短；需求已在采购公告里写死（见 3.4 节莆田案例）</td></tr>
+<tr><td>中小型第三方环境检测机构</td><td>P0</td><td>20–60 人</td><td>CMA 扩项期、能力表与报告一致性、报告质量与三级审核、样品流转台账</td><td>20.5–37.97 万轻量项目档（白码 22.9 万、帕特 37.97 万、江西瑞成 20.5 万）</td><td>技术负责人/总经理，预算紧、要求见效快，倾向先上采样端</td></tr>
+<tr><td>排污单位自行监测与第三方运维公司</td><td>P2</td><td>5–50 人</td><td>自行监测方案、台账、报告归档与上传</td><td>预算弱，SaaS 化才可能成交</td><td>暂不主动拓，仅在监测站客户外溢时承接</td></tr>
+<tr><td>监测设备商（谱育/雪迪龙/先河）</td><td>渠道</td><td>—</td><td>仪器直采与联合方案</td><td>不做产品对比对象</td><td>按接口与集成合作，不进产品竞品清单</td></tr>
+</tbody>
+</table>
+<p class="tag-src">客户分类为基于前轮厂商对比与价格带（4.98 万/年 – 601.6 万，其中门头沟打包含质谱仪器不可当 LIMS 单价）的判断；具体单项目金额本轮未逐条复核原公告。</p>
+
+<h3>3.2 定价与交付形态（价格锚点须与已核公开价格一致）</h3>
+<table class="tight">
+<thead><tr><th style="width:16%">版本</th><th style="width:20%">建议定价</th><th style="width:26%">包含</th><th style="width:20%">对照已核公开价</th><th style="width:18%">交付形态</th></tr></thead>
+<tbody>
+<tr><td>轻量版（采样端 + 样品流转 + 基础报告）</td><td>首年 12–18 万；SaaS 5–8 万/年</td><td>离线采样端、样品状态机、委托与样品台账、基础报告</td><td>略高于张家界 4.98 万/年（预算上限 7 万/年，纯 LIMS 租赁）</td><td>私有化优先，单站点</td></tr>
+<tr><td><strong>标准版（主推）</strong></td><td>首年 18–28 万（含实施）；年维保 8–12%</td><td>标准版全部 + 规则引擎首批 40 条 + 断言回归 + 受控文档库 + 审计证据包</td><td>落在 40–80 万无产品形态档的下方沿（20.5–37.97 万轻量项目之上）</td><td>私有化，单站点</td></tr>
+<tr><td>专业版</td><td>首年 35–55 万；年费 7–12 万</td><td>标准版全部 + 报告赋码与监管上传适配器 + 标准库与别名映射 + 多站点权限 + 仪器直采</td><td>对应 80.5–175.91 万中型项目档的半数预算（九顶 80.5 万、明德 95 万、中认环宇 122.84 万）</td><td>私有化，多站点</td></tr>
+<tr><td>规则资产订阅（独立售卖）</td><td>2–6 万/年/机构</td><td>规则库与断言库版本更新、标准换版影响评估报告</td><td>无对应公开价，属新品类</td><td>随主版本</td></tr>
+</tbody>
+</table>
+<div class="card bad">
+<strong>不打的价格战</strong>：4.98 万/年 及以下的纯 LIMS 租赁毛利不成立，且这类客户要的往往只是"能出报告"；200 万以上整体包需要资质、集成商关系与长期实施队伍，与当前团队规模不匹配。<strong>要打的空位</strong>：40–80 万预算档里目前没有"产品形态"，只有贴牌集成——这是唯一可以用标准产品而非人力堆出来的窗口。
+</div>
+
+<h3>3.3 商业模式要点</h3>
+<ul>
+<li><strong>软件许可 + 实施为主，订阅为辅。</strong>私有化一次性许可 + 里程碑验收付款；把 20%–30% 定金、40% 验收、30% 质保期的条款写进合同，避免项目制现金流被拖死（风险对策见第八节）。</li>
+<li><strong>实施标准化以压交付成本。</strong>同一套初始化脚本、同一套数据字典、同一套验收用例包；每个新客户只允许配置差异，不允许重写流程——这是把 18–28 万做成可复制毛利的前提。</li>
+<li><strong>规则资产作为订阅收入。</strong>规则库随标准换版持续更新，机构愿意为"评审前就告诉你哪里不合规"付费，但不愿意为软件界面付费。规则资产订阅是把一次性许可变成持续关系的唯一低成本手段。</li>
+<li><strong>渠道优先于直销覆盖。</strong>设备商与本地集成商做渠道，抽规则订阅与服务费，不与其争标；这也让"贴牌集成"那部分市场变成渠道而不是对手。</li>
+</ul>
+
+<h3>3.4 一份能直接抄的采购需求书（已核实文本）</h3>
+<p>莆田市环境监测站 2026-10-13《拟采购实验室信息管理系统的相关公告》把监测站侧的真实需求写得很清楚，可直接作为销售侧的功能对齐清单：</p>
+<ol>
+<li>业务流程须覆盖"从合同/委托书签订、方案制定、样品采集、现场测试、样品保存、样品流转、样品制备和前处理、分析测试、结果计算、报告编制、数据审核到报告签发"。</li>
+<li>"系统应优先通过串口、网络接口、无线通讯等方式自动采集监测仪器数据和信息；或能够通过解析仪器的数据文件、图谱抓取数据，同时将原始文件、谱图等作为附件保存至系统中"。</li>
+<li>"应具备人员权限设置功能……应具备记录数据和信息录入、修改、退回等操作日志（包括操作人、操作时间和操作内容）的功能……对系统的任何修改和调整，包括功能改进、维护或升级等，均应在实施前重新确认和批准，并保留相应的记录"。</li>
+<li>"具体评审要求见附件 1《生态环境监测机构信息管理系统现场评审指导书》"。</li>
+</ol>
+<p class="tag-src">来源：莆田市生态环境局 2026-10-13 公告（https://sthjj.putian.gov.cn/xxgk/gsgg/202610/t20261013_2239035.htm ）。该公告的商务形式为"诚邀具有能力建设满足上述需求的供应商携带演示材料或产品介绍材料商谈"，未列明预算金额与最终成交价。</p>
+<h2 id="s3">四、三层资产引擎：标准条款 → 受控规则 → 回归断言</h2>
+
+<p>这是整条路线图的核心引擎，也是唯一能同时服务"评审合规""产品差异化""销售可演示"三件事的资产。其余模块（委托、样品、报告）是壳，引擎是核。设计上有三条硬约束：</p>
+<ul>
+<li><strong>规则必须能溯源到条款号与版本，且带生效日期。</strong>没有版本和生效日期的规则在评审现场是负债，因为机构必须能回答"这条规则在什么时点生效、依据哪一条、现在是否还现行"。</li>
+<li><strong>求值必须确定性、可重放。</strong>同一份业务快照 + 同一规则集版本，两次求值结果必须完全一致，否则审计追踪无法成立。</li>
+<li><strong>规则只抽要点、不整段复制标准原文。</strong>标准全文有著作权，规则里保存条款号、要点摘要与官方链接即可；这也决定了标准库要做成"索引 + 要点 + 出处"而不是全文库。</li>
+</ul>
+
+<figure class="figure">
+<svg viewBox="0 0 980 430" width="100%" role="img" aria-label="标准条款到受控规则到回归断言的映射流程">
+<defs>
+<marker id="ar1" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5b6472"/></marker>
+<marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0b6b6b"/></marker>
+</defs>
+<rect x="12" y="26" width="286" height="150" rx="6" fill="#eef2f6" stroke="#c7d0db"/>
+<text x="155" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b1f24">L1 标准条款源</text>
+<text x="30" y="78" font-size="12.5" fill="#33404f">补充要求（2025）第十七至二十二条</text>
+<text x="30" y="99" font-size="12.5" fill="#33404f">生态环境监测条例 第二十六/三十三/三十五条</text>
+<text x="30" y="120" font-size="12.5" fill="#33404f">CNAS-CL01:2018 第 7.11 条</text>
+<text x="30" y="141" font-size="12.5" fill="#33404f">RB/T 264-2026 / RB/T 132-2026 / T/CITS 0042-2023</text>
+<text x="30" y="162" font-size="12.5" fill="#33404f">评审指导书附件 2（现场判定细则）</text>
+
+<rect x="352" y="26" width="286" height="150" rx="6" fill="#e3f1f1" stroke="#9ec9c9"/>
+<text x="495" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b6b6b">L2 受控规则（JSON）</text>
+<text x="370" y="78" font-size="12.5" fill="#20343a">规则号 · 依据条款号与版本 · 生效日期</text>
+<text x="370" y="99" font-size="12.5" fill="#20343a">适用范围 · 判定逻辑 · 证据要求</text>
+<text x="370" y="120" font-size="12.5" fill="#20343a">严重级（拦截/告警/提示）· 例外与豁免</text>
+<text x="370" y="141" font-size="12.5" fill="#20343a">出处（法规推导/评审案例/技术导则）</text>
+<text x="370" y="162" font-size="12.5" fill="#20343a">审核人 · 审核日期 · 关联断言编号</text>
+
+<rect x="692" y="26" width="276" height="150" rx="6" fill="#f3f0e6" stroke="#cfc4a0"/>
+<text x="830" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#7a5c12">L3 回归断言</text>
+<text x="710" y="78" font-size="12.5" fill="#3d3316">正例 / 反例各至少 1 条</text>
+<text x="710" y="99" font-size="12.5" fill="#3d3316">脱敏真实业务样本</text>
+<text x="710" y="120" font-size="12.5" fill="#3d3316">评审不符合场景合成样本</text>
+<text x="710" y="141" font-size="12.5" fill="#3d3316">已标注缺陷样本</text>
+<text x="710" y="162" font-size="12.5" fill="#3d3316">期望值 · 期望证据</text>
+
+<line x1="298" y1="101" x2="346" y2="101" stroke="#5b6472" stroke-width="2" marker-end="url(#ar1)"/>
+<line x1="638" y1="101" x2="686" y2="101" stroke="#5b6472" stroke-width="2" marker-end="url(#ar1)"/>
+<text x="322" y="92" text-anchor="middle" font-size="11" fill="#5b6472">编译</text>
+<text x="662" y="92" text-anchor="middle" font-size="11" fill="#5b6472">实例化</text>
+
+<rect x="12" y="238" width="200" height="106" rx="6" fill="#fff" stroke="#c7d0db"/>
+<text x="112" y="262" text-anchor="middle" font-size="14" font-weight="bold">运行时拦截</text>
+<text x="26" y="286" font-size="12" fill="#33404f">委托受理 / 采样登记</text>
+<text x="26" y="306" font-size="12" fill="#33404f">样品接收 / 流转</text>
+<text x="26" y="326" font-size="12" fill="#33404f">原始记录提交 / 报告签发</text>
+<rect x="228" y="238" width="200" height="106" rx="6" fill="#fff" stroke="#c7d0db"/>
+<text x="328" y="262" text-anchor="middle" font-size="14" font-weight="bold">评审证据包</text>
+<text x="242" y="286" font-size="12" fill="#33404f">条款 ↔ 规则 ↔ 证据</text>
+<text x="242" y="306" font-size="12" fill="#33404f">变更记录与审批留痕</text>
+<text x="242" y="326" font-size="12" fill="#33404f">备份与恢复记录</text>
+<rect x="444" y="238" width="200" height="106" rx="6" fill="#fff" stroke="#c7d0db"/>
+<text x="544" y="262" text-anchor="middle" font-size="14" font-weight="bold">标准换版评估</text>
+<text x="458" y="286" font-size="12" fill="#33404f">影响面分析</text>
+<text x="458" y="306" font-size="12" fill="#33404f">规则版本升版</text>
+<text x="458" y="326" font-size="12" fill="#33404f">评估集重跑与差异评审</text>
+<rect x="660" y="238" width="200" height="106" rx="6" fill="#fff" stroke="#c7d0db"/>
+<text x="760" y="262" text-anchor="middle" font-size="14" font-weight="bold">销售演示</text>
+<text x="674" y="286" font-size="12" fill="#33404f">条款条款级功能对照</text>
+<text x="674" y="306" font-size="12" fill="#33404f">现场不符合场景演示</text>
+<text x="674" y="326" font-size="12" fill="#33404f">拦截与留痕可回放</text>
+
+<line x1="830" y1="180" x2="500" y2="232" stroke="#0b6b6b" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="300" y1="180" x2="290" y2="232" stroke="#0b6b6b" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="212" y1="291" x2="222" y2="291" stroke="#5b6472" stroke-width="2" marker-end="url(#ar1)"/>
+<line x1="428" y1="291" x2="438" y2="291" stroke="#5b6472" stroke-width="2" marker-end="url(#ar1)"/>
+<line x1="644" y1="291" x2="654" y2="291" stroke="#5b6472" stroke-width="2" marker-end="url(#ar1)"/>
+<path d="M500,238 C500,214 420,206 360,206 C300,206 240,214 200,232" fill="none" stroke="#0b6b6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+<text x="330" y="200" text-anchor="middle" font-size="11.5" fill="#0b6b6b">换版影响回流：条款变 → 规则变 → 断言重跑</text>
+</svg>
+<figcaption>图 1　三层资产引擎的编译方向与回流机制。回流箭头是这套资产与普通"功能对照表"的根本差别：标准一换版，受影响的规则能被自动定位并重跑验证。</figcaption>
+</figure>
+
+<h3>4.1 L1 规则源清单（哪些条款归哪条规则）</h3>
+<table class="tight">
+<thead><tr><th style="width:26%">规则源</th><th style="width:12%">版本/日期</th><th style="width:30%">落到哪类规则</th><th style="width:32%">核实状态</th></tr></thead>
+<tbody>
+<tr><td>《检验检测机构资质认定生态环境监测机构评审补充要求（2025年）》第十七条</td><td>2025-12-16 发布，2026-01-01 施行</td><td>信息管理系统存在性、全流程覆盖、直采优先、无法直采可追溯、定期备份、变更先批准、操作手册与电子表格受控、外部运维监督评价</td><td><span class="badge b-ok">已核实原文</span>（生态环境部官网 PDF）</td></tr>
+<tr><td>同补充要求 第十八条</td><td>同上</td><td>监测方案/采样计划字段、点位与时间记录、定位与授时设备、至少 2 名监测人员在场</td><td><span class="badge b-ok">已核实原文</span></td></tr>
+<tr><td>同补充要求 第十九条</td><td>同上</td><td>样品保存与运输措施、分区存放与标识、环境条件监控记录、接收时时效性/完整性/保存条件检查、拒收与偏离注明、标识可追溯</td><td><span class="badge b-ok">已核实原文</span></td></tr>
+<tr><td>同补充要求 第十五条</td><td>同上</td><td>记录充分性/原始性/规范性、所有更改全程留痕、仪器直采数据与谱图以不可更改的电子记录保存、热敏纸记录须存复印件或扫描件</td><td><span class="badge b-ok">已核实原文</span></td></tr>
+<tr><td>同补充要求 第十四条</td><td>同上</td><td>电子文件管理（授权、发布、标识、加密、修改、变更、废止、备份、归档）、外来文件含标准修改单受控</td><td><span class="badge b-ok">已核实原文</span></td></tr>
+<tr><td>同补充要求 第二十条 / 第十六条 / 第二十一条 / 第二十二条</td><td>同上</td><td>质控控制限、方法验证与原始记录、报告必含仪器名称型号编号与租用借用信息、归档与电子介质替代纸质</td><td><span class="badge b-ok">已核实原文</span></td></tr>
+<tr><td>《生态环境监测机构信息管理系统现场评审指导书》（条文释义附件 2，市监检测（司）函〔2026〕51号）</td><td>2026-04-20 印发</td><td>现场判定细则：直采优先、无法直采时手工记录须上传系统并可溯源</td><td><span class="badge b-warn">部分核实</span>：存在性与 4/4.2 要点已核实（广东省局 2026-07-03 答复引述），全文未取得</td></tr>
+<tr><td>《生态环境监测条例》（国务院令第 820 号）第二十六、三十三、三十五条</td><td>2026-01-01 施行</td><td>记录保存期限与可追溯性、档案管理、监测数据真实性责任</td><td><span class="badge b-mut">沿用前轮结论</span>，本轮未复核原文</td></tr>
+<tr><td>CNAS-CL01:2018 第 7.11 条（7.11.2/7.11.3/7.11.5）</td><td>2018 版，CNAS-CL01-G001:2024 过渡期已过</td><td>功能确认与变更批准文件化、访问控制与防篡改防丢失完整性应急、员工可获取 LIMS 说明书</td><td><span class="badge b-ok">已核实</span>（条款号与要点）</td></tr>
+<tr><td>RB/T 264-2026《检验检测机构电子记录通用要求》</td><td>2026-08-06 发布，2026-10-01 实施，现行，备案号 107775-2026</td><td>电子记录通用要求（记录形式、修改留痕、存储与备份）</td><td><span class="badge b-warn">标准状态已核实，条款文本未取得</span></td></tr>
+<tr><td>RB/T 132-2026《检验检测机构数字化建设指南》</td><td>2026 年第 15 号公告，2026-08-06 发布，2026-10-01 实施</td><td>建设原则七条、六个域、建设路径五步 → 架构与分期对齐依据</td><td><span class="badge b-warn">公开 PDF 字体无 Unicode 映射，中文提不出，条款要点按未核实处理</span></td></tr>
+<tr><td>T/CITS 0042-2023《数字化实验室数据控制和信息管理要求》</td><td>2023-12-29 发布，2024-01-01 实施</td><td>字段级与流程级规则的第二来源</td><td><span class="badge b-warn">条款号逐条比对与附录 A 未取得</span></td></tr>
+<tr><td>浙江省药检院《药品检验机构体系运行问题案例集锦》第（四）（九）篇</td><td>—</td><td>评审现场真实不符合场景 → 回归断言的负样本</td><td><span class="badge b-ok">已核实</span>（场景与对应条款号）</td></tr>
+<tr><td>地方与团标参照：DB11/T 2321—2024、DB13/T 6055—2025、DB3201/T 1237—2024、T/GDSES 24—2025 等</td><td>各自施行日期不一</td><td>模块划分与字段清单参照（推荐参照，非强制）</td><td><span class="badge b-ok">部分已逐字读取</span>（DB11/T 2321、DB13/T 6055、T/GDSES 24）</td></tr>
+</tbody>
+</table>
+
+<h3>4.2 规则 JSON 字段结构</h3>
+<table class="tight">
+<thead><tr><th style="width:22%">字段组</th><th style="width:34%">字段</th><th style="width:44%">说明与设计要点</th></tr></thead>
+<tbody>
+<tr><td>标识</td><td>rule_id、rule_name、rule_version、status</td><td>rule_id 形如 ENV-2025-017-03（来源年 + 条款号 + 序号），不随名称变化；status 取 draft/active/deprecated，旧版本只读保留</td></tr>
+<tr><td>依据</td><td>source_refs[{source_id, source_title, clause_no, clause_title, requirement_digest, effective_from, url, quote_policy}]</td><td>requirement_digest 只写要点摘要（自己的话），quote_policy 标明"摘要点"或"整段引用"；不整段复制标准原文</td></tr>
+<tr><td>适用范围</td><td>applicability{org_types, station_types, sample_types, test_categories, biz_stages}、exceptions[{condition, note, approved_by}]</td><td>例外必须显式写条件并留审批人，否则例外会变成绕过规则的万能口子</td></tr>
+<tr><td>判定</td><td>rule_type（structure/field_required/consistency/timing/value_range/sequence/evidence/permission）、severity（block/warn/info）、logic{type, expression}</td><td>logic 用受限表达式 DSL（白名单算子 + 路径取值），<strong>禁止 eval 任意脚本</strong>：求值必须可审计、可重放、不执行外部代码</td></tr>
+<tr><td>证据</td><td>evidence_required[{type, min_count, retention_years, storage, immutable}]</td><td>证据类型含：源文件、谱图、操作日志、附件扫描件、校验值、审批记录；immutable 标记只读留存区</td></tr>
+<tr><td>溯源</td><td>provenance{derived_from, origin_ref, reviewed_by, reviewed_at, change_ticket}</td><td>derived_from 取值：law/regulation/interpretation/case/technical_spec/inference；推断类必须写明推导链</td></tr>
+<tr><td>测试</td><td>assertion_refs[assertion_id]、evaluation_scope</td><td>每条 active 规则至少绑定 1 条正例断言与 1 条反例断言，否则不允许发布</td></tr>
+</tbody>
+</table>
+
+<pre><code>{
+  "rule_id": "ENV-2025-017-03",
+  "rule_name": "无法直接采集的数据必须以可溯源的手工原始记录上传系统",
+  "rule_version": "1.2.0",
+  "status": "active",
+  "source_refs": [{
+    "source_id": "CNAS-EC-SUP-2025",
+    "source_title": "检验检测机构资质认定生态环境监测机构评审补充要求（2025年）",
+    "clause_no": "第十七条",
+    "requirement_digest": "应采用系统直接采集数据的方式；无法直接采集时，应实现系统对这类记录的追溯，并定期做好数据备份。",
+    "effective_from": "2026-01-01",
+    "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk10/202512/W020251223747751445954.pdf",
+    "quote_policy": "digest_only"
+  }],
+  "applicability": {
+    "org_types": ["monitoring_agency", "third_party_lab"],
+    "biz_stages": ["result_entry"],
+    "sample_types": ["*"]
+  },
+  "rule_type": "evidence",
+  "severity": "block",
+  "logic": {
+    "type": "restricted_dsl",
+    "expression": "for_each(records, r -> r.source_mode != 'manual' or r.trace_ref != null)"
+  },
+  "evidence_required": [{
+    "type": "manual_record_attachment",
+    "min_count": 1,
+    "retention_years": 6,
+    "storage": "immutable_object_store",
+    "immutable": true
+  }],
+  "exceptions": [],
+  "provenance": {
+    "derived_from": "regulation",
+    "origin_ref": "supplementary_2025_art17 + review_guide_annex2_clause_4_2",
+    "reviewed_by": "待指定",
+    "reviewed_at": "待填",
+    "change_ticket": "CR-0001"
+  },
+  "assertion_refs": ["AST-ENV-017-03-POS-01", "AST-ENV-017-03-NEG-01"]
+}</code></pre>
+<p class="tag-src">示例中的条文要点摘自《补充要求（2025年）》第十七条原文（生态环境部官网 PDF，本轮已提取并逐字比对）；"追溯引用不可溯源记录"的规则类型与指导书 4.2 的关系见第六节 P0 清单。</p>
+
+<h3>4.3 断言的输入、输出与回归流程</h3>
+<table class="tight">
+<thead><tr><th style="width:20%">环节</th><th style="width:38%">输入 / 输出</th><th style="width:42%">要求</th></tr></thead>
+<tbody>
+<tr><td>断言输入</td><td>entity_type、entity_snapshot（业务对象快照 JSON）、rule_set_version、context{org, station, user_role, device, captured_at}</td><td>快照必须是"当时"的不可变副本，不能用当前实时数据回算历史记录</td></tr>
+<tr><td>断言输出</td><td>assertion_id、rule_id、result（pass/fail/na/warn）、severity、actual、expected、evidence_refs[]、message、remediation、evaluated_at、engine_version</td><td>输出必须能直接渲染成评审现场能看懂的句子；message 生成禁止调用外部大模型在线接口（不可重放）</td></tr>
+<tr><td>评估集</td><td>脱敏真实业务样本 + 《案例集锦》不符合场景合成样本 + 已标注缺陷样本（扩项模块的 5 个硬断言样本）</td><td>评估集本身受版本控制，与规则库同仓、同评审、同发布</td></tr>
+<tr><td>回归流程</td><td>提交变更 → schema 校验 → 规则单元测试 → 评估集全量重放 → 指标输出（通过率、拦截数、误报数）→ 差异评审 → 批准发布</td><td>差异评审必须人工签字：新增拦截与解除拦截都要给出理由，因为规则变更本身受"先批准再实施"约束</td></tr>
+<tr><td>关键指标</td><td>断言通过率、缺陷拦截数、误报率、规则可追溯率（= 有条款号与版本的规则 / 总规则）</td><td>可追溯率目标 100%；这条指标本身要出现在销售材料里</td></tr>
+</tbody>
+</table>
+
+<h3>4.4 版本与生效日期管理机制</h3>
+<ul>
+<li><strong>规则集按 (标准版本, 生效日期) 分段</strong>，求值时以业务对象的采集日期/报告日期选择当时适用的规则集，绝不用新规则判旧数据。这一条直接对应评审现场的常见质疑："你们 2026 年新增的要求，能不能拿来判 2025 年的数据？"</li>
+<li><strong>标准换版走"影响面评估"而不是手工改规则</strong>：标准换版 → 自动列出引用了该来源的规则 → 逐条判定"需修订/需新增/需废止" → 生成变更单 → 升版 → 评估集重跑 → 差异评审 → 发布。</li>
+<li><strong>规则变更必须先批准再实施</strong>，并保留审批与测试记录。这既是《补充要求（2025）》第十七条的要求，也让规则库本身成为一个可被评审现场检查的证据对象（系统自己遵守它宣传的规则）。</li>
+<li><strong>规则库版本与产品版本分离</strong>：产品发版与规则发版独立，规则订阅客户可以在不升级产品的情况下收到新规则，这是订阅收入的兑现方式。</li>
+</ul>
+<h2 id="s4">五、技术架构：分层、数据模型与选型</h2>
+
+<figure class="figure">
+<svg viewBox="0 0 980 520" width="100%" role="img" aria-label="环境检测 LIMS 技术架构分层图">
+<rect x="10" y="8" width="700" height="500" rx="6" fill="#fbfcfd" stroke="#d9dee6"/>
+<text x="24" y="30" font-size="14" font-weight="bold" fill="#0b6b6b">纵向：七层能力</text>
+<rect x="24" y="42" width="330" height="56" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/>
+<text x="38" y="63" font-size="13.5" font-weight="bold" fill="#0b6b6b">移动端层（离线优先）</text>
+<text x="38" y="84" font-size="12" fill="#20343a">微信小程序：采样记录、现场质控项、定位授时、照片水印、二维码流转、离线草稿箱</text>
+<rect x="24" y="106" width="330" height="56" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/>
+<text x="38" y="127" font-size="13.5" font-weight="bold" fill="#0b6b6b">采集接入层</text>
+<text x="38" y="148" font-size="12" fill="#20343a">仪器直采适配器、串口/网络/文件与图谱解析、手工记录上传与溯源映射</text>
+<rect x="24" y="170" width="330" height="56" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/>
+<text x="38" y="191" font-size="13.5" font-weight="bold" fill="#0b6b6b">业务层</text>
+<text x="38" y="212" font-size="12" fill="#20343a">委托与合同、方案、项目与能力表、样品与流转、检测任务、报告三级审核、赋码上传</text>
+<rect x="24" y="234" width="330" height="56" rx="5" fill="#f3f0e6" stroke="#cfc4a0"/>
+<text x="38" y="255" font-size="13.5" font-weight="bold" fill="#7a5c12">规则与断言引擎层（独立进程）</text>
+<text x="38" y="276" font-size="12" fill="#3d3316">规则仓、版本与生效日期、受限 DSL 求值、回归评估、差异报告</text>
+<rect x="24" y="298" width="330" height="56" rx="5" fill="#eef2f6" stroke="#c7d0db"/>
+<text x="38" y="319" font-size="13.5" font-weight="bold" fill="#33404f">接口与集成层</text>
+<text x="38" y="340" font-size="12" fill="#33404f">REST + OpenAPI、监管平台适配器（逐省）、赋码服务、Webhook、全量导出</text>
+<rect x="24" y="362" width="330" height="56" rx="5" fill="#eef2f6" stroke="#c7d0db"/>
+<text x="38" y="383" font-size="13.5" font-weight="bold" fill="#33404f">数据层</text>
+<text x="38" y="404" font-size="12" fill="#33404f">PostgreSQL 语义子集（JSONB / 窗口函数）、对象存储、只读附件区、备份与恢复</text>
+<rect x="24" y="426" width="330" height="56" rx="5" fill="#eef2f6" stroke="#c7d0db"/>
+<text x="38" y="447" font-size="13.5" font-weight="bold" fill="#33404f">审计与证据层（横切）</text>
+<text x="38" y="468" font-size="12" fill="#33404f">不可改事件表 + 哈希链、电子签名、受控文档库、证据包导出、权限与职责分离</text>
+
+<rect x="376" y="42" width="318" height="440" rx="6" fill="#ffffff" stroke="#d9dee6"/>
+<text x="390" y="64" font-size="14" font-weight="bold" fill="#1b1f24">三条贯穿全层的约束</text>
+<text x="390" y="92" font-size="12.5" fill="#33404f">1　可追溯：任一报告数值可回溯到原始记录、</text>
+<text x="390" y="112" font-size="12.5" fill="#33404f">　　仪器源文件、操作人、时刻与审批链。</text>
+<text x="390" y="140" font-size="12.5" fill="#33404f">2　先批准再实施：系统任何变更、规则任何升版</text>
+<text x="390" y="160" font-size="12.5" fill="#33404f">　　都要先有审批记录，再有实施记录。</text>
+<text x="390" y="188" font-size="12.5" fill="#33404f">3　数据不出境：默认私有化部署，适配层不引入</text>
+<text x="390" y="208" font-size="12.5" fill="#33404f">　　境外云服务与外部在线大模型调用。</text>
+<rect x="390" y="230" width="290" height="112" rx="5" fill="#f5f7fa" stroke="#d9dee6"/>
+<text x="404" y="252" font-size="13" font-weight="bold">运行环境</text>
+<text x="404" y="274" font-size="12" fill="#33404f">麒麟 / 统信 UOS 服务器版 + 桌面版</text>
+<text x="404" y="294" font-size="12" fill="#33404f">达梦 DM8 / 人大金仓 KingbaseES（PG 兼容模式）</text>
+<text x="404" y="314" font-size="12" fill="#33404f">东方通 TongWeb 等信创中间件（可选）</text>
+<text x="404" y="334" font-size="12" fill="#33404f">Python 3.11 + FastAPI + SQLAlchemy</text>
+<rect x="390" y="362" width="290" height="106" rx="5" fill="#f5f7fa" stroke="#d9dee6"/>
+<text x="404" y="384" font-size="13" font-weight="bold">权限模型（三层）</text>
+<text x="404" y="406" font-size="12" fill="#33404f">机构（租户）→ 站点/部门 → 角色</text>
+<text x="404" y="426" font-size="12" fill="#33404f">叠加委托项目级数据范围隔离</text>
+<text x="404" y="446" font-size="12" fill="#33404f">职责分离：采样人 ≠ 报告编制人 ≠ 授权签字人</text>
+</svg>
+<figcaption>图 2　技术架构分层。规则与断言引擎层单独成进程不是微服务偏好，而是为了求值隔离、结果可重放与版本独立发布。</figcaption>
+</figure>
+
+<h3>5.1 核心数据实体与关系</h3>
+<figure class="figure">
+<svg viewBox="0 0 980 430" width="100%" role="img" aria-label="环境检测 LIMS 核心数据实体关系图">
+<rect x="16" y="20" width="130" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="81" y="40" text-anchor="middle" font-size="13" font-weight="bold">机构 org</text><text x="81" y="57" text-anchor="middle" font-size="11" fill="#5b6472">机构/租户</text>
+<rect x="16" y="96" width="130" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="81" y="116" text-anchor="middle" font-size="13" font-weight="bold">站点 station</text><text x="81" y="133" text-anchor="middle" font-size="11" fill="#5b6472">实验室/分站</text>
+<rect x="16" y="172" width="130" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="81" y="192" text-anchor="middle" font-size="13" font-weight="bold">客户 client</text><text x="81" y="209" text-anchor="middle" font-size="11" fill="#5b6472">委托方</text>
+<rect x="180" y="60" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="250" y="80" text-anchor="middle" font-size="13" font-weight="bold">委托 contract</text><text x="250" y="97" text-anchor="middle" font-size="11" fill="#5b6472">合同/任务单</text>
+<rect x="180" y="136" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="250" y="156" text-anchor="middle" font-size="13" font-weight="bold">方案 plan</text><text x="250" y="173" text-anchor="middle" font-size="11" fill="#5b6472">采样计划/方案</text>
+<rect x="180" y="212" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="250" y="232" text-anchor="middle" font-size="13" font-weight="bold">项目/能力 item</text><text x="250" y="249" text-anchor="middle" font-size="11" fill="#5b6472">参数×方法×限值</text>
+<rect x="354" y="20" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="424" y="40" text-anchor="middle" font-size="13" font-weight="bold">采样任务 task</text><text x="424" y="57" text-anchor="middle" font-size="11" fill="#5b6472">点位/两人在场</text>
+<rect x="354" y="96" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="424" y="116" text-anchor="middle" font-size="13" font-weight="bold">样品 sample</text><text x="424" y="133" text-anchor="middle" font-size="11" fill="#5b6472">标识/分区/时效</text>
+<rect x="354" y="172" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="424" y="192" text-anchor="middle" font-size="13" font-weight="bold">流转记录 transfer</text><text x="424" y="209" text-anchor="middle" font-size="11" fill="#5b6472">交接/环境条件</text>
+<rect x="528" y="20" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="598" y="40" text-anchor="middle" font-size="13" font-weight="bold">检测任务 test</text><text x="598" y="57" text-anchor="middle" font-size="11" fill="#5b6472">前处理/分析</text>
+<rect x="528" y="96" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="598" y="116" text-anchor="middle" font-size="13" font-weight="bold">原始记录 raw</text><text x="598" y="133" text-anchor="middle" font-size="11" fill="#5b6472">只读+哈希</text>
+<rect x="528" y="172" width="140" height="46" rx="5" fill="#eef2f6" stroke="#c7d0db"/><text x="598" y="192" text-anchor="middle" font-size="13" font-weight="bold">质控 qc</text><text x="598" y="209" text-anchor="middle" font-size="11" fill="#5b6472">空白/平行</text>
+<rect x="702" y="20" width="140" height="46" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/><text x="772" y="40" text-anchor="middle" font-size="13" font-weight="bold">报告 report</text><text x="772" y="57" text-anchor="middle" font-size="11" fill="#5b6472">编制/审核/签发</text>
+<rect x="702" y="96" width="140" height="46" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/><text x="772" y="116" text-anchor="middle" font-size="13" font-weight="bold">赋码与上传</text><text x="772" y="133" text-anchor="middle" font-size="11" fill="#5b6472">赋码/回执</text>
+<rect x="702" y="172" width="140" height="46" rx="5" fill="#e3f1f1" stroke="#9ec9c9"/><text x="772" y="192" text-anchor="middle" font-size="13" font-weight="bold">归档 archive</text><text x="772" y="209" text-anchor="middle" font-size="11" fill="#5b6472">与报告同包</text>
+<rect x="180" y="300" width="180" height="46" rx="5" fill="#f3f0e6" stroke="#cfc4a0"/><text x="270" y="320" text-anchor="middle" font-size="13" font-weight="bold">规则版本 rule_ver</text><text x="270" y="337" text-anchor="middle" font-size="11" fill="#5b6472">条款/生效日期/版本</text>
+<rect x="394" y="300" width="180" height="46" rx="5" fill="#f3f0e6" stroke="#cfc4a0"/><text x="484" y="320" text-anchor="middle" font-size="13" font-weight="bold">断言 assertion</text><text x="484" y="337" text-anchor="middle" font-size="11" fill="#5b6472">输入快照/判定结果</text>
+<rect x="608" y="300" width="180" height="46" rx="5" fill="#f3f0e6" stroke="#cfc4a0"/><text x="698" y="320" text-anchor="middle" font-size="13" font-weight="bold">评估运行 eval_run</text><text x="698" y="337" text-anchor="middle" font-size="11" fill="#5b6472">回归/指标/差异</text>
+<rect x="180" y="372" width="608" height="46" rx="5" fill="#fdeceb" stroke="#e7b7b3"/><text x="484" y="392" text-anchor="middle" font-size="13" font-weight="bold">审计事件 audit_event（append-only + 哈希链）</text><text x="484" y="409" text-anchor="middle" font-size="11" fill="#5b6472">谁 / 何时 / 对什么对象 / 做了什么 / 变更前后哈希</text>
+
+<g stroke="#9aa4b0" stroke-width="1.4" fill="none">
+<line x1="146" y1="43" x2="180" y2="78"/><line x1="81" y1="66" x2="81" y2="96"/>
+<line x1="146" y1="119" x2="180" y2="84"/><line x1="146" y1="119" x2="180" y2="152"/>
+<line x1="146" y1="195" x2="180" y2="88"/><line x1="146" y1="195" x2="180" y2="232"/>
+<line x1="320" y1="83" x2="354" y2="43"/><line x1="320" y1="83" x2="354" y2="119"/>
+<line x1="320" y1="159" x2="354" y2="46"/><line x1="320" y1="159" x2="354" y2="119"/>
+<line x1="320" y1="235" x2="354" y2="119"/><line x1="320" y1="235" x2="354" y2="195"/>
+<line x1="424" y1="66" x2="528" y2="43"/><line x1="494" y1="119" x2="528" y2="119"/>
+<line x1="494" y1="195" x2="528" y2="195"/>
+<line x1="668" y1="43" x2="702" y2="43"/><line x1="668" y1="119" x2="702" y2="119"/>
+<line x1="668" y1="195" x2="702" y2="195"/>
+<line x1="772" y1="66" x2="772" y2="96"/>
+<line x1="270" y1="300" x2="270" y2="346"/><line x1="360" y1="323" x2="394" y2="323"/>
+<line x1="574" y1="323" x2="608" y2="323"/>
+</g>
+<g stroke="#0b6b6b" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+<line x1="424" y1="66" x2="424" y2="300"/><line x1="484" y1="300" x2="484" y2="66"/>
+</g>
+<text x="432" y="290" font-size="11" fill="#0b6b6b">快照</text>
+<text x="492" y="290" font-size="11" fill="#0b6b6b">断言</text>
+</svg>
+<figcaption>图 3　核心实体关系。上半部是业务链（委托到报告），下半部是资产链（规则版本到评估运行），两条链在"快照"和"断言"两处交汇——这就是"业务动作发生时即刻判定"的实现位置。</figcaption>
+</figure>
+
+<h3>5.2 技术选型：选择、理由、备选与不选原因</h3>
+<table class="tight">
+<thead><tr><th style="width:13%">项</th><th style="width:16%">选择</th><th style="width:26%">理由</th><th style="width:22%">备选</th><th style="width:23%">不选的原因</th></tr></thead>
+<tbody>
+<tr><td>主数据库</td><td>PostgreSQL 14+（信创环境用达梦 DM8 / 金仓 KingbaseES 的 PG 兼容模式）</td><td>规则 JSON 与业务快照需要 JSONB；覆盖矩阵与统计需要窗口函数；团队已有 Python 数据处理习惯；国产库兼容模式成熟度高</td><td>MySQL 8；国产库原生模式</td><td>MySQL 的 JSON 能力与函数族在国产库兼容层上摩擦更大；达梦/金仓原生 SQL 语法与 PG 差异大，抽象成本高于收益</td></tr>
+<tr><td>SQL 约束</td><td>只用 PG 兼容子集，不依赖 PG 专有扩展</td><td>保证一套 SQL 跑通 PG 与国产库，避免后期适配债</td><td>全面使用 PG 特性后做翻译层</td><td>翻译层长期维护成本高，且错误往往在生产才暴露</td></tr>
+<tr><td>后端语言</td><td>Python 3.11 + FastAPI + SQLAlchemy</td><td>与已有扩项工具、EnvFund（27 条强制规则 + 62 项回归测试的规则引擎范式）同栈，规则 DSL 可复用；人力成本最低</td><td>Java + Spring Boot</td><td>信创中间件生态上 Java 更顺，但与既有资产断链、迭代速度下降；环境侧不要求 GMP 级 Java 生态</td></tr>
+<tr><td>架构形态</td><td>模块化单体 + 规则引擎独立进程</td><td>1–3 人团队；信创环境的部署与升级越简单越好；引擎需要隔离与确定性</td><td>微服务；单进程一体</td><td>微服务的部署、监控、信创适配成本在当前规模下不可承受；单进程一体则无法保证引擎求值隔离与独立发版</td></tr>
+<tr><td>任务调度</td><td>数据库任务表 + 幂等键（后续可选 Celery + Redis）</td><td>少一个中间件就少一处信创适配；任务状态可查、可审计</td><td>Celery + Redis；APScheduler</td><td>Redis 在信创环境要换实现，提前引入会推迟主线；APScheduler 不适合分布式与重试语义</td></tr>
+<tr><td>文件与对象存储</td><td>MinIO 私有化部署 + 只读附件区 + SHA-256 校验</td><td>原始文件、谱图、扫描件需要不可变与可校验；与备份策略同源</td><td>本地文件系统 + 数据库 BLOB</td><td>BLOB 会让备份与迁移变重；纯本地文件难以支撑多站点与异地副本</td></tr>
+<tr><td>电子签名</td><td>自研轻量签名：口令二次确认 + 签名哈希（含记录内容哈希、用户、时间戳、盐），写入只追加审计表并串成哈希链</td><td>满足"可归责、不可否认、可验证"；不依赖 CA 机构与外部时间戳服务，成本与运维都可控</td><td>CA 证书 / 第三方时间戳服务</td><td>CA 与时间戳服务带来年费与外部依赖，与"数据不出境"诉求相冲；评审关注的是可追溯与留痕，不是密码学强度</td></tr>
+<tr><td>移动端</td><td>微信小程序 + 本地离线草稿 + 回传同步</td><td>现场人员零安装、零培训成本；离线优先解决野外无信号；与政务与企业微信场景贴合</td><td>PWA；原生双端（iOS/Android）</td><td>PWA 在国产系统浏览器上能力参差；原生双端的维护成本对一个 1–3 人团队不可承受</td></tr>
+<tr><td>权限</td><td>RBAC + 站点/部门 + 委托项目级数据范围；采样、编制、签发职责分离</td><td>对应补充要求第五条（分别对原始数据与报告真实性终身负责）与第二十一条（审核与签字人须具备符合性判定能力）</td><td>纯 RBAC；纯 ABAC</td><td>纯 RBAC 无法满足跨站点与委托隔离；纯 ABAC 在规则表达与可解释性上成本过高</td></tr>
+<tr><td>开放接口</td><td>REST + OpenAPI 3.1 + Webhook + 全量导出（JSON/CSV）+ 评审证据包导出</td><td>监管上传与设备商集成都要靠接口；证据包是销售与评审场景的高价值输出</td><td>GraphQL；私有 SDK</td><td>GraphQL 在信创网关与老旧网关上部署摩擦大；私有 SDK 反而提高集成门槛</td></tr>
+<tr><td>规则执行</td><td>受限表达式 DSL（白名单算子 + 路径取值），禁止 eval 与外部脚本</td><td>求值必须可审计、可重放、可解释；避免把规则变成隐蔽代码</td><td>沙箱化 Python 脚本</td><td>脚本一旦可执行就不可审计，且无法保证"同一输入同一结果"</td></tr>
+</tbody>
+</table>
+<div class="card">
+<strong>信创适配策略</strong>：把"国产数据库 + 国产操作系统 + 国产中间件"的适配做成 S4 的一项显式交付，而不是每来一个客户临时适配。做法是限定 SQL 子集、抽象文件存储与任务调度接口、先在达梦与金仓上跑通回归评估集，再对外宣称兼容。适配成本是确定要付的，付在 S4 比付在每次交付里便宜。
+</div>
+<h2 id="s5">六、模块分期路线（S0–S4）</h2>
+
+<p>分期的排序原则不是"先做最有价值的"，而是<strong>先把让后面所有工作可验证的地基立起来</strong>：规则与断言引擎必须先于任何业务模块被使用，否则业务模块做完只是多了一套无法自证合规的界面。所以 S0 只做底座与规则仓，S1 才进采样。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 980 330" width="100%" role="img" aria-label="五阶段路线图甘特图">
+<text x="176" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M1</text><text x="254" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M2</text><text x="332" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M3</text><text x="410" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M4</text><text x="488" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M5</text><text x="566" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M6</text><text x="644" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M7</text><text x="722" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M8</text><text x="800" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M9</text><text x="878" y="24" text-anchor="middle" font-size="12.5" fill="#5b6472">M10</text>
+<line x1="176" y1="30" x2="176" y2="312" stroke="#e6eaef"/><line x1="332" y1="30" x2="332" y2="312" stroke="#e6eaef"/><line x1="488" y1="30" x2="488" y2="312" stroke="#e6eaef"/><line x1="644" y1="30" x2="644" y2="312" stroke="#e6eaef"/><line x1="800" y1="30" x2="800" y2="312" stroke="#e6eaef"/>
+
+<text x="16" y="52" font-size="13" font-weight="bold">S0 底座与受控规则仓</text>
+<rect x="176" y="36" width="156" height="26" rx="4" fill="#0b6b6b"/><text x="254" y="54" text-anchor="middle" font-size="11.5" fill="#fff">底座 + 首批 40 条规则</text>
+
+<text x="16" y="100" font-size="13" font-weight="bold">S1 采样与样品流转闭环</text>
+<rect x="254" y="84" width="234" height="26" rx="4" fill="#2f8f8f"/><text x="371" y="102" text-anchor="middle" font-size="11.5" fill="#fff">移动采样端 + 样品状态机</text>
+
+<text x="16" y="148" font-size="13" font-weight="bold">S2 规则引擎与赋码上传</text>
+<rect x="410" y="132" width="234" height="26" rx="4" fill="#b45309"/><text x="527" y="150" text-anchor="middle" font-size="11.5" fill="#fff">规则运行时 + 赋码 + 监管适配器</text>
+
+<text x="16" y="196" font-size="13" font-weight="bold">S3 标准库与别名映射</text>
+<rect x="488" y="180" width="156" height="26" rx="4" fill="#8a6a12"/><text x="566" y="198" text-anchor="middle" font-size="11.5" fill="#fff">标准库 + 别名映射</text>
+
+<text x="16" y="244" font-size="13" font-weight="bold">S4 仪器直采与多站点</text>
+<rect x="644" y="228" width="234" height="26" rx="4" fill="#33404f"/><text x="761" y="246" text-anchor="middle" font-size="11.5" fill="#fff">直采适配器 + 多站点 + 信创适配</text>
+
+<text x="16" y="292" font-size="13" font-weight="bold">贯穿全程</text>
+<rect x="176" y="276" width="702" height="26" rx="4" fill="#eef2f6" stroke="#c7d0db"/><text x="527" y="294" text-anchor="middle" font-size="11.5" fill="#33404f">规则库运营 · 评估集维护 · 销售演示物料 · 客户试点（每阶段都出可演示版本）</text>
+</svg>
+<figcaption>图 4　五阶段路线。阶段之间刻意重叠一个月，是为了让每个阶段结束时都有一个可演示版本（含至少一条端到端业务链 + 至少一批生效断言）。</figcaption>
+</figure>
+
+<h3>6.1 分期明细</h3>
+<table class="tight">
+<thead><tr><th style="width:11%">阶段</th><th style="width:14%">目标</th><th style="width:20%">范围内模块与功能点</th><th style="width:9%">依赖</th><th style="width:16%">交付物</th><th style="width:20%">验收判据（可测）</th><th style="width:10%">人力与周期（假设）</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>S0</strong><br>底座与受控规则仓<br><span class="badge b-p0">P0</span></td>
+<td>把"规则"变成可管理的资产；产品从"能记录"变成"能自证合规"</td>
+<td>数据模型骨架（委托/样品/任务/记录/报告/审计事件）；机构与用户体系；规则仓（JSON + schema + 版本控制）；规则引擎最小运行时（受限 DSL 求值、单条规则可执行）；首批 40 条规则；评估集框架与 CI；评审证据包导出（v0，只含规则-证据映射）</td>
+<td>无</td>
+<td>规则仓与评估集仓库（含 schema）、40 条规则及其断言、证据包导出器、演示用样例项目</td>
+<td>① 首批规则 ≥40 条且每条可追溯到条款号与版本，规则可追溯率 100%；② schema 校验通过率 100%；③ 每条 active 规则至少 1 正例 1 反例断言且全部通过；④ 同一输入两次求值结果完全一致（可重放率 100%）；⑤ 规则来源覆盖《补充要求（2025）》第十七至二十二条与 CNAS-CL01 7.11</td>
+<td>2 人 × 2 个月（含 1 名兼职领域专家复核规则）</td>
+</tr>
+<tr>
+<td><strong>S1</strong><br>采样与样品流转闭环<br><span class="badge b-p0">P0</span></td>
+<td>补上评审现场最常塌方的一段：采样与流转</td>
+<td>移动采样端（微信小程序）：采样点位与时间（定位、授时）、双人协作与在场校验、采样方案与质控项必填、现场照片水印、离线草稿与回传同步、二维码样品标识；样品台账与状态机（采集—保存—流转—接收—制备—分析—报告）；样品接收检查单（时效性、完整性、保存条件）与拒收/偏离记录；环境条件监控记录；交接签认</td>
+<td>S0</td>
+<td>采样端可安装小程序、样品状态机、接收检查单、采样端断言集、离线同步与冲突处理说明</td>
+<td>① 采样端断言覆盖采样原始记录必填字段 ≥90%；② "至少 2 名监测人员在场"校验通过率 100%；③ 样品流转每一步留痕率 100%；④ 离线连续录入 200 条记录、8 小时无网，零丢失且回传一致率 100%；⑤ 接收环节"不合格样品须拒收或注明偏离"判定命中率 100%</td>
+<td>2 人 × 3 个月（含 1 名前端/小程序）</td>
+</tr>
+<tr>
+<td><strong>S2</strong><br>规则引擎与赋码上传<br><span class="badge b-p0">P0</span></td>
+<td>让引擎在业务动作上真正生效，并接上监管侧</td>
+<td>规则运行时接入业务节点（委托受理、样品接收、原始记录提交、报告编制、签发）；报告三级审核流（编制—审核—授权签字）与职责分离；报告赋码服务（编码生成、唯一性校验、赋码记录）；监管平台上传适配器（按省配置协议与字段映射）；上传回执与失败重试；变更管理（先批准再实施、变更单与版本 diff 归档）</td>
+<td>S0、S1</td>
+<td>引擎接入版、报告与审核流、赋码与上传模块、变更管理台账、至少 2 个省级平台适配器</td>
+<td>① 至少 12 个业务节点上存在生效断言，节点拦截率可统计；② 赋码成功率 ≥99%，赋码与报告一一对应校验通过率 100%；③ 上传回执入库率 100%，失败可重试不重复；④ 变更留痕率 100%（每一次系统或规则变更都能查到审批与实施记录）；⑤ 评估集回归每次发版自动执行并出具指标报告</td>
+<td>2–3 人 × 3.5 个月</td>
+</tr>
+<tr>
+<td><strong>S3</strong><br>标准库与别名映射<br><span class="badge b-p1">P1</span></td>
+<td>解决"同一个东西不同叫法"导致的评审质疑与报告错误</td>
+<td>受控标准库（标准号、名称、版本、实施日期、被替代关系、适用范围、要点摘录、官方链接、获取状态）；别名映射表（标准名 ↔ 基础项目名 ↔ 方法名 ↔ 参数名）；映射的受控编辑与变更留痕；换版影响评估（引用该标准的规则与断言自动列出）；与扩项模块的类别基础项目对照</td>
+<td>S0</td>
+<td>标准库 v1（覆盖本机构常用标准）、别名映射表、换版影响评估工具、映射变更审批流</td>
+<td>① 已知别名映射覆盖率 ≥95%；② 人工抽检 200 条映射准确率 ≥95%；③ 每条映射可追溯到来源标准与版本，换版影响可一键列出受影响规则与断言；④ 外来文件（含标准修改单）进入标准库必须留受控记录，覆盖率 100%</td>
+<td>1–2 人 × 2 个月</td>
+</tr>
+<tr>
+<td><strong>S4</strong><br>仪器直采与多站点<br><span class="badge b-p2">P2</span></td>
+<td>补齐"直采优先"的硬要求与可复制交付能力</td>
+<td>仪器直采适配器框架（型号 + SN 配置化，含串口/网络/文件与图谱解析三类通道）；原始文件与谱图作为附件留存并校验；开放 API 与数据导出；多站点权限与数据隔离；信创适配（国产库/国产 OS 实测）；备份与异地副本与恢复演练；外部运维监督评价模块</td>
+<td>S2、S3</td>
+<td>直采适配器 ≥3 个型号、开放 API 文档、多站点模型、信创兼容矩阵、备份恢复演练报告</td>
+<td>① 接入仪器 ≥3 个型号且新增型号仅靠配置不改代码；② 直采任务中"原始文件/谱图留存率"100%；③ 多站点 5 站点 × 200 用户的越权用例全部不通过（零越权）；④ 信创环境（国产库 + 国产 OS）上核心回归集全绿；⑤ 备份恢复演练 RTO ≤4 小时、RPO ≤24 小时且有演练记录</td>
+<td>3 人 × 3 个月</td>
+</tr>
+</tbody>
+</table>
+<p class="tag-src">人力与周期为规划估算（假设：1 名全栈 + 1 名领域产品/规则编写 + 兼职领域专家复核；不含销售与实施投入），非承诺交付日期；各阶段验收判据为可测目标，需在 S0 结束时按实际基线校准一次。</p>
+
+<h3>6.2 每阶段明确不做的范围</h3>
+<ul>
+<li><strong>S0 不做</strong>：完整委托到报告的业务流、仪器直采、赋码、多站点、SaaS 形态。</li>
+<li><strong>S1 不做</strong>：实验室分析任务的排产与仪器排程、试剂与标准物质台账（可留到 S4 之后）。</li>
+<li><strong>S2 不做</strong>：跨省监管平台全量适配（只做 2 个省作为协议抽象的验证）、报告自动生成自然语言结论（先做模板与规则映射，不引入在线大模型）。</li>
+<li><strong>S3 不做</strong>：标准全文抓取与全文库（只做索引 + 要点 + 出处，规避著作权风险）。</li>
+<li><strong>S4 不做</strong>：实验室整体规划与硬件整包、ELN（实验记录本）全功能、开放通用 LIMS API 生态。</li>
+</ul>
+
+<h2 id="s6">七、合规能力补齐优先级表</h2>
+
+<p>排序依据两条：一是"评审现场一定会查"的硬要求优先，二是"没有它就无法证明合规"的能力优先。每项都写清来源条款、对应模块、实现要点与可测判据。</p>
+
+<h3>7.1 P0（缺了进不了评审现场）</h3>
+<table class="tight">
+<thead><tr><th style="width:16%">能力</th><th style="width:20%">来源条款</th><th style="width:14%">对应模块</th><th style="width:28%">实现要点</th><th style="width:22%">验收判据</th></tr></thead>
+<tbody>
+<tr><td>全流程受控与不可改记录</td><td>补充要求（2025）第十五条；CNAS-CL01:2018 7.11.3</td><td>审计与证据层</td><td>记录版本化；变更全程留痕；仪器直采数据、谱图、操作日志以不可更改的电子记录形式保存；热敏纸记录须存复印件或扫描件</td><td>更改留痕率 100%；原始记录文件可校验（哈希一致）比例 100%</td></tr>
+<tr><td>直采优先 + 无法直采时可追溯</td><td>补充要求（2025）第十七条；评审指导书附件 2 第 4 条与 4.2</td><td>采集接入层 + 采样端</td><td>能直采的走直采适配器；不能直采的必须上传可溯源的手工原始记录并与结果建立映射关系</td><td>非直采记录中具备溯源映射的比例 100%（无映射则拦截）</td></tr>
+<tr><td>定期备份</td><td>补充要求（2025）第十七条；CNAS-CL01:2018 7.11.3</td><td>数据层</td><td>自动全量 + 增量备份、异地副本、恢复演练记录；备份本身留痕</td><td>备份成功率 ≥99%，季度恢复演练 RTO ≤4 小时且有演练记录</td></tr>
+<tr><td>变更先批准再实施</td><td>补充要求（2025）第十七条；CNAS-CL01:2018 7.11.2</td><td>变更管理</td><td>变更单、影响面分析、审批留痕、实施记录、版本 diff 归档；规则升版走同一流程</td><td>变更留痕率 100%；抽查 10 次变更可完整还原审批与实施链</td></tr>
+<tr><td>操作手册与电子表格受控</td><td>补充要求（2025）第十七条、第十四条</td><td>文档受控库</td><td>手册版本受控发布；导出模板白名单 + 版本水印；外来文件（标准与修改单）受控登记</td><td>受控文档可检索率 100%；导出模板 100% 带版本标记</td></tr>
+<tr><td>外部运维的监督与评价</td><td>补充要求（2025）第十七条</td><td>运维模块</td><td>外包运维 SLA、定期评价表、按需开通与回收权限、运维操作纳入审计事件</td><td>外包机构运维记录可完整回溯；权限回收有记录</td></tr>
+<tr><td>样品流转闭环</td><td>补充要求（2025）第十七条、第十九条</td><td>样品与流转</td><td>分区存放与明显标识、样品保存运输措施、流转过程环境条件监控与记录、标识全程可追溯</td><td>流转节点留痕率 100%；分区与标识字段齐全率 100%</td></tr>
+<tr><td>样品接收检查与偏离处理</td><td>补充要求（2025）第十九条</td><td>接收模块</td><td>时效性、完整性、保存条件三项检查必填；不合格可拒收或明确告知客户并在报告中注明偏离</td><td>接收检查三项齐全率 100%；存在偏离的报告 100% 载明偏离说明</td></tr>
+<tr><td>采样客观可追溯</td><td>补充要求（2025）第十八条</td><td>移动采样端</td><td>点位与时间用具备定位、授时的设备或手持终端记录；至少 2 名监测人员在场；方案明确点位、项目、方法、频次与质控要求</td><td>双人校验通过率 100%；采样记录含定位与授时字段比例 100%</td></tr>
+<tr><td>归档与报告同包</td><td>补充要求（2025）第二十二条</td><td>归档模块</td><td>合同/任务单、方案、合同评审、分包、原始记录、审核记录与报告一并归档；电子介质替代纸质</td><td>归档完整率 100%（按包完整性校验规则判定）</td></tr>
+<tr><td>13 类基础项目能力对照</td><td>补充要求（2025）第二十三条与附录 2</td><td>标准库 + 能力表</td><td>类别与基础项目的受控映射；申请任一类别时提示缺失的基础项目</td><td>13 个类别的映射齐备；缺项自动提示准确率 100%</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 P1（影响报告质量与扩项）</h3>
+<table class="tight">
+<thead><tr><th style="width:16%">能力</th><th style="width:20%">来源条款</th><th style="width:14%">对应模块</th><th style="width:28%">实现要点</th><th style="width:22%">验收判据</th></tr></thead>
+<tbody>
+<tr><td>报告必备信息</td><td>补充要求（2025）第二十一条</td><td>报告模块</td><td>主要仪器设备名称、型号、编号、是否租用/借用；必要时含采样点位布设信息；符合性声明需审核与授权签字人具备判定能力</td><td>报告必填字段齐全率 100%；声明类报告 100% 触发职责分离校验</td></tr>
+<tr><td>方法验证与原始记录</td><td>补充要求（2025）第十六条</td><td>验证模块</td><td>初次使用标准方法前的验证项清单（人员、设施环境、仪器、试剂标准物质、原始记录与报告格式、方法性能指标）；验证报告附全过程原始记录</td><td>验证记录中原始记录附件齐全率 100%</td></tr>
+<tr><td>全过程质控与控制限</td><td>补充要求（2025）第二十条</td><td>质控模块</td><td>质控措施覆盖全流程；按标准或质控数据统计制定控制限；空白、平行、加标等按标准设置必填或告警</td><td>质控记录完整率 100%；超限自动告警命中率 100%</td></tr>
+<tr><td>外来文件受控与换版管理</td><td>补充要求（2025）第十四条</td><td>标准库</td><td>标准、修改单、排放标准、监测技术规范进入受控台账；换版触发受影响规则与断言的重新评估</td><td>外来文件受控登记率 100%；换版影响可一键列出</td></tr>
+<tr><td>报告赋码与监管平台上传</td><td>2026-03 智慧监管攻坚行动方案（要求报告赋码、数据实时上传、全程留痕）</td><td>对接层</td><td>赋码生成与唯一性校验；按省适配上传协议与字段映射；回执入库、失败重试</td><td>赋码成功率 ≥99%；上传回执入库率 100%；全程留痕率 100%</td></tr>
+<tr><td>标准别名映射</td><td>地方与团标参照（南京 DB3201/T 1237—2024 数据字典等）</td><td>标准库</td><td>标准名 ↔ 基础项目名 ↔ 方法名 ↔ 参数名四层映射；同义与易混名称消歧</td><td>映射覆盖率 ≥95%，抽检准确率 ≥95%</td></tr>
+</tbody>
+</table>
+
+<h3>7.3 P2（进高端客户与规模化时补）</h3>
+<table class="tight">
+<thead><tr><th style="width:16%">能力</th><th style="width:20%">来源/依据</th><th style="width:14%">对应模块</th><th style="width:28%">实现要点</th><th style="width:22%">验收判据</th></tr></thead>
+<tbody>
+<tr><td>仪器直采与开放格式集成</td><td>补充要求（2025）第十七条直采优先；开放格式可降低集成成本</td><td>采集接入层</td><td>型号 + SN 配置化适配器；支持串口、网络、文件与图谱解析三类通道；原始文件与谱图留存</td><td>≥3 型号接入；新增型号零代码改动；源文件留存率 100%</td></tr>
+<tr><td>多站点权限与数据隔离</td><td>补充要求（2025）第十一条、第十三条（多场所、样品独立存放与制备空间）</td><td>权限层</td><td>站点级数据范围、跨站点委托、样品分区与独立空间记录</td><td>5 站点 × 200 用户越权用例零通过</td></tr>
+<tr><td>审计追踪的深度形态</td><td>CNAS-CL01 7.11.3；国际对照显示欧洲领先点在审计追踪产品化深度</td><td>审计与证据层</td><td>只追加事件表 + 哈希链 + 签名哈希 + 证据包导出</td><td>证据包可独立导出并自校验通过</td></tr>
+<tr><td>电子记录标准对齐</td><td>RB/T 264-2026《检验检测机构电子记录通用要求》（2026-10-01 实施，现行）</td><td>文档与记录层</td><td>按条款逐条对照实现（条款文本尚未取得，需先补原件）</td><td>条款对照表完成率 100%（取得原文后）</td></tr>
+<tr><td>ELN / 知识沉淀</td><td>参照国际产品形态</td><td>知识库</td><td>仅在 S4 后按客户明确需求评估，不自建</td><td>不纳入本期验收</td></tr>
+</tbody>
+</table>
+<div class="card warn">
+<strong>这张表与前轮"必须补/不必补"的差别</strong>：前轮结论（审计追踪深度、仪器直连与开放接口、多站点权限模型必须补；GMP 级 CSV 文档包与欧盟符合性宣称不必补）在本轮被条款原文细化——审计追踪深度被落到第十五条与 CNAS 7.11.3 的具体要求上，仪器直连被落到第十七条"直采优先"上并与指导书 4.2 的手工记录上传形成一对互补要求，多站点被补上第十一条、第十三条的场所与样品存放依据。补齐顺序因此变成：直采与可追溯（P0）→ 留痕与变更（P0）→ 报告字段与质控（P1）→ 直采深度与多站点（P2）。
+</div>
+<h2 id="s7">八、与现有资产的对接</h2>
+
+<p>已有资产不是包袱，是第一批规则与断言的原料。下面逐项给出"哪块已有资产、变成什么、进入哪个阶段"。</p>
+
+<table class="tight">
+<thead><tr><th style="width:18%">已有资产</th><th style="width:28%">现状</th><th style="width:30%">转成什么</th><th style="width:24%">落地阶段与判据</th></tr></thead>
+<tbody>
+<tr><td>扩项能力表模块的 5 条硬断言</td><td>已可运行：34 项 / 40 个标准行 / 8 项填限制范围 / 11 行无编号 / 水类基础项 1–18</td><td>直接作为 S0 评估集的基线断言；解析层的已知缺陷样本（续行序号空但标准非空、第 10 项缺右括号、单格塞 31 个参数）成为解析器回归样本</td><td>S0：5 条断言全部转绿且缺陷样本可复现拦截；判据＝解析层对 5 类缺陷样本 100% 命中</td></tr>
+<tr><td>扩项模块的解析坑</td><td>参数按顿号切不按逗号；空序号续行须归并到上一项；序号是数值型</td><td>写成"输入规范化规则"进规则仓，作为数据接入层的前置断言，而不是散落在代码里</td><td>S0：三条规范化规则入库并有正反例断言</td></tr>
+<tr><td>环境采样 App 原型</td><td>定位为采样记录 + 样品流转 + 喂申报材料的入口；已有校验项</td><td>现有校验项升级为采样端断言（点位、授时、双人在场、现场质控项必填、照片与定位、保存剂与保存条件）</td><td>S1：采样端断言覆盖必填字段 ≥90%，离线 8 小时零丢失</td></tr>
+<tr><td>《案例集锦》第（四）（九）篇</td><td>已核实 4 条评审现场不符合场景：某系统采集数据未做适用性验证（7.11.2）、液相工作站未分级授权、LIMS 无定期与异地备份（7.11.3 a–e）、体系文件未明确 LIMS 说明书位置且现场人员不知（7.11.5）</td><td>每条转成 1–2 条断言 + 反例样本，直接构成"评审现场最常见的 4 种挂科方式"清单</td><td>S0：4 条场景全部有对应断言且在合成样本上正确失败</td></tr>
+<tr><td>EnvFund 的规则引擎范式</td><td>已有 27 条强制规则、62 项回归测试的规则库 + 终审引擎（FastAPI）</td><td>复用其"规则即数据、回归即验证"的组织方式与 CI 组织形式，扩展为受控规则仓；可直接移植 DSL 求值与回归执行框架</td><td>S0：规则引擎骨架直接复用 EnvFund 实现，节省约 3 周</td></tr>
+<tr><td>EnvStandard 标准 JSON 库</td><td>已有 GB 12348-2008 等标准 JSON</td><td>作为 S3 标准库的种子数据，但字段结构须升级为受控台账结构（版本、实施日期、被替代关系、要点、来源链接、获取状态）</td><td>S3：种子数据 100% 完成字段升级并可被规则引用</td></tr>
+<tr><td>EnvWork 采样字段模板与 CMA·CNAS 核查总表</td><td>已有采样字段模板、角色化核查清单</td><td>作为采样端字段基线与"评审核查项"到断言的映射表骨架</td><td>S1：核查总表条目中属于信息管理系统的部分 100% 映射到断言</td></tr>
+<tr><td>EnvLab / greylight-lab / EnvAI 销售系统</td><td>独立业务线：3D 剧本与交互实验集、培训系统、水生生物 AI 鉴定台、销售系统</td><td><strong>不并入 LIMS 主仓</strong>：仅通过标准 API 与单点登录集成；避免把演示型资产与生产型资产耦合，避免交付时把实验性依赖带进客户环境</td><td>全程：只暴露只读接口或演示入口，不进入交付依赖清单</td></tr>
+</tbody>
+</table>
+
+<h2 id="s8">九、风险与对策</h2>
+<table class="tight">
+<thead><tr><th style="width:18%">风险</th><th style="width:11%">等级</th><th style="width:35%">具体形态</th><th style="width:36%">对策</th></tr></thead>
+<tbody>
+<tr><td>标准换版与引用准确性</td><td><span class="badge b-bad">高</span></td><td>规则引用了已被替代的条款或版本；换版后旧数据被新规则误判</td><td>每条规则强制带条款号 + 版本 + 生效日期；规则集按生效日期分段，求值按业务时点选择；换版走影响面评估与重跑流程；标准台账记录被替代关系与获取状态</td></tr>
+<tr><td>标准全文著作权</td><td><span class="badge b-bad">高</span></td><td>把标准正文整段入库或整段复制进规则与宣传材料</td><td>只抽条款要点（自述摘要）、条款号与官方链接；规则里标注"要点摘要"而非"原文引用"；产品内不提供标准全文；对外材料引用控制在必要范围</td></tr>
+<tr><td>价格战与项目制现金流</td><td><span class="badge b-bad">高</span></td><td>为拿标做低于成本价的定制；验收拖期导致回款难；定制需求侵蚀标准化</td><td>合同条款：30% 预付 + 40% 验收 + 30% 质保；定制需求走"产品化窗口"评审，超出范围的按人天计费；每个项目强制产出可复用配置而非分支代码；不参与 4.98 万/年以下的纯租赁竞标</td></tr>
+<tr><td>人力不足（1–3 人）</td><td><span class="badge b-bad">高</span></td><td>规则编写慢于标准更新；一个人同时做产品、实施与销售</td><td>规则产出外包给兼职领域专家（按条计酬 + 内部复核）；优先做 40 条高价值规则而非 400 条低价值规则；交付配置化、文档模板化；把"每阶段的演示版本"作为强制产出以复用销售材料</td></tr>
+<tr><td>信创与硬件适配成本</td><td><span class="badge b-warn">中</span></td><td>国产库与国产 OS 上的行为差异（函数、排序、并发、大小写）导致客户现场故障</td><td>限定 SQL 子集；接口抽象（存储、调度）；S4 设专门的信创适配里程碑并在达梦与金仓上跑全量回归；不支持的信创组合在合同里写明</td></tr>
+<tr><td>被"做通用 LIMS"的诱惑</td><td><span class="badge b-warn">中</span></td><td>被药企、质检、冶金客户要求补齐通用能力，范围膨胀</td><td>把"不做什么"写进需求评审模板；通用需求一律外接（合作集成商或第三方 LIMS）而不是自建；路线图评审时以本文件第二节清单为准</td></tr>
+<tr><td>设备商渠道冲突</td><td><span class="badge b-warn">中</span></td><td>设备商既是合作方也是潜在竞争者，或要求排他</td><td>合同只签接口与联合方案，不签排他；直采适配器保持厂商中立（型号 + SN 配置化，不为单一厂商写死）</td></tr>
+<tr><td>离线同步与数据一致性</td><td><span class="badge b-warn">中</span></td><td>野外多设备离线回传出现冲突；样品质控数据被覆盖</td><td>离线记录带设备本地单调序号与时间戳；回传以服务端幂等键去重；冲突进人工复核队列；关键字段（样品标识、流转节点）服务端强制校验，不允许静默覆盖</td></tr>
+<tr><td>评审现场追问"系统自己合规吗"</td><td><span class="badge b-warn">中</span></td><td>机构反问：你们的规则库自己有没有版本与审批记录</td><td>把自身的规则库、变更单、回归报告做成与客户同规格的可导出证据（先做到再宣传）</td></tr>
+</tbody>
+</table>
+
+<h2 id="s9">十、未核实与待补清单</h2>
+
+<p>下表是本路线图的证据缺口。P0 项在对外宣传或写进投标文件前必须补齐原件。</p>
+<table class="tight">
+<thead><tr><th style="width:8%">优先级</th><th style="width:30%">待补项</th><th style="width:32%">现状与影响</th><th style="width:30%">补齐方式</th></tr></thead>
+<tbody>
+<tr><td><span class="badge b-p0">P0</span></td><td>《生态环境监测机构信息管理系统现场评审指导书》（条文释义附件 2）全文条款</td><td>存在性与总体要求已核实（广东省局 2026-07-03 答复引述第 4 条与 4.2）；全文未取得。莆田站公告所附附件为图片型文档，未能提取文本。影响：S2 中"直采优先"与"手工记录上传"的判定细则不完整</td><td>向属地市场监管局或编制单位索取官方文本；或从其他省市公开转载件交叉比对</td></tr>
+<tr><td><span class="badge b-p0">P0</span></td><td>2026-03 智慧监管攻坚行动方案原件与"报告赋码"具体编码规则</td><td>沿用前轮结论（要求报告赋码、数据实时上传、全程留痕）；原件与赋码规则未取得。影响：P1 赋码模块的编码规则无法定稿</td><td>检索生态环境部及省级生态环境厅原文与附件</td></tr>
+<tr><td><span class="badge b-p0">P0</span></td><td>各地生态环境数据平台的上传协议与字段映射</td><td>未核实。影响：S2 适配器抽象能否成立</td><td>先做 2 个省，用真实接口文档验证抽象；拿不到接口文档的省份先做人工上传 + 回执登记</td></tr>
+<tr><td><span class="badge b-p1">P1</span></td><td>RB/T 264-2026 条款文本</td><td>标准号、发布与实施日期、现行状态、备案号（107775-2026）、备案公告（2026 年第 8 号）已核实；条款文本未取得。影响：P2 电子记录对齐无法逐条实现</td><td>通过认证认可标准化信息服务平台（rbtest.cnca.cn）下载全文</td></tr>
+<tr><td><span class="badge b-p1">P1</span></td><td>RB/T 132-2026 条款内部表述</td><td>公开 PDF 正文使用无 Unicode 映射字体，中文无法提取；章节要点来自公开解读，按未核实处理。影响：架构与分期与该指南的对齐说明只能写"参考章节结构"而非"符合条款"</td><td>取可复制文本版本或人工核对 PDF 页面</td></tr>
+<tr><td><span class="badge b-p1">P1</span></td><td>T/CITS 0042-2023 条款号逐条比对与附录 A</td><td>附录 A（按 GB/T 27025-2019 的数据架构描述）未取得，其复用价值最高。影响：字段级规则的第二来源缺失</td><td>向中国检验检测学会或标准购买渠道获取</td></tr>
+<tr><td><span class="badge b-p1">P1</span></td><td>2025 版《生态环境手工监测质量管理技术导则》是否正式发布</td><td>未核实。影响：现场质控项规则集可能需要增补</td><td>检索生态环境部标准公告</td></tr>
+<tr><td><span class="badge b-p1">P1</span></td><td>HJ 511-2024 明细表是否收录 LIMS 子标准</td><td>未核实。影响：信息化标准体系的自证材料</td><td>查 HJ 511-2024 正文附件</td></tr>
+<tr><td><span class="badge b-p2">P2</span></td><td>《生态环境监测条例》第二十六、三十三、三十五条原文</td><td>本轮未复核，沿用前轮结论</td><td>查国务院公报原文</td></tr>
+<tr><td><span class="badge b-p2">P2</span></td><td>《案例集锦》第（四）（九）篇机构侧原文链接</td><td>场景与条款号已核实；具体篇章公开链接未核实</td><td>检索浙江省药检院官网发布页</td></tr>
+<tr><td><span class="badge b-p2">P2</span></td><td>国产数据库适配矩阵实测结果</td><td>未测。影响：S4 信创适配承诺</td><td>在达梦与金仓环境跑全量回归集后出矩阵</td></tr>
+<tr><td><span class="badge b-p2">P2</span></td><td>前轮 20 条中标记录的原始公告逐条复核</td><td>本轮未逐条复核，仅沿用价格带与格局结论</td><td>引用前轮《国内LIMS软件横向对比.html》的来源清单</td></tr>
+</tbody>
+</table>
+
+<h2 id="s10">十一、参考来源清单</h2>
+<p class="legend">说明：标注"官方"的为发布机关自有站点；"官方转发"为省级政府或市场监管部门转发件；"镜像"为第三方转载，引用前需换官方原件。本轮新取得的一手证据集中在环境侧评审要求与 RB/T 264 状态。</p>
+<table class="tight">
+<thead><tr><th style="width:34%">来源</th><th style="width:12%">性质</th><th style="width:54%">链接与说明</th></tr></thead>
+<tbody>
+<tr><td>《检验检测机构资质认定生态环境监测机构评审补充要求（2025年）》全文 PDF（第十七至二十四条原文）</td><td>官方</td><td>https://www.mee.gov.cn/xxgk2018/xxgk/xxgk10/202512/W020251223747751445954.pdf （生态环境部，2025-12-16 发布，2026-01-01 施行）</td></tr>
+<tr><td>市场监管总局 生态环境部关于印发《补充要求（2025年）》的通知（国市监检测规〔2025〕4号）</td><td>官方转发</td><td>https://amr.hunan.gov.cn/amr/zwx/xxgkmlx/ywx/rkyjyx/zlxz/202601/33888964/files/770856d1e3b9492b992eee8a8ab3c71a.pdf （湖南省生态环境局转发件）</td></tr>
+<tr><td>市场监管总局认可检测司关于印发《〈补充要求（2025年）〉条文释义》的函（市监检测（司）函〔2026〕51号，2026-04-20；附件 1 专用设备现场评审指导书、附件 2 信息管理系统现场评审指导书）</td><td>镜像（官方原件待取）</td><td>https://zyjk.xinanli.com/d/file/2026-05-12/市监检测总局认可检测司关于印发…2026〕51号 2026.04.20.pdf （第三方镜像，链接较长，检索标题可得）</td></tr>
+<tr><td>广东省市场监督管理局对《补充要求（2025年）》条文的答复（引述指导书附件 2 第 4 条"数据采集要求"与 4.2"其他采集方式"）</td><td>官方</td><td>https://amr.gd.gov.cn/hdjlpt/detail?pid=3462564 （2026-07-03 答复）</td></tr>
+<tr><td>一图读懂｜生态环境监测机构评审补充要求条文释义</td><td>官方</td><td>https://www.mee.gov.cn/zcwj/zcjd/202606/t20260601_1157619.shtml （生态环境部，2026-06-01）</td></tr>
+<tr><td>莆田市环境监测站关于拟采购实验室信息管理系统的相关公告（功能要求逐条、评审要求指向指导书附件 1）</td><td>官方</td><td>https://sthjj.putian.gov.cn/xxgk/gsgg/202610/t20261013_2239035.htm （2026-10-13；未列预算与成交价）</td></tr>
+<tr><td>RB/T 264-2026《检验检测机构电子记录通用要求》标准信息（发布 2026-08-06、实施 2026-10-01、现行、备案号 107775-2026、备案公告 2026 年第 8 号）</td><td>官方</td><td>https://std.samr.gov.cn/hb/search/stdHBDetailed?id=594D2E7DD9D0A3B2E06397BE0A0A4EE3 ；列表见 https://hbba.sacinfo.org.cn/stdList?ministry=scjdglzj</td></tr>
+<tr><td>国家认监委关于公布《检验检测机构数字化建设指南》等 15 项认证认可行业标准的公告（2026 年第 15 号，2026-08-06 发布，2026-10-01 实施）</td><td>官方</td><td>https://rbtest.cnca.cn/cnca_kfs/file/downportal?md5=d385ba52749e08de3b70868f5352a6a1 ；报道见 https://www.cqn.com.cn/zgzlb/content/2026-08/13/content_9168513.htm</td></tr>
+<tr><td>认证认可标准化信息服务平台（RB/T 132-2026、RB/T 264-2026 全文查询入口）</td><td>官方</td><td>http://rbtest.cnca.cn/</td></tr>
+<tr><td>HJ 212-2025《污染物自动监测监控系统数据传输技术要求》2026-01-01 实施、设备唯一标识与全流程溯源（相邻领域参考，适用范围为污染源自动监测联网传输，不等于实验室报告赋码）</td><td>官方 + 报道</td><td>https://www.envsc.cn/details/index/9176 ；https://www.hd.gov.cn/m/sjbmdt/202601/t20260123_2186180.html （邯郸市生态环境局）</td></tr>
+<tr><td>国内 LIMS 厂商格局、功能矩阵与 20 条可复核中标记录（价格带 4.98 万/年 – 601.6 万；40–80 万档无产品形态）</td><td>内部前轮产物</td><td>《国内LIMS软件横向对比.html》（storage://user），含逐条来源链接；本轮未逐条复核原公告</td></tr>
+<tr><td>欧洲与中国 LIMS 能力对照（欧洲领先点在合规工程深度而非产品本身；必须补审计追踪深度、仪器直连与开放接口、多站点权限）</td><td>内部前轮产物</td><td>《欧洲与中国LIMS能力对照.html》（storage://user）</td></tr>
+<tr><td>标准源流（技术起源在美国、制度母本链为 ISO 导则 25 → ISO/IEC 17025 → GB/T 27025-2019 / CNAS-CL01；ASTM E1578-18(2026) 为唯一 LIMS 专门标准）</td><td>内部前轮产物</td><td>《LIMS标准源流图谱.html》（storage://user）</td></tr>
+<tr><td>环境检测 LIMS 标准规范索引（国家级无专门 LIMS 标准；地方与团标参照清单）</td><td>内部前轮产物</td><td>《环境检测LIMS标准规范索引.html》（storage://user）</td></tr>
+<tr><td>CNAS-CL01:2018 第 7.11 条（7.11.2 / 7.11.3 / 7.11.5）与浙江省药检院《案例集锦》第（四）（九）篇不符合场景</td><td>已核实（前轮）</td><td>官方原文链接未在本文件重复引用，见前轮产物来源清单</td></tr>
+</tbody>
+</table>
+
+<h2 id="s11">十二、立刻动手的三件事</h2>
+<ol>
+<li><strong>把首批 40 条规则和评估集建起来（两周）。</strong>来源就三处：补充要求第十七至二十二条、CNAS-CL01 7.11 的三条、案例集锦的四条不符合场景。每条规则必须带条款号与生效日期，每条 active 规则必须有一正一反两条例断言。已有的扩项 5 条硬断言与 EnvFund 规则引擎框架直接复用，不另起炉灶。这一步完成后，产品第一次有"可回归的合规能力"这个卖点。</li>
+<li><strong>用莆田那份采购公告当需求模板，逐条做功能与断言对照（一天）。</strong>它是监测站侧需求写法的现成样板，把"优先直采、原始文件与谱图留存、权限与操作日志、变更先批准并留痕、评审要求指向指导书"五条拆成产品功能点与断言，形成销售可直接用的对照表，同时暴露产品缺口。</li>
+<li><strong>把《评审指导书》附件 2 的全文拿到手（一到两周的对外沟通）。</strong>它是环境侧唯一直接指导"系统该怎么被查"的官方文件，也是"条款→规则→断言"最细的规则源。拿到原件后，规则库第一版才算有权威依据；拿不到就在产品里明确标注"依据公开转述整理，待原文校对"，不要对外宣称完全符合。</li>
+</ol>
+
+<div class="card">
+<strong>一句话收口</strong>：这个产品唯一必须做成"资产"而不是"功能"的东西，是标准条款到可回归断言的这条编译链；其余模块能借力、可以后补，这条链补不上，产品就退回成第八家可核厂商，并且是成本最高的那一家。
+</div>
+
+<footer class="doc">
+本文件为单文件离线版：无外部字体、无外部脚本、无 CDN，双击即可在浏览器打开并打印。文中所有事实性表述均带来源链接或标注核实状态；未取得原件的一律标注"未核实"，未编造标准号、条款号、价格与网址。编制日期 2026-11-06，版本 v1.0。
+</footer>
+</div>
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+@media print{.env-contact-card{margin-top:16px;padding:9px 0 0;background:none;border-top:1px solid #999;font-size:10px}.env-contact-card a{color:#000;border:0}}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地下水环境监测技术规范 HJ 164-2020 图解</title>
+<meta name="description" content="图解 HJ 164-2020《地下水环境监测技术规范》：污染源上游对照与下游扇形布点、饮用水源区 7/10 个与每 25 km² 加 1 个、工业集聚区 1+5+内部 3～5 个/10 km² 的数量、监测井滤水管与保护筒尺寸、洗井三组结束判据（浊度≤10 NTU 等）、五段采样顺序与 10% 现场平行/空白质控。">
+<style>
+:root{
+  --paper:#f5f2ea;
+  --card:#fffdf7;
+  --ink:#22291f;
+  --ink-2:#4a5347;
+  --ink-3:#77806f;
+  --line:#ddd6c4;
+  --green:#2f6f4f;
+  --green-2:#4f9a72;
+  --green-pale:#e4efe6;
+  --earth:#a5703a;
+  --earth-pale:#f2e6d4;
+  --warn:#b4472f;
+  --warn-pale:#f8e3dc;
+  --gold:#c8992f;
+  --blue:#3a6a8c;
+  --blue-pale:#e1ecf3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,242,234,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1060px;margin:0 auto;padding:8px 20px;
+  display:flex;align-items:center;gap:14px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.topbar-in::-webkit-scrollbar{display:none}
+.brand{font-size:12px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap;font-weight:600}
+.topbar nav{display:flex;gap:2px;white-space:nowrap}
+.topbar nav a{
+  font-size:13px;color:var(--ink-2);padding:4px 9px;border-radius:6px;
+}
+.topbar nav a:hover{background:var(--green-pale);color:var(--green);text-decoration:none}
+
+/* ===== 封面 ===== */
+.hero{
+  padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-size:11px;letter-spacing:.28em;color:var(--earth);font-weight:700;
+  margin:0 0 18px;
+}
+.hero h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.16;margin:0 0 6px;
+  letter-spacing:-.01em;font-weight:800;
+}
+.hero h1 .num{color:var(--green);display:inline-block}
+.hero .sub{font-size:clamp(14px,2vw,17px);color:var(--ink-2);margin:14px 0 0;max-width:44em}
+.hero .sub b{color:var(--ink)}
+.meta{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;
+  padding-top:22px;border-top:1px dashed var(--line);
+}
+.meta div{font-size:13px;color:var(--ink-3)}
+.meta div b{display:block;font-size:14px;color:var(--ink);font-weight:600;letter-spacing:.01em}
+.hero-note{
+  margin-top:26px;font-size:13px;color:var(--ink-3);
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 8px 8px 0;
+}
+
+/* ===== 章节 ===== */
+section{scroll-margin-top:64px;margin-bottom:64px}
+h2{
+  font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0 0 6px;font-weight:800;
+  letter-spacing:-.01em;
+}
+h2 .idx{
+  display:inline-block;min-width:1.9em;font-size:.62em;font-weight:800;
+  color:#fff;background:var(--green);border-radius:6px;
+  padding:3px 8px;margin-right:12px;vertical-align:.18em;letter-spacing:.04em;
+}
+h3{
+  font-size:17px;margin:34px 0 10px;font-weight:700;
+  padding-left:12px;border-left:3px solid var(--green-2);line-height:1.5;
+}
+h3 small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:8px}
+p{margin:0 0 14px}
+.lead{font-size:17px;color:var(--ink-2);margin-bottom:22px}
+.lead b{color:var(--ink)}
+
+/* 条款出处标签 */
+.src{
+  display:inline-block;font-size:11.5px;line-height:1.5;letter-spacing:.02em;
+  color:var(--earth);background:var(--earth-pale);
+  border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:.12em;
+  font-weight:600;white-space:nowrap;
+}
+.quote{
+  margin:16px 0;padding:12px 16px 12px 15px;
+  background:#fbf8f0;border-left:3px solid var(--earth);
+  font-size:14.5px;color:var(--ink-2);border-radius:0 6px 6px 0;
+}
+.quote::before{content:"原文";display:block;font-size:10.5px;letter-spacing:.2em;color:var(--earth);font-weight:700;margin-bottom:3px}
+
+/* 卡片 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin:20px 0;
+}
+.card.tight{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* 图 */
+figure{
+  margin:24px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:18px 18px 12px;overflow:hidden;
+}
+figure svg{display:block;width:100%;height:auto}
+figcaption{
+  font-size:13px;color:var(--ink-3);margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--line);line-height:1.7;
+}
+figcaption b{color:var(--ink-2);font-weight:600}
+
+/* SVG 通用 */
+svg text{font-family:inherit;fill:var(--ink)}
+.s10{font-size:10px}.s11{font-size:11px}.s12{font-size:12px}.s13{font-size:13px}.s14{font-size:14px}
+.b{font-weight:700}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.axis{stroke:#c9c2b0;stroke-width:1}
+.grid-l{stroke:#e7e1d2;stroke-width:1;fill:none}
+.frame{fill:#fdfbf5;stroke:#d8d1be;stroke-width:1.2}
+.dot{fill:var(--green)}
+.dot-alt{fill:var(--earth)}
+.dim{stroke:var(--ink-3);stroke-width:1}
+.dim-t{font-size:10.5px;fill:var(--ink-2)}
+.arrow-h{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+
+/* 列表 */
+ul.plain,ol.plain{margin:0 0 14px;padding-left:1.3em}
+ul.plain li,ol.plain li{margin-bottom:7px}
+ul.plain li::marker{color:var(--green-2)}
+ol.plain li::marker{color:var(--green);font-weight:700}
+
+/* 要点条 */
+.key{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--green-pale);border-radius:10px;padding:14px 18px;margin:18px 0;
+  font-size:15px;
+}
+.key .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--green);border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:3px}
+.key p{margin:0}
+.key p b{color:var(--green)}
+
+/* 提示 / 争议 */
+.note{
+  background:#fdf8e8;border:1px solid #e8d9a8;border-radius:10px;
+  padding:14px 18px;margin:18px 0;font-size:14.5px;color:#5a4a1e;
+}
+.note strong{color:#7a5c12}
+.dispute{
+  background:var(--warn-pale);border:1px solid #e6b6a6;border-radius:10px;
+  padding:14px 18px;margin:14px 0;font-size:14.5px;color:#6d2a19;
+}
+.dispute .tag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  background:var(--warn);color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;
+}
+
+/* 表格 */
+.tblwrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid #ece7da;vertical-align:top}
+th{background:#f0ece0;font-weight:700;font-size:13px;color:var(--ink-2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--green)}
+
+/* 时间线（HTML 版） */
+.tl{list-style:none;margin:22px 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green-2),var(--earth))}
+.tl li{position:relative;padding:0 0 18px 34px}
+.tl li::before{
+  content:"";position:absolute;left:3px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:3px solid var(--green);
+}
+.tl li b{display:block;font-size:15px}
+.tl li span{font-size:14px;color:var(--ink-2)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding-top:26px;margin-top:70px;font-size:13px;color:var(--ink-3);line-height:1.9}
+footer b{color:var(--ink-2)}
+.toc{columns:2;column-gap:34px}
+@media(max-width:620px){.toc{columns:1}}
+.toc a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink-2);border-bottom:1px dotted #e2dccc}
+.toc a:hover{color:var(--green);text-decoration:none}
+.toc a span{color:var(--ink-3);font-size:12px;margin-right:8px;font-family:ui-monospace,Menlo,monospace}
+
+/* ===== 扩展组件 ===== */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:23px;line-height:1.25;color:var(--green);font-weight:800;font-family:ui-monospace,Menlo,Consolas,monospace}
+.stat span{font-size:12px;color:var(--ink-3);display:block;margin-top:3px;line-height:1.5}
+@media(max-width:760px){.stat-row{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:3px 11px;color:var(--ink-2)}
+.chip.on{background:var(--green-pale);border-color:#bfd8c8;color:var(--green);font-weight:600}
+.chip.warn{background:var(--warn-pale);border-color:#e6b6a6;color:var(--warn);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-3);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.small{font-size:13.5px;color:var(--ink-2)}
+.hr{height:1px;background:var(--line);margin:26px 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--green-pale);color:var(--green);margin-right:6px;letter-spacing:.02em}
+.badge.future{background:var(--warn-pale);color:var(--warn)}
+.badge.old{background:#ece7da;color:var(--ink-3)}
+.card h4{margin:0 0 6px;font-size:15px}
+.mini{font-size:13px}
+.mini th,.mini td{padding:6px 9px}
+.center{text-align:center}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:10px 0}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0}
+figure.wide{padding:14px 14px 10px}
+.two-col{columns:2;column-gap:30px}
+@media(max-width:700px){.two-col{columns:1}}
+.two-col p{break-inside:avoid}
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14.5px}
+.checklist li::before{content:"□";position:absolute;left:2px;top:-1px;color:var(--earth);font-size:16px}
+@media print{
+  .topbar{display:none}
+  body{background:#fff}
+  section{page-break-inside:auto}
+  figure{page-break-inside:avoid}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="brand">HJ 164-2020 图解</span>
+  <nav>
+    <a href="#flow">总览</a>
+    <a href="#layout">布点逻辑</a>
+    <a href="#count">点位数</a>
+    <a href="#well">建井</a>
+    <a href="#purge">洗井</a>
+    <a href="#sample">采样</a>
+    <a href="#freq">频次</a>
+    <a href="#keep">保存交接</a>
+    <a href="#qc">质控</a>
+    <a href="#ver">版本</a>
+    <a href="#doubt">存疑处</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">中华人民共和国国家生态环境标准 · 图解版</p>
+  <h1>地下水环境监测技术规范<br><span class="num">HJ 164-2020</span></h1>
+  <p class="sub">Technical specifications for environmental monitoring of groundwater<br>
+  从“点布在哪”到“水怎么取出来”的一整套规矩：<b>监测点布设、监测井建设与管理、洗井、采样、保存运输、质控、资料整编</b>。本页把数量和尺寸照原文画出来，原文没写死的地方单独标注。</p>
+  <div class="meta">
+    <div><b>2020-12-01</b>发布</div>
+    <div><b>2021-03-01</b>实施</div>
+    <div><b>代替</b>HJ/T 164-2004</div>
+    <div><b>生态环境部</b>发布</div>
+    <div><b>11 章 + 附录 A～F</b>（A 为规范性）</div>
+  </div>
+  <div class="hero-note">版本提示：本标准实施之日起，HJ/T 164-2004 废止。与 2004 版相比，新增了饮用水源保护区与补给区、污染源及周边的布点要求，新增监测井术语与标识，取消了信息系统建设与实验室质控指标规范性附录。本页依据 2020 版发布稿逐条核对，核对日期 2026-11-29。</div>
+</header>
+
+<section id="flow">
+  <h2><span class="idx">01</span>一口井从选址到出数，要走七步</h2>
+  <p class="lead">地下水监测和地表水不一样：<b>点要先布在纸上，井要先建在地下，水要先洗出来</b>。这三步任何一步省了，采到的水都不代表目标含水层。</p>
+  <div class="quote">本标准规定了地下水环境监测点布设、环境监测井建设与管理、样品采集与保存、监测项目和分析方法、监测数据处理、质量保证和质量控制以及资料整编等方面的要求。本标准适用于区域层面、饮用水源保护区和补给区、污染源及周边等区域的地下水环境的长期监测。其他形式的地下水环境监测可参照执行。<span class="src">1 适用范围</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="地下水监测七个环节">
+      <defs><marker id="a164" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+      <rect x="14" y="40" width="180" height="64" rx="9" class="frame"/><text x="30" y="66" class="s11" fill="#77806f">第 4 章</text><text x="30" y="88" class="s14 b">监测点布设</text>
+      <path d="M194,72 L226,72" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="228" y="40" width="180" height="64" rx="9" class="frame"/><text x="244" y="66" class="s11" fill="#77806f">第 5 章</text><text x="244" y="88" class="s14 b">建井与管理</text>
+      <path d="M408,72 L440,72" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="442" y="40" width="170" height="64" rx="9" fill="#e4efe6" stroke="#8fbe9f"/><text x="458" y="66" class="s11" fill="#4a7a5e">6.3.3</text><text x="458" y="88" class="s14 b">洗井</text>
+      <path d="M612,72 L644,72" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="646" y="40" width="170" height="64" rx="9" class="frame"/><text x="662" y="66" class="s11" fill="#77806f">第 6 章</text><text x="662" y="88" class="s14 b">样品采集</text>
+      <path d="M816,72 L848,72" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="850" y="40" width="136" height="64" rx="9" class="frame"/><text x="866" y="66" class="s11" fill="#77806f">第 7 章</text><text x="866" y="88" class="s14 b">保存交接</text>
+      <path d="M918,104 L918,136 L786,136 L786,160" fill="none" stroke="#c9c2b0" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#a164)"/>
+      <rect x="850" y="168" width="136" height="58" rx="9" class="frame"/><text x="864" y="192" class="s11" fill="#77806f">第 8～10 章</text><text x="864" y="212" class="s13 b">分析与质控</text>
+      <path d="M850,197 L818,197" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="646" y="168" width="170" height="58" rx="9" class="frame"/><text x="660" y="192" class="s11" fill="#77806f">第 9 章</text><text x="660" y="212" class="s13 b">数据处理</text>
+      <path d="M646,197 L614,197" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="442" y="168" width="170" height="58" rx="9" fill="#f2e6d4" stroke="#d3b48d"/><text x="456" y="192" class="s11" fill="#8a5f30">第 11 章</text><text x="456" y="212" class="s13 b">资料整编</text>
+      <text x="14" y="238" class="s11" fill="#77806f">洗井是地下水特有的环节：井建好要洗，采样前还要再洗，两次目的不同。</text>
+    </svg>
+    <figcaption><b>图 1</b>　章节骨架。第 5 章建井、6.3.3 洗井、第 6 章采样是现场三段；第 7 章保存交接和第 8～10 章分析与质控决定数据能不能用。</figcaption>
+  </figure>
+</section>
+
+<section id="layout">
+  <h2><span class="idx">02</span>布点逻辑：先顺着地下水流向，再补两侧</h2>
+  <p class="lead">地下水流向就是污染物的“传送带”。所以规范的主线是：<b>上游设对照，下游设污染扩散，两侧补漏，内部盯源</b>。</p>
+  <div class="grid2">
+    <div class="card tight"><h4>四条布点原则 <span class="src">4.1</span></h4><p class="small">总体上能反映区域地下水环境质量；点位不宜变动，保持数据连续性；考虑成井方法、技术水平和采样可行性；<b>定期（如每 5 年）</b>评价监测网运行状况并优化调整。</p></div>
+    <div class="card tight"><h4>空间布设 <span class="src">4.2</span></h4><p class="small">面积较大的区域，以沿地下水流向为主、垂直流向为辅；同一水文地质单元按补给、径流、排泄布控制点；多个含水层时用<b>层位明确的分层监测井</b>。</p></div>
+  </div>
+  <div class="quote">对地下水构成影响较大的区域，如化学品生产企业以及工业集聚区在地下水污染源的上游、中心、两侧及下游区分别布设监测点；尾矿库、危险废物处置场和垃圾填埋场等区域在地下水污染源的上游、两侧及下游分别布设监测点，以评估地下水的污染状况。<span class="src">4.2.3</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 450" role="img" aria-label="污染源周边地下水监测点布设示意">
+      <defs><marker id="a164b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a6a8c"/></marker></defs>
+      <!-- 地下水流向 -->
+      <path d="M120,60 L880,60" stroke="#3a6a8c" stroke-width="1.6" marker-end="url(#a164b)"/>
+      <text x="430" y="48" class="s12" fill="#3a6a8c">地下水流向</text>
+      <!-- 污染源 -->
+      <rect x="390" y="150" width="220" height="110" rx="10" fill="#f2e6d4" stroke="#c9a06a"/>
+      <text x="430" y="188" class="s14 b" fill="#8a5f30">污染源 / 工业集聚区</text>
+      <text x="430" y="212" class="s11" fill="#8a5f30">主要污染源附近的下游</text>
+      <text x="430" y="232" class="s11" fill="#8a5f30">同类型污染源各布 1 个</text>
+      <!-- 上游对照 -->
+      <circle cx="500" cy="104" r="9" fill="#2f6f4f"/>
+      <text x="516" y="110" class="s12 b" fill="#2f6f4f">① 对照点 1 个</text>
+      <text x="516" y="128" class="s11" fill="#77806f">设在地下水流向上游边界</text>
+      <!-- 下游扇形 -->
+      <circle cx="440" cy="330" r="9" class="dot"/>
+      <circle cx="500" cy="348" r="9" class="dot"/>
+      <circle cx="560" cy="330" r="9" class="dot"/>
+      <path d="M500,262 L440,318" stroke="#9c9482" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M500,262 L500,336" stroke="#9c9482" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M500,262 L560,318" stroke="#9c9482" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="408" y="382" class="s12 b" fill="#2f6f4f">② 下游扇形 ≥3 个</text>
+      <text x="408" y="400" class="s11" fill="#77806f">垂直于流向呈扇形布设</text>
+      <!-- 两侧 -->
+      <circle cx="344" cy="205" r="9" class="dot-alt"/>
+      <circle cx="656" cy="205" r="9" class="dot-alt"/>
+      <text x="250" y="180" class="s12 b" fill="#a5703a">③ 两侧各 1 个</text>
+      <text x="652" y="180" class="s12 b" fill="#a5703a">③ 沿流向两侧</text>
+      <!-- 内部 -->
+      <circle cx="408" cy="170" r="6" fill="#b4472f"/>
+      <circle cx="408" cy="244" r="6" fill="#b4472f"/><circle cx="590" cy="170" r="6" fill="#b4472f"/>
+      <text x="612" y="214" class="s12 b" fill="#b4472f">④ 集聚区内部</text>
+      <text x="612" y="232" class="s11" fill="#77806f">3～5 个/10 km²，总数 ≥3 个</text>
+      <text x="40" y="432" class="s11" fill="#77806f">注：图为示意。工业集聚区对照点 1 个、污染扩散点至少 5 个（扇形≥3＋两侧各1）、内部 3～5 个/10 km²，依据 4.3.3.1.1。</text>
+    </svg>
+    <figcaption><b>图 2</b>　污染源周边的“1＋5＋内部”结构。上游对照点不能省：没有它，下游检出什么都说明不了是本项目带来的。</figcaption>
+  </figure>
+</section>
+
+<section id="count">
+  <h2><span class="idx">03</span>点位数：按对象查表，不按面积平均</h2>
+  <p class="lead">规范给的是<b>最低数量</b>，且不同类型的对象算法完全不同。做方案时先判断对象属于哪一类，再套数。</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>监测对象</th><th>对照点</th><th>污染扩散 / 监测点</th><th>内部或加密</th></tr></thead>
+    <tbody>
+      <tr><td><b>饮用水源保护区与补给区</b>（孔隙水、风化裂隙水）</td><td>—</td><td>面积 &lt;50 km²：≥7 个；50～100 km²：≥10 个；&gt;100 km²：每增加 25 km² 至少增加 1 个</td><td>按网格法布设</td></tr>
+      <tr><td><b>饮用水源保护区与补给区</b>（岩溶水）</td><td>—</td><td>主管道 ≥3 个；一级支流管道 &gt;2 km 布 2 个，&lt;2 km 布 1 个</td><td>构造裂隙水参照岩溶水</td></tr>
+      <tr><td><b>工业集聚区</b></td><td>1 个，上游边界</td><td>≥5 个：垂直流向扇形 ≥3 个，两侧沿流向各 1 个</td><td>3～5 个/10 km²；&gt;100 km² 每增 15 km² 至少加 1 个；总数 ≥3 个</td></tr>
+      <tr><td><b>集聚区外工业企业</b></td><td>1 个，上游边界</td><td>≥3 个，下游及两侧均 ≥1 个</td><td>1～2 个/10 km²；&gt;100 km² 每增 15 km² 至少加 1 个；布在污染隐患区</td></tr>
+      <tr><td><b>矿山开采区</b>（同一水文地质单元）</td><td>1 个，影响区上游边界</td><td>≥3 个，下游及两侧均 ≥1 个；尾矿库下游 30～50 m 设 1 个</td><td>—</td></tr>
+      <tr><td><b>矿山开采区</b>（不同水文地质单元）</td><td>2 个，矿山与尾矿库影响区上游边界 30～50 m</td><td>≥3 个，下游及两侧均 ≥1 个；尾矿库下游 30～50 m 1 个；采区与分选区各 1 个</td><td>—</td></tr>
+      <tr><td><b>加油站</b></td><td>—</td><td>流向清楚：下游距埋地油罐 5～30 m 至少 1 个；流向不清：3 个呈三角形，距罐 5～30 m</td><td>—</td></tr>
+      <tr><td><b>再生水农用区</b></td><td>1 个，上游边界</td><td>≥6 个：两侧各 1 个，农用区及下游 ≥4 个；面积 &gt;100 km² 时 ≥20 个，并以 100 km² 为起点每增 15 km² 加 1 个</td><td>—</td></tr>
+      <tr><td><b>畜禽养殖场 / 小区</b></td><td>1 个，上游边界</td><td>≥3 个，下游及两侧均 ≥1 个</td><td>面积 &gt;1 km² 时场区内加 2 个</td></tr>
+      <tr><td><b>高尔夫球场</b></td><td>1 个，上游边界</td><td>≥3 个，下游及两侧均 ≥1 个</td><td>球场内部 ≥1 个</td></tr>
+      <tr><td><b>危废处置场 / 垃圾填埋场 / 一般固废场</b></td><td colspan="3">分别参照 GB 18598、GB 16889、GB 18599 执行（4.3.3.4～4.3.3.6）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>别把“最少”当“正好”：</strong>这些是布点下限。污染源位于水源补给区、岩溶发育复杂、浅层已污染且下游有饮用水源地时，规范都要求<b>加密</b>或增加主开采层监测点（4.2.3、4.2.4、4.2.5）。</div>
+</section>
+
+<section id="well">
+  <h2><span class="idx">04</span>建井：井管、滤水管、保护筒都有尺寸</h2>
+  <div class="split">
+    <div>
+      <ul class="plain">
+        <li><b>一井一设计、一井一编码</b>，所有监测井统一编码。<span class="src">5.1.1.1</span></li>
+        <li><b>止水与滤水管</b>：目标层与其他含水层之间做好止水；滤水管不得越层；井不得穿透目标含水层下隔水层底板。<span class="src">5.1.1.2</span></li>
+        <li><b>取水位置</b>：一般在目标含水层中部；含重质非水相液体（DNAPL）时在含水层底部与不透水层顶部；含轻质非水相液体（LNAPL）时在含水层顶部。<span class="src">5.1.1.4 c</span></li>
+        <li><b>滤水管布置</b>：丰水期需有 1 m 滤水管位于水面以上；枯水期需有 1 m 滤水管位于地下水面以下。<span class="src">5.1.1.4 d</span></li>
+        <li><b>井管内径不小于 50 mm</b>，以满足洗井和取水为准；接头不得用粘合剂或涂料，推荐螺纹连接。<span class="src">5.1.1.4 e、f</span></li>
+        <li><b>成井后必须洗井</b>，保证出水水清砂净；洗井后至少 1 个落程的定流量抽水试验，稳定时间 24 h 以上，待水位恢复后才能采水样。<span class="src">5.1.1.4 g、h</span></li>
+      </ul>
+    </div>
+    <figure class="wide">
+      <svg viewBox="0 0 420 430" role="img" aria-label="地下水监测井结构示意">
+        <path d="M30,70 L390,70" stroke="#c9c2b0" stroke-width="2"/>
+        <text x="30" y="60" class="s11" fill="#77806f">地面</text>
+        <!-- 保护筒 -->
+        <rect x="150" y="34" width="120" height="40" fill="#eef2ee" stroke="#8fbe9f"/>
+        <text x="276" y="52" class="s11" fill="#2f6f4f">保护筒 内径 24～30 cm</text>
+        <text x="276" y="68" class="s11" fill="#2f6f4f">高 50 cm，埋入平台 10 cm</text>
+        <!-- 平台 -->
+        <rect x="130" y="70" width="160" height="14" fill="#f2e6d4" stroke="#c9a06a"/>
+        <text x="296" y="84" class="s11" fill="#8a5f30">水泥平台 15 cm 厚</text>
+        <text x="296" y="100" class="s11" fill="#8a5f30">50～100 cm 方形</text>
+        <!-- 井管 -->
+        <rect x="190" y="70" width="40" height="300" fill="#fdfbf5" stroke="#9c9482"/>
+        <path d="M190,250 L230,250" stroke="#9c9482"/>
+        <text x="240" y="242" class="s11" fill="#77806f">井管内径 ≥50 mm</text>
+        <!-- 滤水管 -->
+        <rect x="190" y="250" width="40" height="90" fill="#e1ecf3" stroke="#3a6a8c"/>
+        <path d="M190,258 L230,258 M190,266 L230,266 M190,274 L230,274 M190,282 L230,282 M190,290 L230,290 M190,298 L230,298 M190,306 L230,306 M190,314 L230,314 M190,322 L230,322 M190,330 L230,330" stroke="#3a6a8c" stroke-width="0.8"/>
+        <text x="240" y="300" class="s11" fill="#3a6a8c">滤水管（不得越层）</text>
+        <!-- 水位 -->
+        <path d="M120,140 L190,140" stroke="#3a6a8c" stroke-width="1.6"/>
+        <text x="40" y="136" class="s11" fill="#3a6a8c">地下水位</text>
+        <!-- 含水层 -->
+        <rect x="60" y="230" width="310" height="140" fill="#f4f0e4"/>
+        <text x="66" y="376" class="s11" fill="#77806f">目标含水层</text>
+        <path d="M60,370 L370,370" stroke="#a5703a" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="66" y="392" class="s11" fill="#a5703a">隔水层底板（不得穿透）</text>
+        <text x="30" y="422" class="s10" fill="#77806f">依据 5.1.1、5.1.2；尺寸为示意，不按比例。</text>
+      </svg>
+      <figcaption><b>图 3</b>　井口保护装置与井身结构。保护筒与水泥平台的尺寸是 5.1.2.2 的原文数，不是经验值。</figcaption>
+    </figure>
+  </div>
+
+  <h3>4.1　利用现有民井、生产井时的筛选门槛 <small>5.2.1</small></h3>
+  <div class="grid3">
+    <div class="card tight"><h4>层位与结构</h4><p class="small">井深、采水层位满足监测设计；井壁管、滤水管、沉淀管完好，无断裂、错位、蚀洞；优先选常用井。</p></div>
+    <div class="card tight"><h4>滤水管与淤积</h4><p class="small">滤水管顶部位于多年平均最低水位面<b>以下 1 m</b>；井内淤积不超过设计监测层位滤水管的 <b>30%</b>，或洗井清淤后达到。</p></div>
+    <div class="card tight"><h4>出水量与泵</h4><p class="small">出水量宜 <b>大于 0.3 L/s</b>；装有水泵的井，不能选用以油为泵润滑剂的水井。</p></div>
+  </div>
+  <p class="small">监测井每年测井深一次；每 2 年做一次透水灵敏度试验——向井内注入灌水段 1 m 井管容积的水量，水位复原时间<b>超过 15 min</b> 时应洗井（5.3.1.3、5.3.1.4）。</p>
+</section>
+
+<section id="purge">
+  <h2><span class="idx">05</span>洗井：三个“或”满足一个就能结束</h2>
+  <p class="lead">洗井的目的是把井管内滞留的水、钻井残留和细颗粒换出来，让出水代表含水层。规范给的是<b>替代判据</b>，不是三个都要满足。</p>
+  <div class="quote">采样前需先洗井，洗井应满足 HJ 25.2、HJ 1019 的相关要求。在现场使用便携式水质测定仪对出水进行测定，浊度小于或等于 10 NTU 时或者当浊度连续三次测定的变化在 ±10% 以内、电导率连续三次测定的变化在 ±10% 以内、pH 连续三次测定的变化在 ±0.1 以内；或洗井抽出水量在井内水体积的 3～5 倍时，可结束洗井。<span class="src">6.3.3</span></div>
+  <figure>
+    <svg viewBox="0 0 1000 270" role="img" aria-label="洗井结束的三组判据">
+      <rect x="360" y="16" width="280" height="52" rx="9" fill="#e4efe6" stroke="#8fbe9f"/>
+      <text x="386" y="40" class="s11" fill="#4a7a5e">三条路径，满足任一即可</text>
+      <text x="386" y="60" class="s14 b" fill="#2f6f4f">洗井可以结束</text>
+      <path d="M420,68 L180,110" class="arrow-h" marker-end="url(#a164)"/>
+      <path d="M500,68 L500,110" class="arrow-h" marker-end="url(#a164)"/>
+      <path d="M580,68 L820,110" class="arrow-h" marker-end="url(#a164)"/>
+      <rect x="30" y="112" width="300" height="84" rx="9" class="frame"/>
+      <text x="46" y="136" class="s13 b">① 浊度 ≤ 10 NTU</text>
+      <text x="46" y="160" class="s11" fill="#77806f">现场便携式水质测定仪读数</text>
+      <text x="46" y="180" class="s11" fill="#77806f">最直接，但只反映浊度</text>
+      <rect x="350" y="112" width="300" height="84" rx="9" class="frame"/>
+      <text x="366" y="136" class="s13 b">② 三项连续三次稳定</text>
+      <text x="366" y="158" class="s11" fill="#77806f">浊度变化 ±10% 以内</text>
+      <text x="366" y="176" class="s11" fill="#77806f">电导率 ±10% 以内、pH ±0.1 以内</text>
+      <rect x="670" y="112" width="300" height="84" rx="9" class="frame"/>
+      <text x="686" y="136" class="s13 b">③ 抽出 3～5 倍井内水体积</text>
+      <text x="686" y="158" class="s11" fill="#77806f">按体积控制，不依赖仪器</text>
+      <text x="686" y="176" class="s11" fill="#77806f">适合低渗透或出水慢的井</text>
+      <text x="30" y="236" class="s11" fill="#77806f">注意：判据②要求浊度、电导率、pH 三项同时满足各自的连续三次变化限值，不是任一项稳定即可。原文用“；或”把②与③并列。</text>
+      <text x="30" y="258" class="s10" fill="#77806f">依据 6.3.3；洗井废水应使用固定容器收集，不应任意排放（6.3.7.8）。</text>
+    </svg>
+    <figcaption><b>图 4</b>　洗井结束判据。①是单点阈值，②是趋势判据，③是体积判据；现场应先看①，不达标再用②或③。</figcaption>
+  </figure>
+</section>
+
+<section id="sample">
+  <h2><span class="idx">06</span>采样：先测水位，再按顺序装瓶</h2>
+  <div class="split">
+    <div>
+      <ul class="plain">
+        <li><b>先测水位与井水深度</b>：井水深度＝井底至井口深度－水位面至井口深度；手工测水位连续两次之差在 <b>±1 cm/10 m</b> 以内为合格，结果记至 <b>0.01 m</b>。<span class="src">6.3.2</span></li>
+        <li><b>采样顺序</b>：VOCs → SVOCs → 稳定有机物及微生物 → 重金属 → 普通无机物。<span class="src">6.3.5</span></li>
+        <li><b>流速</b>：SVOCs 出水口流速控制在 <b>0.2～0.5 L/min</b>；其他项目低于 <b>1 L/min</b>；水质易发生较大变化时可适当加大。<span class="src">6.3.5</span></li>
+        <li><b>荡洗</b>：除有特殊要求的项目外，先用采集的水样荡洗采样器与水样容器 <b>2、3 次</b>；VOCs 必须注满容器、上部不留空间。<span class="src">6.3.5 b</span></li>
+        <li><b>单独采样</b>：硫化物、石油类、细菌类和放射性等项目的水样应分别单独采样。<span class="src">6.3.5 b</span></li>
+        <li><b>两人以上</b>：同一监测井应有两人以上采样，相互监护；监测车一般停在井的下风向 <b>50 m 以外</b>。<span class="src">6.3.7.1、6.3.7.4</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>现场必测项目 <span class="src">8.1.6</span></h4>
+      <p class="small">气温、地下水水位、水温、pH、溶解氧、电导率、氧化还原电位、嗅和味、浑浊度、肉眼可见物——<b>每次监测的现场必测项目</b>。</p>
+      <p class="small">仪器要求：水温计、气温计最小分度值不大于 0.2 ℃，最大误差 ±0.2 ℃ 以内；水位测具（50 m 或 100 m 钢卷尺）精度符合国家计量检定规程（6.4.2）。</p>
+      <p class="small">采样前还应记录是否曾抽水、是否受附近井抽水影响（6.3.2 f）。</p>
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 1000 170" role="img" aria-label="地下水样品采集顺序">
+      <defs><marker id="a164c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+      <rect x="10" y="34" width="176" height="62" rx="9" fill="#e1ecf3" stroke="#8fb3c8"/><text x="24" y="58" class="s11" fill="#3a6a8c">第 1</text><text x="24" y="80" class="s13 b">VOCs</text>
+      <path d="M186,65 L216,65" class="arrow-h" marker-end="url(#a164c)"/>
+      <rect x="218" y="34" width="176" height="62" rx="9" class="frame"/><text x="232" y="58" class="s11" fill="#77806f">第 2</text><text x="232" y="80" class="s13 b">SVOCs</text>
+      <path d="M394,65 L424,65" class="arrow-h" marker-end="url(#a164c)"/>
+      <rect x="426" y="34" width="196" height="62" rx="9" class="frame"/><text x="440" y="58" class="s11" fill="#77806f">第 3</text><text x="440" y="80" class="s13 b">稳定有机物 / 微生物</text>
+      <path d="M622,65 L652,65" class="arrow-h" marker-end="url(#a164c)"/>
+      <rect x="654" y="34" width="150" height="62" rx="9" class="frame"/><text x="668" y="58" class="s11" fill="#77806f">第 4</text><text x="668" y="80" class="s13 b">重金属</text>
+      <path d="M804,65 L834,65" class="arrow-h" marker-end="url(#a164c)"/>
+      <rect x="836" y="34" width="150" height="62" rx="9" class="frame"/><text x="850" y="58" class="s11" fill="#77806f">第 5</text><text x="850" y="80" class="s13 b">普通无机物</text>
+      <text x="10" y="132" class="s11" fill="#77806f">顺序的目的：先采最易挥发、最易被搅动损失的项目，后采对曝气不敏感的项目。SVOCs 0.2～0.5 L/min，其他 &lt;1 L/min。</text>
+      <text x="10" y="154" class="s10" fill="#77806f">依据 6.3.5；VOCs 采样另执行 HJ 1019。</text>
+    </svg>
+    <figcaption><b>图 5</b>　五段采样顺序。现场只有一套采样器具时，先用低流速采 VOCs，再逐级换瓶，避免交叉污染。</figcaption>
+  </figure>
+</section>
+
+<section id="freq">
+  <h2><span class="idx">07</span>频次：不同对象，不同节奏</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>监测对象</th><th>采样频次（原文用“宜”）</th></tr></thead>
+    <tbody>
+      <tr><td>地下水饮用水源取水井</td><td>常规指标<b>不少于每月 1 次</b>；非常规指标<b>不少于每年 1 次</b></td></tr>
+      <tr><td>饮用水源保护区和补给区</td><td><b>不少于每年 2 次</b>（枯、丰水期各 1 次）</td></tr>
+      <tr><td>区域</td><td>参照 DZ/T 0308</td></tr>
+      <tr><td>危险废物处置场</td><td>参照 GB 18598</td></tr>
+      <tr><td>生活垃圾填埋场</td><td>参照 GB 16889</td></tr>
+      <tr><td>一般工业固体废物贮存、处置场</td><td>参照 GB 18599</td></tr>
+      <tr><td>其他污染源</td><td>对照监测点<b>不少于每年 1 次</b>；其他监测点<b>不少于每年 2 次</b>；发现污染现象时增加</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">表 1 的措辞是“宜”，不是“应”；有地方规定或排污许可证更严的，按更严的执行。原文同时写明：有条件的地方可按当地水质变化适当增加频次（6.2.2）。</p>
+</section>
+
+<section id="keep">
+  <h2><span class="idx">08</span>保存、运输与交接：4 ℃ 是硬条件</h2>
+  <div class="grid2">
+    <div class="card"><h4>保存与运输 <span class="src">7.1</span></h4>
+      <ul class="plain small">
+        <li>采集后尽快送实验室，按附录 D 加保存剂。</li>
+        <li>运输过程<b>避免日光照射</b>，置于 <b>4 ℃ 冷藏箱</b>；气温异常偏高或偏低时采取保温措施。</li>
+        <li>内外盖盖紧；玻璃磨口瓶用聚乙烯薄膜覆盖瓶口，细绳系紧瓶塞与瓶颈。</li>
+        <li>同一点样品尽量同箱；与采样记录或交接单逐件核对；泡沫塑料或波纹纸板垫底防震；运输有押运人员。</li>
+      </ul>
+    </div>
+    <div class="card"><h4>交接与贮存 <span class="src">7.2</span></h4>
+      <ul class="plain small">
+        <li>样品管理员检查包装、标识、外观；核对名称、地点、数量、形态；核对保存剂、冷藏温度；检查损坏或污染。</li>
+        <li>有异常或疑问时询问送样/采样人员，记录说明与处理意见；明确损坏或污染须<b>重新采样</b>。</li>
+        <li>登记并双方签字；贮存间清洁、通风、无腐蚀，有冷藏、防水、防盗和门禁。</li>
+        <li>测试异常样、应急与仲裁样按条件留样；一般监测样留样意义不大（7.2.9）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="qc">
+  <h2><span class="idx">09</span>质控：现场 10%＋实验室 10%</h2>
+  <div class="stat-row">
+    <div class="stat"><b>≥3%</b><span>采样器具与容器质量抽检比例</span></div>
+    <div class="stat"><b>≥10%</b><span>每批次现场平行样与全程序空白</span></div>
+    <div class="stat"><b>10%</b><span>实验室平行双样比例</span></div>
+    <div class="stat"><b>三级</b><span>原始记录与监测报告审核</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card tight"><h4>采样质控 <span class="src">10.2</span></h4><p class="small">采样前器具与容器按不少于 3% 抽检，合格才用；保存剂做空白试验。每批次选择部分项目，按方法质控要求加采<b>不少于 10% 的现场平行样和全程序空白样</b>；样品少时至少各 1 次。平行样差异大或空白超检出限，要查原因，必要时重新采样。</p></div>
+    <div class="card tight"><h4>实验室质控 <span class="src">10.3</span></h4><p class="small">每批测实验室空白；校准曲线检查相关系数、斜率、截距，不得长期使用或借用，仪器方法须与样品同时制作；每批<b>10% 平行双样</b>（样品少时至少 1 份）；每批带 1 个已知浓度标准物质或质控样，自行配制不得与曲线同源；污染或复杂样品可加标回收。记录与报告三级审核。</p></div>
+  </div>
+  <div class="note"><strong>和地表水/污水的差别：</strong>地下水多了“洗井”和“水位”两个前置条件，现场空白与平行样的比例与污水相同（≥10%），但容器抽检比例写死为≥3%，污水标准只写“抽检合格方可使用”，没有给比例。跨标准套用时别把 3% 带到污水，也别把污水的“每批次全程序空白”简化成“一批一个”。</div>
+</section>
+
+<section id="items">
+  <h2><span class="idx">10</span>监测项目：现场参数必测，实验室项目按目的分层</h2>
+  <p class="lead">地下水监测没有一张“通用项目清单”。现场参数必须当场测，实验室项目则取决于这口井是背景井、污染控制井还是扩散井。</p>
+  <div class="grid2">
+    <div class="card tight"><h4>现场必测</h4><p class="small">水位（埋深）、水温、pH、电导率、溶解氧、氧化还原电位；浊度按监测目的选测。现场参数应在采样时同步测定，不能把水样带回实验室补测。</p></div>
+    <div class="card tight"><h4>实验室分层</h4><p class="small">背景井以常规水化学为主（主要阳离子、阴离子、总硬度、溶解性总固体等）；污染控制井与扩散井按污染特征增测重金属、挥发性与半挥发性有机物等。</p></div>
+  </div>
+  <div class="note"><strong>别忽略现场异常：</strong>电导率突增、pH 突变、溶解氧异常，往往比实验室结果更早提示串层或污染。记录里要写清测定时间、仪器编号与读数，而不是只填一个“正常”。</div>
+</section>
+
+<section id="device">
+  <h2><span class="idx">11</span>采样设备：一次一井，管路不串用</h2>
+  <p class="lead">地下水采样最怕的不是采得慢，而是把上一口井的水带进下一口井。</p>
+  <ul class="plain small">
+    <li><b>设备选择：</b>优先低流量潜水泵，对水位扰动小、挥发性组分损失少；浅井可用贝勒管，但应一井一管；气囊泵适合挥发性有机物样品。</li>
+    <li><b>一井一套：</b>管路、滤头、采样器不与其它井混用；确实无法专用时，按经过空白验证的清洗程序处理并留记录。</li>
+    <li><b>顺序控制：</b>同一区域按背景井、污染控制井、扩散井的顺序采样，避免由重到轻的交叉污染。</li>
+    <li><b>现场过滤：</b>测溶解态金属需现场过滤后加保存剂；测总量则不过滤。两者不能混装同一瓶，标签要写明“溶解态/总量”。</li>
+  </ul>
+  <div class="dispute"><span class="tag">易混</span><b>洗井合格不等于可以装瓶。</b>洗井解决的是井内滞留水，装瓶前还要确认现场参数稳定、出水清澈。参数未稳就采样，是地下水样品作废最常见的原因。</div>
+</section>
+
+<section id="wellcare">
+  <h2><span class="idx">12</span>井的运维、复用与报废</h2>
+  <p class="lead">监测井是长期资产，建成只是开始。运维记录缺失的井，数据可信度会被直接打折。</p>
+  <div class="grid3">
+    <div class="card tight"><h4>日常运维</h4><p class="small">井口加锁并设标识，防止地表水倒灌与异物落入；定期检查井管变形、滤水管淤堵与井台破损，保留每次洗井与采样记录。</p></div>
+    <div class="card tight"><h4>复用评估</h4><p class="small">调查项目结束后拟复用的井，需评估成井质量、滤水管位置与是否受到污染；不满足要求的应新建，不能“有井就用”。</p></div>
+    <div class="card tight"><h4>报废封井</h4><p class="small">确认废弃的井应按规定封井，记录封井方式、材料、日期与实施人，并同步更新点位台账与图件，避免“图上有点、现场无井”。</p></div>
+  </div>
+  <div class="note"><strong>与调查的衔接：</strong>土壤与地下水调查中的监测井，可为常规监测提供点位基础；但调查布点服务于污染识别，不能直接等同于日常监测网，复用前要重新论证代表性。</div>
+</section>
+
+<section id="ver">
+  <h2><span class="idx">13</span>版本：2021 年起只用 2020 版</h2>
+  <ul class="tl">
+    <li><b>2004 年　HJ/T 164-2004 首次发布</b><span>原标准起草单位为中国环境监测总站、浙江省环境监测中心站。</span></li>
+    <li><b>2020-12-01　HJ 164-2020 发布</b><span>第一次修订；增加饮用水源保护区与补给区、污染源及周边布点，增加监测井术语与标识；取消信息系统建设、实验室质控指标规范性附录。</span></li>
+    <li><b>2021-03-01　HJ 164-2020 实施</b><span>自实施之日起，HJ/T 164-2004 废止。此后新建项目、方案、报告一律引用 2020 版。</span></li>
+  </ul>
+  <p class="small">与 HJ 1405-2024 的关系：HJ 1405 管的是固定污染源废气与污水排放口监测点位，不覆盖地下水监测井；地下水的建井、洗井、采样仍按 HJ 164-2020。若污染源场地的地下水监测同时涉及土壤与地下水，VOCs 采样还应执行 HJ 1019-2019（HJ 164 6.3.3、6.3.5 均引用）。</p>
+</section>
+
+<section id="doubt">
+  <h2><span class="idx">14</span>存疑与留白：原文没写死的地方</h2>
+  <p class="lead">逐条对照后，未发现 2020 版内部有直接冲突的数值；但有四处表述需要在使用时补判断，照实标出，不替标准补规则。</p>
+  <div class="dispute"><span class="tag">留白 1</span><b>“每增加 25 km² 至少增加 1 个”的基数。</b>4.3.2.1 写“面积大于 100 km² 时，每增加 25 km² 监测点至少增加 1 个”，没有说明是从 100 km² 起算、还是从上一档的 10 个起算。做方案时应在方案里写明起算口径，并请委托方/评审确认，不要默算。</div>
+  <div class="dispute"><span class="tag">留白 2</span><b>抽水试验与采样前洗井是两道工序。</b>5.1.1.4 h) 要求洗井后做至少 1 个落程的定流量抽水试验，稳定 24 h 以上，待水位恢复后才能采水样；6.3.3 又要求采样前洗井并按三组判据结束。原文没有写“抽水试验后是否还要再洗井”，但从“采样前需先洗井”的表述看，两道都要做：成井洗井→抽水试验→采样前洗井→采样。方案里应把两次洗井分开记录。</div>
+  <div class="dispute"><span class="tag">易混 3</span><b>新建井滤水管与现有井滤水管，两个“1 m”不是一回事。</b>5.1.1.4 d) 是新建井的滤水管布置：丰水期 1 m 在水面以上、枯水期 1 m 在水面以下；5.2.1 c) 是筛选现有民井/生产井：滤水管顶部位于多年平均最低水位面以下 1 m。对象不同，不能互相套用。</div>
+  <div class="dispute"><span class="tag">易混 4</span><b>“上游、中心、两侧、下游”与“1＋5＋内部”的用词不完全对应。</b>4.2.3 用“上游、中心、两侧及下游”描述布点方位；4.3.3.1.1 落到数量时是“1 个对照＋至少 5 个扩散（扇形≥3＋两侧各1）＋内部 3～5 个/10 km²”。前者是方位原则，后者是数量下限，做方案时以 4.3.3.1.1 的数落地，并在图上标出“中心/内部”对应的点位。</div>
+  <div class="note"><strong>现场最容易错的一步：</strong>洗井结束只看浊度≤10 NTU，却没等电导率、pH 稳定。若含水层与井管滞留水离子组成差异大，浊度达标并不代表水质稳定；此时应按判据②补测三次趋势，或按③抽足 3～5 倍井体积。</div>
+</section>
+
+<footer>
+  <p><b>本页依据：</b>HJ 164-2020《地下水环境监测技术规范》发布稿（生态环境部，2020-12-01 发布，2021-03-01 实施），第 4～11 章及附录 A～F；核对日期 2026-11-29。</p>
+  <p><b>用法：</b>本页是阅读辅助，不是标准文本。布点数量、建井尺寸、洗井判据用于方案与现场前，请再对一遍正式文本与项目适用的地方规定。</p>
+  <p><b>系列：</b>环境监测技术规范图解 · 地下水篇。配套还有 HJ 91.1-2019（污水）、HJ 194-2017（环境空气）、HJ 1405-2024（排放口点位）与 HJ/T 166-2004（土壤）。</p>
+</footer>
+
+</div>
+
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

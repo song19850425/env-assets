@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>污水监测技术规范 HJ 91.1-2019 图解</title>
+<meta name="description" content="图解 HJ 91.1-2019《污水监测技术规范》：排放口设置（10 m、平台 1 m²、护栏 1.2 m）、车间口与总排口的分工、瞬时与混合采样、生产周期频次与加密频次、样品保存期限、数据处理与质控比例，并标注 2027 年 HJ 1405-2024 对 5.1 条的替代。">
+<style>
+:root{
+  --paper:#f5f2ea;
+  --card:#fffdf7;
+  --ink:#22291f;
+  --ink-2:#4a5347;
+  --ink-3:#77806f;
+  --line:#ddd6c4;
+  --green:#2f6f4f;
+  --green-2:#4f9a72;
+  --green-pale:#e4efe6;
+  --earth:#a5703a;
+  --earth-pale:#f2e6d4;
+  --warn:#b4472f;
+  --warn-pale:#f8e3dc;
+  --gold:#c8992f;
+  --blue:#3a6a8c;
+  --blue-pale:#e1ecf3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,242,234,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1060px;margin:0 auto;padding:8px 20px;
+  display:flex;align-items:center;gap:14px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.topbar-in::-webkit-scrollbar{display:none}
+.brand{font-size:12px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap;font-weight:600}
+.topbar nav{display:flex;gap:2px;white-space:nowrap}
+.topbar nav a{
+  font-size:13px;color:var(--ink-2);padding:4px 9px;border-radius:6px;
+}
+.topbar nav a:hover{background:var(--green-pale);color:var(--green);text-decoration:none}
+
+/* ===== 封面 ===== */
+.hero{
+  padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-size:11px;letter-spacing:.28em;color:var(--earth);font-weight:700;
+  margin:0 0 18px;
+}
+.hero h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.16;margin:0 0 6px;
+  letter-spacing:-.01em;font-weight:800;
+}
+.hero h1 .num{color:var(--green);display:inline-block}
+.hero .sub{font-size:clamp(14px,2vw,17px);color:var(--ink-2);margin:14px 0 0;max-width:44em}
+.hero .sub b{color:var(--ink)}
+.meta{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;
+  padding-top:22px;border-top:1px dashed var(--line);
+}
+.meta div{font-size:13px;color:var(--ink-3)}
+.meta div b{display:block;font-size:14px;color:var(--ink);font-weight:600;letter-spacing:.01em}
+.hero-note{
+  margin-top:26px;font-size:13px;color:var(--ink-3);
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 8px 8px 0;
+}
+
+/* ===== 章节 ===== */
+section{scroll-margin-top:64px;margin-bottom:64px}
+h2{
+  font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0 0 6px;font-weight:800;
+  letter-spacing:-.01em;
+}
+h2 .idx{
+  display:inline-block;min-width:1.9em;font-size:.62em;font-weight:800;
+  color:#fff;background:var(--green);border-radius:6px;
+  padding:3px 8px;margin-right:12px;vertical-align:.18em;letter-spacing:.04em;
+}
+h3{
+  font-size:17px;margin:34px 0 10px;font-weight:700;
+  padding-left:12px;border-left:3px solid var(--green-2);line-height:1.5;
+}
+h3 small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:8px}
+p{margin:0 0 14px}
+.lead{font-size:17px;color:var(--ink-2);margin-bottom:22px}
+.lead b{color:var(--ink)}
+
+/* 条款出处标签 */
+.src{
+  display:inline-block;font-size:11.5px;line-height:1.5;letter-spacing:.02em;
+  color:var(--earth);background:var(--earth-pale);
+  border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:.12em;
+  font-weight:600;white-space:nowrap;
+}
+.quote{
+  margin:16px 0;padding:12px 16px 12px 15px;
+  background:#fbf8f0;border-left:3px solid var(--earth);
+  font-size:14.5px;color:var(--ink-2);border-radius:0 6px 6px 0;
+}
+.quote::before{content:"原文";display:block;font-size:10.5px;letter-spacing:.2em;color:var(--earth);font-weight:700;margin-bottom:3px}
+
+/* 卡片 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin:20px 0;
+}
+.card.tight{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* 图 */
+figure{
+  margin:24px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:18px 18px 12px;overflow:hidden;
+}
+figure svg{display:block;width:100%;height:auto}
+figcaption{
+  font-size:13px;color:var(--ink-3);margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--line);line-height:1.7;
+}
+figcaption b{color:var(--ink-2);font-weight:600}
+
+/* SVG 通用 */
+svg text{font-family:inherit;fill:var(--ink)}
+.s10{font-size:10px}.s11{font-size:11px}.s12{font-size:12px}.s13{font-size:13px}.s14{font-size:14px}
+.b{font-weight:700}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.axis{stroke:#c9c2b0;stroke-width:1}
+.grid-l{stroke:#e7e1d2;stroke-width:1;fill:none}
+.frame{fill:#fdfbf5;stroke:#d8d1be;stroke-width:1.2}
+.dot{fill:var(--green)}
+.dot-alt{fill:var(--earth)}
+.dim{stroke:var(--ink-3);stroke-width:1}
+.dim-t{font-size:10.5px;fill:var(--ink-2)}
+.arrow-h{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+
+/* 列表 */
+ul.plain,ol.plain{margin:0 0 14px;padding-left:1.3em}
+ul.plain li,ol.plain li{margin-bottom:7px}
+ul.plain li::marker{color:var(--green-2)}
+ol.plain li::marker{color:var(--green);font-weight:700}
+
+/* 要点条 */
+.key{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--green-pale);border-radius:10px;padding:14px 18px;margin:18px 0;
+  font-size:15px;
+}
+.key .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--green);border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:3px}
+.key p{margin:0}
+.key p b{color:var(--green)}
+
+/* 提示 / 争议 */
+.note{
+  background:#fdf8e8;border:1px solid #e8d9a8;border-radius:10px;
+  padding:14px 18px;margin:18px 0;font-size:14.5px;color:#5a4a1e;
+}
+.note strong{color:#7a5c12}
+.dispute{
+  background:var(--warn-pale);border:1px solid #e6b6a6;border-radius:10px;
+  padding:14px 18px;margin:14px 0;font-size:14.5px;color:#6d2a19;
+}
+.dispute .tag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  background:var(--warn);color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;
+}
+
+/* 表格 */
+.tblwrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid #ece7da;vertical-align:top}
+th{background:#f0ece0;font-weight:700;font-size:13px;color:var(--ink-2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--green)}
+
+/* 时间线（HTML 版） */
+.tl{list-style:none;margin:22px 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green-2),var(--earth))}
+.tl li{position:relative;padding:0 0 18px 34px}
+.tl li::before{
+  content:"";position:absolute;left:3px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:3px solid var(--green);
+}
+.tl li b{display:block;font-size:15px}
+.tl li span{font-size:14px;color:var(--ink-2)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding-top:26px;margin-top:70px;font-size:13px;color:var(--ink-3);line-height:1.9}
+footer b{color:var(--ink-2)}
+.toc{columns:2;column-gap:34px}
+@media(max-width:620px){.toc{columns:1}}
+.toc a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink-2);border-bottom:1px dotted #e2dccc}
+.toc a:hover{color:var(--green);text-decoration:none}
+.toc a span{color:var(--ink-3);font-size:12px;margin-right:8px;font-family:ui-monospace,Menlo,monospace}
+
+/* ===== 扩展组件 ===== */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:23px;line-height:1.25;color:var(--green);font-weight:800;font-family:ui-monospace,Menlo,Consolas,monospace}
+.stat span{font-size:12px;color:var(--ink-3);display:block;margin-top:3px;line-height:1.5}
+@media(max-width:760px){.stat-row{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:3px 11px;color:var(--ink-2)}
+.chip.on{background:var(--green-pale);border-color:#bfd8c8;color:var(--green);font-weight:600}
+.chip.warn{background:var(--warn-pale);border-color:#e6b6a6;color:var(--warn);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-3);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.small{font-size:13.5px;color:var(--ink-2)}
+.hr{height:1px;background:var(--line);margin:26px 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--green-pale);color:var(--green);margin-right:6px;letter-spacing:.02em}
+.badge.future{background:var(--warn-pale);color:var(--warn)}
+.badge.old{background:#ece7da;color:var(--ink-3)}
+.card h4{margin:0 0 6px;font-size:15px}
+.mini{font-size:13px}
+.mini th,.mini td{padding:6px 9px}
+.center{text-align:center}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:10px 0}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0}
+figure.wide{padding:14px 14px 10px}
+.two-col{columns:2;column-gap:30px}
+@media(max-width:700px){.two-col{columns:1}}
+.two-col p{break-inside:avoid}
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14.5px}
+.checklist li::before{content:"□";position:absolute;left:2px;top:-1px;color:var(--earth);font-size:16px}
+@media print{
+  .topbar{display:none}
+  body{background:#fff}
+  section{page-break-inside:auto}
+  figure{page-break-inside:avoid}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="brand">HJ 91.1-2019 图解</span>
+  <nav>
+    <a href="#flow">总览</a>
+    <a href="#site">点位</a>
+    <a href="#mode">方式与频次</a>
+    <a href="#take">采样操作</a>
+    <a href="#flowm">流量与现场</a>
+    <a href="#keep">保存交接</a>
+    <a href="#data">数据处理</a>
+    <a href="#qc">质控</a>
+    <a href="#ver">版本衔接</a>
+    <a href="#doubt">存疑处</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">中华人民共和国国家生态环境标准 · 图解版</p>
+  <h1>污水监测技术规范<br><span class="num">HJ 91.1-2019</span></h1>
+  <p class="sub">Technical specifications for wastewater monitoring<br>
+  排污单位污水手工监测的一整条链：<b>方案怎么定、点位设在哪、水样怎么采、频次怎么排、样品怎么留、数据怎么判、质控怎么做</b>。本页只做翻译和画图，数值与条款照原文，不增不减。</p>
+  <div class="meta">
+    <div><b>2019-12-24</b>发布</div>
+    <div><b>2020-03-24</b>实施</div>
+    <div><b>部分代替</b>HJ/T 91-2002</div>
+    <div><b>生态环境部</b>发布</div>
+    <div><b>10 章 + 附录 A</b>（资料性附录）</div>
+  </div>
+  <div class="hero-note">版本提示：本标准只替代 HJ/T 91-2002 中的<b>污水监测</b>部分；地表水部分由 HJ 91.2-2022（2022-08-01 实施）承接。另有一条时间线要记住：本标准第 5.1 条（排放口设置要求）将在 HJ 1405-2024 于 <b>2027-01-01</b> 实施之日起停止执行，排放口的断面、监测孔、平台、梯架改按 HJ 1405 执行。本页先讲清 91.1 现行条文，文末单列这次衔接。</div>
+</header>
+
+<section id="flow">
+  <h2><span class="idx">01</span>一条污水监测从排口走到报告</h2>
+  <p class="lead">这份规范管的是<b>手工监测</b>：不用在线仪表，靠人下去采、回来测。它把一条链上的八个环节都写了要求，任何一环漏掉，后面的数都站不住。</p>
+  <div class="quote">本标准规定了污水手工监测的监测方案制定，采样点位，监测采样，样品保存、运输和交接，监测项目与分析方法，监测数据处理，质量保证和质量控制等技术要求。本标准适用于采用手工方法对排污单位污水进行监测的活动。<span class="src">1 适用范围</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="污水监测八个环节流程图">
+      <defs><marker id="a91" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+      <rect x="12" y="34" width="220" height="66" rx="9" class="frame"/>
+      <text x="28" y="60" class="s11" fill="#77806f">第 4 章</text>
+      <text x="28" y="82" class="s14 b">监测方案制定</text>
+      <path d="M232,67 L272,67" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="274" y="34" width="220" height="66" rx="9" class="frame"/>
+      <text x="290" y="60" class="s11" fill="#77806f">第 5 章</text>
+      <text x="290" y="82" class="s14 b">采样点位</text>
+      <path d="M494,67 L534,67" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="536" y="34" width="220" height="66" rx="9" class="frame"/>
+      <text x="552" y="60" class="s11" fill="#77806f">第 6 章</text>
+      <text x="552" y="82" class="s14 b">监测采样</text>
+      <path d="M756,67 L796,67" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="798" y="34" width="190" height="66" rx="9" fill="#e4efe6" stroke="#8fbe9f"/>
+      <text x="814" y="60" class="s11" fill="#4a7a5e">第 7 章</text>
+      <text x="814" y="82" class="s14 b">保存运输交接</text>
+
+      <path d="M893,100 L893,132 L122,132 L122,158" fill="none" stroke="#c9c2b0" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#a91)"/>
+
+      <rect x="798" y="160" width="190" height="66" rx="9" class="frame"/>
+      <text x="814" y="186" class="s11" fill="#77806f">第 8 章</text>
+      <text x="814" y="208" class="s14 b">项目与分析方法</text>
+      <path d="M798,193 L758,193" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="536" y="160" width="220" height="66" rx="9" class="frame"/>
+      <text x="552" y="186" class="s11" fill="#77806f">第 9 章</text>
+      <text x="552" y="208" class="s14 b">监测数据处理</text>
+      <path d="M536,193 L496,193" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="274" y="160" width="220" height="66" rx="9" class="frame"/>
+      <text x="290" y="186" class="s11" fill="#77806f">第 10 章</text>
+      <text x="290" y="208" class="s14 b">质量保证与质控</text>
+      <path d="M274,193 L234,193" class="arrow-h" marker-end="url(#a91)"/>
+      <rect x="62" y="160" width="170" height="66" rx="9" fill="#f2e6d4" stroke="#d3b48d"/>
+      <text x="78" y="186" class="s11" fill="#8a5f30">贯穿全程</text>
+      <text x="78" y="208" class="s14 b">记录与追溯</text>
+      <text x="12" y="270" class="s11" fill="#77806f">实线箭头＝流程顺序；虚线箭头＝回流。第 10 章的质控不是最后一道工序，而是压在前七个环节上。</text>
+    </svg>
+    <figcaption><b>图 1</b>　HJ 91.1-2019 的章节骨架。第 4 章先要求把方案写全：目的、点位、项目、方法、频次、器材、现场仪器、保存运输交接、安全、质控措施。</figcaption>
+  </figure>
+
+  <div class="key"><span class="k">先记住</span><p>方案里“<b>点位、项目、频次</b>”三项不是监测单位自己拍的：排污许可证、排放（控制）标准、环评文件及审批意见、其他环境管理规定写了的，<b>按规定执行</b>；都没写清，才用本标准 6.3.2.2 的兜底频次。</p></div>
+</section>
+
+<section id="site">
+  <h2><span class="idx">02</span>点位：先看排口能不能站人、能不能测流</h2>
+  <p class="lead">采样点位不是“拿瓶子够得着”就行。规范把排口本身的土建条件写成了硬要求——因为排口不合格，采样和流量都做不准。</p>
+
+  <h3>2.1　排放口的五个条件 <small>5.1</small></h3>
+  <div class="grid2">
+    <div class="card tight"><h4>位置与断面</h4><p class="small">原则上设在厂界内，或厂界外不超过 <b>10 m</b>；监测断面为矩形、圆形、梯形等规则形状；测流段水流平直、稳定、有一定水位高度。暗管暗渠排污的，必须设一段能满足采样与流量测量的明渠。<span class="src">5.1.1、5.1.2</span></p></div>
+    <div class="card tight"><h4>平台与防护</h4><p class="small">污水面在地面以下超过 <b>1 m</b> 的，配建取样台阶或梯架；监测平台面积不小于 <b>1 m²</b>，平台设不低于 <b>1.2 m</b> 的防护栏。<span class="src">5.1.3</span></p></div>
+    <div class="card tight"><h4>标志与环境</h4><p class="small">按 GB 15562.1 设明显标志；保证通风、照明正常；产生有毒有害气体的场所强制设通风系统，并装气体浓度安全报警装置。<span class="src">5.1.4</span></p></div>
+    <div class="card tight"><h4>不得随意改动</h4><p class="small">经生态环境主管部门确认的排放口不得随意改动；因工艺等原因变更，须按 5.1.1～5.1.4 重新确认。<span class="src">5.1.5</span></p></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 380" role="img" aria-label="污水排放口剖面与平台尺寸示意">
+      <defs><marker id="a91b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+      <!-- 地面 -->
+      <path d="M40,250 L960,250" stroke="#c9c2b0" stroke-width="2"/>
+      <text x="48" y="240" class="s11" fill="#77806f">地面 ±0.00</text>
+      <!-- 厂界 -->
+      <path d="M150,120 L150,250" stroke="#a5703a" stroke-width="1.4" stroke-dasharray="6 5"/>
+      <text x="120" y="112" class="s11" fill="#a5703a">厂界</text>
+      <!-- 排口构筑物 -->
+      <rect x="330" y="250" width="330" height="110" fill="#eef2ee" stroke="#b9c4b8"/>
+      <path d="M330,270 L660,270" stroke="#3a6a8c" stroke-width="2"/>
+      <path d="M330,292 L660,292" stroke="#3a6a8c" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="470" y="286" class="s11" fill="#3a6a8c">水深 ≥ 0.1 m</text>
+      <!-- 水流 -->
+      <path d="M355,281 L470,281" stroke="#3a6a8c" stroke-width="1.4" marker-end="url(#a91b)"/>
+      <text x="360" y="310" class="s11" fill="#77806f">平直过流段 3～5 m</text>
+      <path d="M352,330 L505,330" class="dim"/>
+      <path d="M352,325 L352,335" class="dim"/><path d="M505,325 L505,335" class="dim"/>
+      <!-- 平台 -->
+      <rect x="330" y="160" width="150" height="9" fill="#f2e6d4" stroke="#c9a06a"/>
+      <text x="330" y="150" class="s11" fill="#8a5f30">监测平台 ≥ 1 m²</text>
+      <!-- 护栏 -->
+      <path d="M332,160 L332,108" stroke="#8a5f30" stroke-width="2"/>
+      <path d="M476,160 L476,108" stroke="#8a5f30" stroke-width="2"/>
+      <path d="M332,112 L476,112" stroke="#8a5f30" stroke-width="2"/>
+      <path d="M332,136 L476,136" stroke="#8a5f30" stroke-width="1"/>
+      <text x="486" y="120" class="s11" fill="#8a5f30">防护栏 ≥ 1.2 m</text>
+      <!-- 台阶/梯 -->
+      <path d="M300,250 L300,190 L316,190 L316,206 L330,206" fill="none" stroke="#77806f" stroke-width="1.6"/>
+      <text x="220" y="196" class="s11" fill="#77806f">取样台阶 / 梯架</text>
+      <!-- 深度尺寸 -->
+      <path d="M690,250 L690,360" class="dim"/>
+      <path d="M685,250 L695,250" class="dim"/><path d="M685,360 L695,360" class="dim"/>
+      <text x="700" y="300" class="s11" fill="#b4472f">污水面低于地面 &gt; 1 m</text>
+      <!-- 10m 尺寸 -->
+      <path d="M150,80 L330,80" class="dim"/>
+      <path d="M150,74 L150,86" class="dim"/><path d="M330,74 L330,86" class="dim"/>
+      <text x="176" y="70" class="s11" fill="#b4472f">厂界外 ≤ 10 m</text>
+      <text x="40" y="360" class="s11" fill="#77806f">尺寸为示意，不按比例；数值取自 5.1.1～5.1.3 与 6.6.2。</text>
+    </svg>
+    <figcaption><b>图 2</b>　一个合规排口要同时满足“够得着、站得稳、测得了流”。注意 3～5 m 平直段与 0.1 m 水位写在 6.6.2 流量测量里，不在 5.1，但现场验收时应一起看。</figcaption>
+  </figure>
+
+  <h3>2.2　监测点位设在哪一段 <small>5.2</small></h3>
+  <div class="split">
+    <div>
+      <p>规范按污染物性质把点位分成三类，逻辑是“<b>该在混合前采的，绝不能到总排口采</b>”。</p>
+      <ul class="plain">
+        <li><b>第一类污染物</b>：在含此类污染物的污水与其他污水混合<b>之前</b>的车间或车间预处理设施出水口设点；同种污水集中预处理的，指集中预处理设施出水口。环境管理有要求时，可同时在总排口设点。<span class="src">5.2.1</span></li>
+        <li><b>其他水污染物</b>：设在排污单位<b>总排放口</b>；环境管理有要求时，可同时在污水集中处理设施排放口设点。<span class="src">5.2.1</span></li>
+        <li><b>处理效率</b>：整体效率看设施进水口与出水口；单元效率看各单元进水口与出水口。<span class="src">5.2.2</span></li>
+        <li><b>雨水</b>：雨污分流，点位设在雨水排放口；雨水经处理后排放的，按 5.2.1 设。<span class="src">5.2.3</span></li>
+      </ul>
+    </div>
+    <figure class="wide">
+      <svg viewBox="0 0 460 330" role="img" aria-label="车间口与总排口的选择逻辑">
+        <defs><marker id="a91c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+        <rect x="20" y="18" width="420" height="52" rx="8" class="frame"/>
+        <text x="36" y="40" class="s11" fill="#77806f">第一步：看项目</text>
+        <text x="36" y="60" class="s14 b">是不是第一类污染物？</text>
+        <path d="M120,70 L120,108" class="arrow-h" marker-end="url(#a91c)"/>
+        <path d="M320,70 L320,108" class="arrow-h" marker-end="url(#a91c)"/>
+        <text x="92" y="94" class="s11" fill="#b4472f">是</text>
+        <text x="330" y="94" class="s11" fill="#2f6f4f">否</text>
+        <rect x="20" y="110" width="200" height="78" rx="8" fill="#f8e3dc" stroke="#e6b6a6"/>
+        <text x="34" y="134" class="s12 b" fill="#6d2a19">车间 / 预处理设施出水口</text>
+        <text x="34" y="156" class="s11" fill="#6d2a19">必须在与其他污水混合前</text>
+        <text x="34" y="176" class="s11" fill="#6d2a19">集中预处理＝集中设施出水口</text>
+        <rect x="240" y="110" width="200" height="78" rx="8" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="254" y="134" class="s12 b" fill="#2f6f4f">总排放口</text>
+        <text x="254" y="156" class="s11" fill="#3f6b52">其他水污染物默认设这里</text>
+        <text x="254" y="172" class="s11" fill="#3f6b52">环境管理有要求时</text><text x="254" y="188" class="s11" fill="#3f6b52">可加集中处理设施口</text>
+        <path d="M120,188 L120,220" class="arrow-h" marker-end="url(#a91c)"/>
+        <path d="M340,188 L340,220" class="arrow-h" marker-end="url(#a91c)"/>
+        <rect x="20" y="222" width="420" height="82" rx="8" class="frame"/>
+        <text x="36" y="246" class="s11" fill="#77806f">两种情况都可能叠加</text>
+        <text x="36" y="268" class="s13 b">环境管理有要求 → 总排口 / 集中处理设施口再加点</text>
+        <text x="36" y="290" class="s11" fill="#77806f">但“混合后”的总排口永远不能替代第一类污染物的车间口</text>
+        <text x="20" y="324" class="s10" fill="#77806f">依据 5.2.1</text>
+      </svg>
+      <figcaption><b>图 3</b>　先按污染物分类定点，再看环境管理是否要求加点。顺序反了，第一类污染物就会在混合后被稀释。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="mode">
+  <h2><span class="idx">03</span>方式与频次：瞬时还是混合，多久采一次</h2>
+
+  <h3>3.1　什么时候采瞬时样，什么时候采混合样 <small>6.3.1</small></h3>
+  <div class="grid2">
+    <div class="card"><h4>瞬时水样</h4><p class="small">适用于：污染物性质不稳定、易受混合影响；间歇排放；需要考察特定时间浓度；需要最高值/最低值/变化情况；需要短期（一般不超过 15 min）数据；需要看同一断面不同位置或深度的差异；排放标准等规定可采瞬时样。</p><p class="small">如果工艺连续稳定、污水处理设施正常运行、污水稳定排放（<b>浓度变化不超过 10%</b>），瞬时样可代表采样时段浓度。<span class="src">6.3.1.2</span></p></div>
+    <div class="card"><h4>混合水样</h4><p class="small">适用于：算一段时间平均浓度；算单位时间质量负荷；污水特征变化大；排放标准等规定可采混合样。</p><p class="small"><b>等时混合</b>：流量变化小于平均流量的 <b>20%</b>、浓度基本稳定时用。<b>等比例混合</b>：流量、浓度甚至组分都有明显变化时用，一般与流量计联动的自动采样器采。<span class="src">6.3.1.3</span></p></div>
+  </div>
+
+  <h3>3.2　频次的三个层次 <small>6.3.2</small></h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>层次</th><th>适用条件</th><th>频次要求</th></tr></thead>
+    <tbody>
+      <tr><td><b>第一层</b><br>按规定</td><td>排污许可证、排放（控制）标准、环评文件及审批意见、其他环境管理规定已明确频次</td><td>按规定执行，不套用下面的兜底数</td></tr>
+      <tr><td><b>第二层</b><br>按生产周期</td><td>上述文件未明确频次</td><td>周期 ≤ 8 h：间隔 ≥ 2 h；周期 &gt; 8 h：间隔 ≥ 4 h；<b>每个生产周期不少于 3 次</b>。无明显周期、稳定连续生产：间隔 ≥ 4 h，<b>每个生产日不少于 3 次</b></td></tr>
+      <tr><td><b>第三层</b><br>加密确认</td><td>为确认自行监测频次，在正常生产条件的一个生产周期内加密</td><td>周期 ≤ 8 h：每小时 1 次；周期 &gt; 8 h：每 2 h 1 次；每周期不少于 3 次；<b>采样同时测流量</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">间歇排放，或排放污水的流量、浓度、污染物种类有明显变化的，应在排放周期内<b>增加</b>频次；雨水排放口有明显水流时，可采一个或多个瞬时样。<span class="src">6.3.2.2</span></p>
+
+  <figure>
+    <svg viewBox="0 0 1000 260" role="img" aria-label="生产周期与采样间隔示意">
+      <!-- 8h -->
+      <text x="20" y="34" class="s13 b">生产周期 ≤ 8 h：间隔 ≥ 2 h，至少 3 次</text>
+      <path d="M40,80 L480,80" class="axis"/>
+      <path d="M40,74 L40,86" class="dim"/><path d="M150,74 L150,86" class="dim"/><path d="M260,74 L260,86" class="dim"/><path d="M370,74 L370,86" class="dim"/><path d="M480,74 L480,86" class="dim"/>
+      <text x="32" y="104" class="s11" fill="#77806f">0</text><text x="140" y="104" class="s11" fill="#77806f">2 h</text><text x="250" y="104" class="s11" fill="#77806f">4 h</text><text x="360" y="104" class="s11" fill="#77806f">6 h</text><text x="470" y="104" class="s11" fill="#77806f">8 h</text>
+      <circle cx="150" cy="80" r="6" class="dot"/><circle cx="260" cy="80" r="6" class="dot"/><circle cx="370" cy="80" r="6" class="dot"/>
+      <text x="120" y="64" class="s11" fill="#2f6f4f">采</text><text x="230" y="64" class="s11" fill="#2f6f4f">采</text><text x="340" y="64" class="s11" fill="#2f6f4f">采</text>
+      <!-- 24h -->
+      <text x="540" y="34" class="s13 b">生产周期 &gt; 8 h：间隔 ≥ 4 h，至少 3 次</text>
+      <path d="M560,80 L960,80" class="axis"/>
+      <path d="M560,74 L560,86" class="dim"/><path d="M660,74 L660,86" class="dim"/><path d="M760,74 L760,86" class="dim"/><path d="M860,74 L860,86" class="dim"/><path d="M960,74 L960,86" class="dim"/>
+      <text x="552" y="104" class="s11" fill="#77806f">0</text><text x="650" y="104" class="s11" fill="#77806f">4 h</text><text x="750" y="104" class="s11" fill="#77806f">8 h</text><text x="850" y="104" class="s11" fill="#77806f">12 h</text><text x="945" y="104" class="s11" fill="#77806f">16 h</text>
+      <circle cx="660" cy="80" r="6" class="dot"/><circle cx="760" cy="80" r="6" class="dot"/><circle cx="860" cy="80" r="6" class="dot"/><circle cx="960" cy="80" r="6" class="dot"/>
+      <text x="630" y="64" class="s11" fill="#2f6f4f">采</text><text x="730" y="64" class="s11" fill="#2f6f4f">采</text><text x="830" y="64" class="s11" fill="#2f6f4f">采</text><text x="930" y="64" class="s11" fill="#2f6f4f">采</text>
+      <!-- 加密 -->
+      <rect x="40" y="140" width="920" height="86" rx="9" fill="#f2e6d4" stroke="#d3b48d"/>
+      <text x="58" y="166" class="s12 b" fill="#8a5f30">加密监测（6.3.2.3）不是日常频次</text>
+      <text x="58" y="190" class="s12">≤ 8 h 周期：每小时 1 次　|　&gt; 8 h 周期：每 2 h 1 次　|　每周期不少于 3 次　|　同时测定流量</text>
+      <text x="58" y="212" class="s11" fill="#8a5f30">用途是“确认自行监测该排多久”，确认后仍回到第二层的常规频次。</text>
+    </svg>
+    <figcaption><b>图 4</b>　常规频次与加密频次是两套数：常规是 2 h / 4 h 间隔，加密是 1 h / 2 h。把加密当日常，工作量翻倍；把日常当加密，代表性不够。</figcaption>
+  </figure>
+</section>
+
+<section id="take">
+  <h2><span class="idx">04</span>采样操作：从荡洗到贴标签</h2>
+  <div class="split">
+    <div>
+      <ul class="plain">
+        <li><b>专用器材</b>：污水监测应配置专用采样器材，不能与地表水、地下水等环境样品采样器材混用。<span class="src">6.1.1.4</span></li>
+        <li><b>现场调查</b>：记录排污单位与点位信息、是否正常生产及负荷、处理工艺、设施运行及负荷、排放去向与规律，由排污单位人员确认。<span class="src">6.2</span></li>
+        <li><b>采样位置</b>：在污水混合均匀的位置，如计量堰跌水处、巴歇尔量水槽喉管处。<span class="src">6.4</span></li>
+        <li><b>荡洗</b>：采样前先用水样荡涤采样容器和样品容器 <b>2～3 次</b>。<span class="src">6.5.4</span></li>
+        <li><b>贴标签</b>：样品编号或名称、采样日期和时间、监测项目名称等，同步填写现场记录。<span class="src">6.5.5、6.5.6</span></li>
+        <li><b>核对</b>：采样结束核对方案、现场记录与实际样品数；错误或遗漏立即补采或重采，采不到要如实记录。<span class="src">6.5.7</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>不能“一刀切”的四类项目 <span class="src">6.5.8</span></h4>
+      <p class="small"><b>a）不能荡洗</b>：动植物油类、石油类、挥发性有机物、微生物等。</p>
+      <p class="small"><b>b）不能混合测定</b>：水温、pH、色度、动植物油类、石油类、生化需氧量、硫化物、挥发性有机物、氰化物、余氯、微生物、放射性等。</p>
+      <p class="small"><b>c）须单独采集储存</b>：动植物油类、石油类、硫化物、挥发酚、氰化物、余氯、微生物等。</p>
+      <p class="small"><b>d）须注满不留顶空</b>：生化需氧量、挥发性有机物等。</p>
+    </div>
+  </div>
+  <div class="note"><strong>现场必测：</strong>水温、pH 等能在现场测定的项目，或分析方法要求必须现场完成的，应在现场测定（6.6.1）。每个点位还要用文字描述颜色、浑浊度、气味、油膜等感官指标并记录（6.6.3）。</div>
+</section>
+
+<section id="flowm">
+  <h2><span class="idx">05</span>流量与现场：采样和测流必须同时成立</h2>
+  <p class="lead">污染物排放量＝浓度×流量。只采水不测流，浓度合格也说明不了总量；这也是规范把“排口要满足流量测定”写进 5.1 的原因。</p>
+  <div class="grid3">
+    <div class="card tight"><h4>已装自动流量计</h4><p class="small">经计量部门检定或通过验收的，可直接采用流量计的值。<span class="src">6.6.2</span></p></div>
+    <div class="card tight"><h4>明渠测流</h4><p class="small">按 CJ/T 3008.1～5 修建或安装标准化计量堰（槽）；渠道截面底部硬质平滑、形状规则；排口处有 <b>3～5 m</b> 平直过流段，水位 <b>≥ 0.1 m</b>；测截面积、流速仪测流速、算流量。<span class="src">6.6.2</span></p></div>
+    <div class="card tight"><h4>都不满足时</h4><p class="small">可用统计法、水平衡计算等方法。<span class="src">6.6.2</span></p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 1000 220" role="img" aria-label="明渠测流段与水位要求">
+      <path d="M60,170 L940,170" stroke="#c9c2b0" stroke-width="2"/>
+      <path d="M60,80 L940,80" stroke="#c9c2b0" stroke-width="2"/>
+      <rect x="200" y="80" width="520" height="90" fill="#eef4f7" stroke="#b7cbd5"/>
+      <path d="M210,110 L710,110" stroke="#3a6a8c" stroke-width="2"/>
+      <text x="560" y="104" class="s11" fill="#3a6a8c">水位 ≥ 0.1 m</text>
+      <path d="M225,130 L400,130" stroke="#3a6a8c" stroke-width="1.4" marker-end="url(#a91)"/>
+      <text x="250" y="150" class="s11" fill="#77806f">流速仪测流速</text>
+      <path d="M200,196 L720,196" class="dim"/>
+      <path d="M200,190 L200,202" class="dim"/><path d="M720,190 L720,202" class="dim"/>
+      <text x="390" y="216" class="s11" fill="#b4472f">排口处平直过流段 3～5 m</text>
+      <text x="60" y="66" class="s12 b">渠道截面：矩形 / 圆形 / 梯形，底部硬质平滑</text>
+    </svg>
+    <figcaption><b>图 5</b>　3～5 m 平直段与 0.1 m 水位是“能测准”的最低条件，不是建议值。现场没有这段，流量只能靠统计或水平衡，报告里要写清方法。</figcaption>
+  </figure>
+</section>
+
+<section id="keep">
+  <h2><span class="idx">06</span>保存、运输与交接：样品的“保质期”</h2>
+  <p class="lead">样品采回来不等于数就定了。保存剂、温度、时限任何一项超了，实验室测出的仍是“数”，但不再是那个排口的数。</p>
+  <div class="quote">样品采集后应尽快送实验室分析，并根据监测项目所采用分析方法的要求确定样品的保存方法，确保样品在规定的保存期限内分析测试。如要求不明确时，可按照附录 A 执行。<span class="src">7.1.1</span></div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>项目</th><th>容器</th><th>保存方法</th><th>保存期限</th><th>建议采样量</th></tr></thead>
+    <tbody>
+      <tr><td>pH 值</td><td>P 或 G</td><td>—</td><td><b>12 h</b></td><td>250 mL</td></tr>
+      <tr><td>化学需氧量</td><td>G / P</td><td>H₂SO₄ 至 pH≤2 / −20 ℃ 冷冻</td><td><b>2 d / 30 d</b></td><td>500 / 100 mL</td></tr>
+      <tr><td>氨氮</td><td>P 或 G</td><td>H₂SO₄ 至 pH≤2</td><td><b>24 h</b></td><td>250 mL</td></tr>
+      <tr><td>总氮</td><td>P 或 G</td><td>H₂SO₄ 至 pH≤2，冷藏</td><td><b>7 d</b></td><td>250 mL</td></tr>
+      <tr><td>总磷</td><td>P 或 G</td><td>HCl、H₂SO₄ 至 pH≤2</td><td><b>24 h</b></td><td>250 mL</td></tr>
+      <tr><td>石油类和动植物油类</td><td>G</td><td>HCl 至 pH≤2</td><td><b>7 d</b></td><td>500 mL</td></tr>
+      <tr><td>挥发酚</td><td>G</td><td>H₃PO₄ 至 pH≈2，抗坏血酸除余氯</td><td><b>24 h</b></td><td>1000 mL</td></tr>
+      <tr><td>硫化物</td><td>P 或 G</td><td>加 NaOH、抗坏血酸、EDTA、Zn(Ac)₂，常温避光</td><td><b>24 h</b></td><td>250 mL</td></tr>
+      <tr><td>余氯</td><td>P 或 G</td><td>避光，最好采样后 5 min 内现场分析</td><td><b>5 min</b></td><td>500 mL</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">上表摘自附录 A（资料性附录），只选了常用项。原文明确：分析方法有规定的<b>优先按方法</b>，附录 A 是“未明确时”的兜底。<span class="src">6.5.5、7.1.1</span></p>
+  <div class="grid2">
+    <div class="card tight"><h4>运输</h4><p class="small">按点位位置和保存期限选运输方式；容器内外盖盖紧；泡沫塑料等减震分隔；防震、避日光、低温运输、防沾污；同一点样品尽量同箱；运输前核对现场记录样品是否齐全；专人负责。<span class="src">7.1.2、7.1.3</span></p></div>
+    <div class="card tight"><h4>交接</h4><p class="small">现场人员与实验室接样人员清点、检查并签字。记录包括：交接日期和时间、样品数量和性状、测定项目、保存方式、交样人、接样人。<span class="src">7.2</span></p></div>
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="idx">07</span>数据处理：三位有效数字与“L”</h2>
+  <div class="grid3">
+    <div class="card tight"><h4>有效数字</h4><p class="small">分析结果小数点后位数与检出限一致；有效数字一般<b>不超过 3 位</b>；精密度一般取 1～2 位有效数字。<span class="src">9.2</span></p></div>
+    <div class="card tight"><h4>低于检出限</h4><p class="small">报所使用方法检出限，并加标志位 <b>L</b>。<span class="src">9.6.2</span></p></div>
+    <div class="card tight"><h4>统计口径</h4><p class="small">日均浓度统计时以 <b>1/2 方法检出限</b>参与计算；总量统计按 HJ/T 92；分项均未检出可报“未检出”并备注各分项检出限。<span class="src">9.7</span></p></div>
+  </div>
+  <p class="small">异常值参照 GB/T 4883 判断处理；<b>原因不明的异常高值不应随意剔除</b>（9.5）。原始记录不得回忆填写或转誊，改错要划斜线、在上方补写正确值并签名（9.1.2）。</p>
+</section>
+
+<section id="qc">
+  <h2><span class="idx">08</span>质控：一批样品要配哪些“影子样”</h2>
+  <p class="lead">污水的质控不是实验室一家的事。规范把采样质控单列在 10.2：<b>全程序空白</b>管的是从出门到进仪器的全过程，<b>现场平行</b>管的是采样重复性。</p>
+  <div class="stat-row">
+    <div class="stat"><b>100%</b><span>每批次水样采集全程序空白（方法未明确时）</span></div>
+    <div class="stat"><b>≥10%</b><span>现场平行样比例；样品少时至少 1 份</span></div>
+    <div class="stat"><b>≥2 个</b><span>每批次实验室空白（有响应时）</span></div>
+    <div class="stat"><b>r≥0.999</b><span>校准曲线可用回归方程处理的下限</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>采样质控 <span class="src">10.2</span></h4>
+      <ul class="plain small">
+        <li>采样前保存剂做空白试验，纯度与等级达到分析要求；采样器具和容器抽检合格才用。</li>
+        <li>全程序空白：按方法要求采；未明确则<b>每批次都采</b>，与水样一起送实验室，空白值一般应低于方法检出限。</li>
+        <li>现场平行：按方法要求；未明确时，均匀样品凡能做平行双样的项目都要采，<b>每批次不少于 10%</b>（自动采样除外），样品少时至少 1 份。结果差异大要复核水样与采样、分析过程。</li>
+      </ul>
+    </div>
+    <div class="card"><h4>实验室质控 <span class="src">10.3</span></h4>
+      <ul class="plain small">
+        <li>空白：至少 2 个实验室空白，一般低于检出限；明显偏高要查原因。</li>
+        <li>校准曲线：仅在线性范围内定量；定期核查，不得长期使用或互相借用；原子吸收、气相色谱、离子色谱、冷原子吸收（荧光）测汞等须与样品测定同时制作。r≥0.999 可用回归方程；r＜0.999 但确有线性关系时可用比例法。</li>
+        <li>准确度：标准样品/有证标准物质每批带一个，且不与绘制标准曲线的标准溶液同源；加标量一般为样品含量的 <b>0.5～3 倍</b>，加标后总浓度不超校准曲线线性范围。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>容易漏的一条：</strong>“每批次”是按<b>同一次采样、同一批送样</b>算的，不是按项目算。一个排口一次采 10 个项目，仍是一批水样：1 个全程序空白、至少 1 份现场平行即可覆盖，但具体项目仍要服从各自方法标准的要求。</div>
+</section>
+
+<section id="plan">
+  <h2><span class="idx">09</span>监测项目怎么定：四个来源取并集</h2>
+  <p class="lead">污水监测最常见的返工不是采样，而是项目漏项。监测项目不是凭经验勾选，而是四个来源合并后的结果。</p>
+  <div class="grid2">
+    <div class="card tight"><h4>来源一　排放标准</h4><p class="small">先确定排污单位执行哪一本排放标准：有行业标准的优先于 GB 8978；地方标准更严时从严。标准中列明的污染物全部纳入，不能只挑常测的几项。</p></div>
+    <div class="card tight"><h4>来源二　环评与排污许可</h4><p class="small">环评批复、排污许可证载明的监测因子是法定义务，不能因为“往年没测”或“浓度低”而省略；许可证变更后，监测项目同步调整。</p></div>
+    <div class="card tight"><h4>来源三　工艺与原辅材料</h4><p class="small">从原辅料、中间产物、副产物推断可能进入废水的特征污染物。标准未单列但工艺确实产生的，应在方案中说明是否增测及理由。</p></div>
+    <div class="card tight"><h4>来源四　历史数据与投诉</h4><p class="small">超标史、异常工况、周边投诉指向的因子，应提高频次或补充项目；这类“加测”要写进方案，不能只在现场口头决定。</p></div>
+  </div>
+  <div class="note"><strong>取并集，不取交集：</strong>四个来源任何一方要求的项目都要保留。项目一旦写入方案，中途增减要在方案变更中说明理由并留档，否则原始记录与方案对不上，检查时最先被质疑。</div>
+</section>
+
+<section id="scene">
+  <h2><span class="idx">10</span>自行、执法、验收：同一排口，三种做法</h2>
+  <p class="lead">同一个排放口，三条业务线的采样方式、频次与证据要求并不相同，数据不能互相替代。</p>
+  <div class="grid3">
+    <div class="card tight"><h4>自行监测</h4><p class="small">按排污许可证与自行监测技术指南排频次，重在连续、可比、可追溯；台账、原始记录与信息公开要能互相对应。</p></div>
+    <div class="card tight"><h4>执法监测</h4><p class="small">以取证为目的，多用瞬时样；现场同步测流、拍照录像、双人签字。程序合规与样品真实性优先于数据数量。</p></div>
+    <div class="card tight"><h4>验收监测</h4><p class="small">在工况稳定、生产负荷达到设计要求后开展，按验收技术指南规定的天数与频次布点，回答的是“建成项目能否稳定达标”。</p></div>
+  </div>
+  <div class="dispute"><span class="tag">易混</span><b>三种数据不能互换。</b>用自行监测数据替代执法监测，或用验收监测数据证明日常稳定达标，都是检查中常见的解释错误：目的不同，采样时点、工况记录与质控要求就不同。</div>
+</section>
+
+<section id="plandoc">
+  <h2><span class="idx">11</span>一份能通过检查的监测方案</h2>
+  <p class="lead">方案不是给评审看的文件，而是采样、分析、报告三方的共同依据。缺一项，现场就会各做各的。</p>
+  <ul class="plain small">
+    <li><b>目的与依据：</b>监测目的、执行的排放标准及版本号、排污许可证编号。</li>
+    <li><b>点位与断面：</b>编号、位置、图示，并与许可证载明的排口一致。</li>
+    <li><b>项目与方法：</b>每个因子对应的分析方法标准号、检出限与测定下限。</li>
+    <li><b>频次与时段：</b>日均、瞬时、加密的触发条件写清楚，避免现场临时决定。</li>
+    <li><b>采样与保存：</b>容器、保存剂、保存时限、运输温度与交接方式。</li>
+    <li><b>质控：</b>空白、平行、加标的比例与合格判定，以及不合格时的处理流程。</li>
+    <li><b>人员与设备：</b>持证情况、仪器编号与检定/校准有效期。</li>
+    <li><b>记录与报告：</b>原始记录格式、复核与签发流程。</li>
+    <li><b>变更与偏离：</b>谁批准、如何留痕、如何在报告中说明。</li>
+  </ul>
+  <div class="note"><strong>检查的入口：</strong>多数问题不是“没做”，而是“方案、记录、报告三份文件对不上”。先把三者的一致性做出来，比多写几页方案更有用。</div>
+</section>
+
+<section id="ver">
+  <h2><span class="idx">12</span>版本与衔接：2027 年会发生什么</h2>
+  <ul class="tl">
+    <li><b>2002 年　HJ/T 91-2002 首次发布</b><span>《地表水和污水监测技术规范》，同时管地表水与污水。</span></li>
+    <li><b>2019-12-24　HJ 91.1-2019 发布</b><span>部分代替 HJ/T 91-2002 的污水部分；2020-03-24 实施。首次发布于 2002 年，本次为第一次修订。</span></li>
+    <li><b>2022-04-15　HJ 91.2-2022 发布</b><span>部分代替 HJ/T 91-2002 的地表水部分；2022-08-01 实施。至此原 2002 版两部分均有新标准承接。</span></li>
+    <li><b>2024-12-25　HJ 1405-2024 发布</b><span>《排污单位污染物排放口监测点位设置技术规范》，首次发布，<b>2027-01-01 实施</b>。</span></li>
+    <li><b>2027-01-01　HJ 1405 实施</b><span>自该日起，HJ 91.1-2019 的 <b>5.1 条（排放口设置要求）停止执行</b>；排放口断面、监测孔、工作平台、梯架、防护栏杆按 HJ 1405 执行。HJ 91.1 的采样、频次、保存、数据、质控条款继续有效。</span></li>
+  </ul>
+  <div class="dispute"><span class="tag">衔接</span><b>现在按 91.1 的 5.1 建，还是按 1405 建？</b> HJ 1405 前言写明：“本标准实施之日前，可按照上述标准及本标准规定执行。” 也就是说 2027-01-01 前两套都可用；新建、改造排口若按 1405 设计，实施后不必再改，通常更稳妥。但 2027 年前执法检查仍以现行有效的 HJ 91.1 5.1 为底线，不能拿“将来会放宽/加严”当理由。</div>
+  <p class="small">两套的关键差异：HJ 91.1 5.1 只写“平台 ≥1 m²、防护栏 ≥1.2 m、取样台阶或梯架”；HJ 1405 进一步规定监测孔内径、开孔数量、直管段倍数、平台长宽与净高、梯架型式与倾角等。前者是“能用”，后者是“按图施工”。</p>
+</section>
+
+<section id="doubt">
+  <h2><span class="idx">13</span>存疑与易混：原文没替你决定的地方</h2>
+  <p class="lead">逐条核对后，HJ 91.1-2019 正文与附录<b>未发现直接自相矛盾</b>的数值。以下是四处容易读错、或原文本身留白的地方，照实标出，不替标准补规则。</p>
+  <div class="dispute"><span class="tag">易混 1</span><b>常规频次与加密频次。</b>6.3.2.2 是 2 h / 4 h 间隔、每周期 ≥3 次；6.3.2.3 是 1 h / 2 h 间隔、每周期 ≥3 次。两者不是“新标准替代旧要求”，而是“日常”与“确认”两个用途。把 6.3.2.3 当日常，采样量会翻倍且无额外代表性。</div>
+  <div class="dispute"><span class="tag">易混 2</span><b>“荡洗 2～3 次”有例外。</b>6.5.4 是通例，6.5.8 a) 明确动植物油类、石油类、挥发性有机物、微生物等<b>不能荡洗</b>。现场若一律荡洗，这几项会直接沾污或损失。</div>
+  <div class="dispute"><span class="tag">留白 3</span><b>COD 的两种保存方式并列。</b>附录 A 表 A.1 中化学需氧量同时列了“G，H₂SO₄ 至 pH≤2，2 d”和“P，−20 ℃ 冷冻，30 d”两行，原文没有说明何时优先哪一种。可按所用分析方法（如 HJ 828）的规定选定，并在原始记录写明；不要自行把 30 d 套到加酸保存的样品上。</div>
+  <div class="dispute"><span class="tag">留白 4</span><b>“厂界外不超过 10 m”与 HJ 1405 的措辞差异。</b>HJ 91.1 5.1.1 用“原则上设在厂界内，或厂界外不超过 10 m”；HJ 1405 5.1.1 用“宜设置在厂界内或厂界外 10 m 范围内”。前者是原则性要求，后者是推荐性表述，且 1405 还加了“1 个排污单位只保留 1 个污水排放口”。2027-01-01 前按 91.1 执行；之后按 1405。</div>
+  <div class="note"><strong>还有一个现场高频问题：</strong>排口有明渠但没做标准化堰槽，能不能测流？6.6.2 允许“通过测量过水截面积、流速仪测流速、计算污水量”，但前提是截面规则、底部硬质平滑、有 3～5 m 平直段且水位 ≥0.1 m。四条缺一条，就应转统计法或水平衡，并在报告中说明。</div>
+</section>
+
+<footer>
+  <p><b>本页依据：</b>HJ 91.1-2019《污水监测技术规范》发布稿（生态环境部，2019-12-24 发布，2020-03-24 实施），含第 4～10 章及附录 A；HJ 91.2-2022 发布信息（2022-04-15 发布，2022-08-01 实施）；HJ 1405-2024 前言与实施日期（2024-12-25 发布，2027-01-01 实施）。核对日期：2026-11-29。</p>
+  <p><b>用法：</b>本页是阅读辅助，不是标准文本。引用条款、执法与出报告时，请以生态环境部发布的正式标准文本为准；标准换版后以新版本为准。</p>
+  <p><b>系列：</b>环境监测技术规范图解 · 水与废水篇。配套还有 HJ 164-2020（地下水）、HJ 194-2017（环境空气）、HJ 1405-2024（排放口点位）与 HJ/T 166-2004（土壤）。</p>
+</footer>
+
+</div>
+
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

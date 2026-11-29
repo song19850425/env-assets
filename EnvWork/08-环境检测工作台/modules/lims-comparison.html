@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国内 LIMS 软件横向对比：环境检测场景厂商分型、功能矩阵、合规支撑与中标价格</title>
+<meta name="description" content="面向环境检测 LIMS 采购与自研定位的国产 LIMS 厂商横向对比：按自研厂商、设备商附属模块、集成代理三类分型，逐厂商列出功能模块覆盖、合规条款支撑、部署形态、可核公开中标价格，并给出自研空位与能力补齐优先级及证据不足清单。">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1d2330; --ink2:#4a5364; --ink3:#7b8496;
+  --line:#e2e6ed; --line2:#cfd6e2; --accent:#1f5fa9; --accent2:#0e7a5f;
+  --warn:#b45309; --bad:#b3261e; --ok:#0e7a5f; --chip:#eef2f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 18px 80px}
+header.doc{background:linear-gradient(160deg,#123a68,#1f5fa9 62%,#2d7ac0);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+header.doc h1{margin:0 0 8px;font-size:26px;line-height:1.35;letter-spacing:.5px}
+header.doc .sub{opacity:.9;font-size:14px;margin:0 0 14px}
+header.doc .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;opacity:.92}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 22px}
+nav.toc h2{font-size:14px;margin:0 0 8px;color:var(--ink3);font-weight:600;letter-spacing:1px}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px;font-size:14px}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:20px}
+section>h2{font-size:19px;margin:0 0 6px;border-left:4px solid var(--accent);padding-left:10px}
+section>.lead{color:var(--ink2);font-size:14px;margin:0 0 16px}
+h3{font-size:15px;margin:20px 0 8px;color:var(--ink)}
+p{margin:9px 0}
+.kbox{background:#f2f7fd;border:1px solid #cfe0f5;border-radius:10px;padding:14px 16px;margin:12px 0}
+.kbox h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.kbox ol,.kbox ul{margin:6px 0 0;padding-left:22px}
+.kbox li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 6px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+thead th{background:#eef2f7;color:#26303f;font-weight:600;position:sticky;top:0;z-index:2}
+tbody tr:nth-child(even){background:#fafbfd}
+tbody tr:hover{background:#f0f5fb}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0 4px;max-height:none}
+table.matrix{min-width:1500px}
+table.matrix th.cfcell{padding:5px 6px}
+input.cf,select.cf{width:100%;font-size:12px;padding:3px 5px;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink)}
+select.cf{max-width:150px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.toolbar label{font-size:13px;color:var(--ink2)}
+.count{font-size:13px;color:var(--ink3);margin-left:auto}
+.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:12px;line-height:1.7;white-space:nowrap}
+.t-ok{background:#e2f4ec;color:var(--ok);border:1px solid #bfe3d3}
+.t-part{background:#fdf1de;color:var(--warn);border:1px solid #f2ddb5}
+.t-no{background:#fbe9e7;color:var(--bad);border:1px solid #f3cfca}
+.t-vendor{background:#e9eff9;color:var(--accent);border:1px solid #cfdcf1}
+.t-na{background:#f0f1f4;color:var(--ink3);border:1px solid #e0e2e8}
+.src{font-size:12px;color:var(--accent);text-decoration:none;word-break:break-all}
+.src:hover{text-decoration:underline}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:5px 0}
+.note{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.pri{display:inline-block;min-width:26px;text-align:center;padding:1px 7px;border-radius:6px;font-weight:700;font-size:12px}
+.p0{background:#b3261e;color:#fff}.p1{background:#c2620f;color:#fff}.p2{background:#1f5fa9;color:#fff}.p3{background:#6b7a90;color:#fff}
+footer{color:var(--ink3);font-size:12.5px;padding:16px 4px}
+@media print{
+  body{background:#fff;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  nav.toc,.toolbar{display:none}
+  section{break-inside:auto;border:1px solid #ccc;margin-bottom:10px;padding:12px}
+  section>h2{break-after:avoid}
+  table{break-inside:auto;font-size:9.5px}
+  tr{break-inside:avoid}
+  thead th{position:static}
+  .scroll{overflow:visible;border:none}
+  a{color:#000;text-decoration:none}
+  .src{color:#000}
+  header.doc{background:#fff;color:#000;border:1px solid #000;border-radius:0}
+  header.doc .meta{opacity:.7}
+}
+@media (max-width:720px){
+  .wrap{padding:16px 10px 60px}
+  header.doc{padding:20px 16px}
+  header.doc h1{font-size:21px}
+  nav.toc ol{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+  <h1>国内 LIMS 软件横向对比</h1>
+  <p class="sub">环境检测场景下的国产 LIMS 厂商分型、功能模块矩阵、合规支撑能力、公开中标价格与自研空位分析</p>
+  <div class="meta">
+    <span>编制日期：2026-11-06</span>
+    <span>口径：国内厂商，环境检测/生态环境监测场景为主，通用实验室厂商作参照</span>
+    <span>取证：政府采购网、各省市公共资源交易平台、企业工商公示、厂商官网与产品页</span>
+    <span>证据分级：中标/合同公告 ＞ 企业工商与官方公示 ＞ 厂商自述（标注）</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">结论摘要：四问四答</a></li>
+    <li><a href="#s2">市场分型与样本清单</a></li>
+    <li><a href="#s3">精简横向矩阵（厂商 × 关键维度）</a></li>
+    <li><a href="#s4">完整功能模块矩阵（每厂商一行，可按字段筛选）</a></li>
+    <li><a href="#s5">公开中标与成交价格表</a></li>
+    <li><a href="#s6">合规支撑核对表</a></li>
+    <li><a href="#s7">自研空位分析与能力补齐优先级</a></li>
+    <li><a href="#s8">适合作为合作方或集成方的厂商</a></li>
+    <li><a href="#s9">证据不足、待核实清单</a></li>
+    <li><a href="#s10">来源清单</a></li>
+  </ol>
+</nav>
+<section id="s1">
+<h2>一、结论摘要：四问四答</h2>
+<p class="lead">以下判断只使用可核来源（政府采购中标与合同公告、官方公示、企业工商信息）。厂商官网与宣传稿一律标注为"厂商口径"，不作事实依据；营销性功能清单未获独立交叉验证的不写入矩阵事实列。</p>
+
+<div class="kbox">
+<h3>问一：国内环境检测 LIMS 到底有多少家可用厂商？格局是什么？</h3>
+<p>可核实的事实是：<strong>真正以环境检测/生态环境监测为主场景、自研可交付产品的厂商，本次取证覆盖到 8 家</strong>（凌思云·云景、环测链·衡正、熙正、得淼、皓狐智检、尚云、白码、帕特，其中帕特与白码偏通用），另有 4 家以通用检验检测为主、三维天地/数字堂/远大/九顶等含 LIMS 产品线的厂商作为参照。</p>
+<p>格局判断：<strong>不是"多家可替代"的充分竞争，也不是"少数几家 + 大量贴牌"的极端，而是第三种形态——有产品化能力的自研厂商集中在少数几家（可核实中标记录反复落在三维天地、云景、帕特、白码、数字堂、远大六家），同时大量中标主体其实并不做产品</strong>。公开中标记录里的非厂商主体包括陕西辰诺瑞（制造商实为青岛帕特）、江西瑞成环境检测（检测机构自建）、湖南东宸检测（检测机构做 LIMS 租赁服务商）、湖南日鑫管理咨询与则成信息科技等询价方。判断依据：中标记录中"厂商自身作为中标方"与"集成商/检测机构贴牌中标"并存。</p>
+<p>价格带的实际跨度：<strong>已核实公开金额从 4.98 万元/年 到 601.6 万元（项目）</strong>，同一品类的项目制成交落在 20.5 万、22.9 万、37.97 万、80.5 万、88.5 万、92 万、95 万、122.84 万、175.91 万、209 万（打包中的软件部分）、229.37 万、295.6 万等档位，跨度约 60 倍。这个跨度本身就是格局的最强证据：<strong>没有一个"行业标准价"，选型结果高度依赖采购主体是监测站还是检测机构、是新建还是升级。</strong></p>
+</div>
+
+<div class="kbox">
+<h3>问二：分型后哪几类值得作为竞品或参照，哪几类不必跟？</h3>
+<ul>
+<li><strong>值得当竞品（环境出身 + 有可核中标记录 + 产品化形态）：</strong>凌思云（云景科技）、环测链（江苏衡正）、熙正（青岛熙正）、得淼科技。三家都是明确以环境监测全流程为主的产品，SaaS 或轻量交付为主，与自研产品线的客户重叠度最高。</li>
+<li><strong>值得当竞品但价格带不同（低价/低代码路线）：</strong>白码。22.9 万元成交、6.3 万–15 万子模块切分（厂商口径，见价格表注），直接压制中小检测机构的采购预算。</li>
+<li><strong>当参照而非正面竞品（通用检验检测出身）：</strong>帕特智能（P.T LIMS）、三维天地（上市、检验检测信息化全栈）、数字堂、远大信息、九顶软件、南京明德。它们在功能覆盖面、资质与交付流程上可作字段级参照，但环境侧场景深度不占优。</li>
+<li><strong>不必跟：</strong>盛元广通（主战场是高校/中小学/科研院所实验室）、壹博（重庆，力软控股子公司，强项是制造业定制开发，LIMS 是配套模块而非行业产品）。跟这两家在环境检测场景是打错战场。</li>
+<li><strong>不能当竞品、只能当合作方：</strong>环境监测设备商与整体方案商——谱育科技（聚光）、雪迪龙、先河环保。它们掌握仪器与"黑灯实验室"数据入口，与 LIMS 是互补关系；抢单方向不对。</li>
+</ul>
+</div>
+
+<div class="kbox">
+<h3>问三：自研产品线的真实空位在哪？必须补什么，排序如何？</h3>
+<p>空位不在"模块有没有"，而在三处：</p>
+<ul>
+<li><strong>功能空位：</strong>公开矩阵里绝大多数厂商都能报出"委托—样品—任务—报告"主干，但<strong>移动采样端（离线优先、现场质控项结构化、样品流转闭环）、标准库与项目别名映射（数据字典级）、报告赋码与监管平台上传、多站点权限模型</strong>这四项，是少数厂商在公开材料中明确写出、且多数只写"支持"而无细节的。</li>
+<li><strong>合规空位：</strong>没有一家厂商公开给出补充要求第十七条、CNAS-CL01:2018 第 7.11 条、RB/T 264 的<strong>条款级功能对照</strong>，全部停在"符合 CMA/CNAS"的口号层面。<strong>把条款转成可回归的受控规则与断言，这是目前公开可见的真空白</strong>，也是自研产品线最锋利的差异化位。</li>
+<li><strong>交付空位：</strong>公开价格带 4.98 万–601.6 万、跨 60 倍，中间没有稳定档位。中小检测机构要不起 30 万以上的项目制，又不敢背 SaaS 数据托管。<strong>标准产品订阅 + 按需实施 + 可迁移的标准库</strong>这一档位没有厂商占住。</li>
+</ul>
+<p>补齐优先级：<strong>P0 条款级合规校验与证据链（合规声明 + 审计追踪 + 电子签名）；P0 移动采样端与样品流转闭环；P1 标准库与项目别名映射；P1 监管平台对接与报告赋码；P2 仪器直采与开放 API；P2 多站点权限模型；P3 ELN 与报告数据一致性。</strong></p>
+</div>
+
+<div class="kbox">
+<h3>问四：哪些厂商适合当合作方或集成方，而不是竞品？</h3>
+<p>四类：<strong>① 有中标交付记录但产品重心在通用检验检测的厂商</strong>——帕特智能、南京明德、广州九顶、武汉数字堂，可以承接实施、二次开发、区域服务；<strong>② 设备商与整体方案商</strong>——谱育科技、雪迪龙、先河环保，适合作为仪器直采与黑灯实验室数据入口的合作方；<strong>③ 有地区交付能力、但产品力弱的地方性厂商</strong>——可作为代理与实施方；<strong>④ 检测机构自研/自建主体</strong>——湖南东宸检测、江西瑞成环境检测这类，本身是采购方也是实施方，与其合作等于进入其生态，可换取现场场景与真实流程输入。</p>
+</div>
+</section>
+
+<section id="s2">
+<h2>二、市场分型与样本清单</h2>
+<p class="lead">分型是这次对比的第一道关口。同样叫"LIMS"，设备商的模块、通用厂商的产品与集成商的一次性交付，根本不是同一个竞争对象，混在一起比会得出错误结论。</p>
+
+<h3>2.1 三类分型</h3>
+<table>
+<thead><tr><th style="width:16%">分型</th><th style="width:30%">识别特征</th><th style="width:32%">本次取证覆盖样本</th><th style="width:22%">对自研产品线的意义</th></tr></thead>
+<tbody>
+<tr>
+<td><span class="tag t-vendor">A 自研环境/检验检测软件厂商</span></td>
+<td>有自研产品线与自主品牌，可投标、可签运维合同，主体是软件公司</td>
+<td>凌思云（广州市云景信息科技）、环测链（江苏衡正区块链科技）、熙正（青岛熙正数字科技）、得淼（上海得淼科技）、皓狐智检（理密思·重庆）、尚云（尚LIMS）、白码（广州白码科技）、帕特智能（青岛帕特）、三维天地（301159）、数字堂（武汉）、远大信息（江苏）、九顶软件（广州）、中认环宇（北京）、明德软件（南京）</td>
+<td>A1 环境出身（云景、衡正、熙正、得淼、皓狐、尚云）＝竞品；A2 通用出身（白码、帕特、三维天地等）＝参照</td>
+</tr>
+<tr>
+<td><span class="tag t-part">B 环境监测设备商 / 整体方案商附带的 LIMS 模块</span></td>
+<td>主业是仪器、在线监测或整体解决方案；LIMS 多为黑灯实验室、无人采样柜的数据入口或配套模块，不作为独立投标主体</td>
+<td>谱育科技（聚光科技旗下）、雪迪龙（002658）、先河环保（300137）、苏州浩天、CNWAYLab EnviroLIMS</td>
+<td>不是竞品，是仪器直采与数据源合作方；其模块功能表只能视为设备侧视角</td>
+</tr>
+<tr>
+<td><span class="tag t-na">C 系统集成商 / 代理 / 本地实施方</span></td>
+<td>无自研产品，只承接实施、二次开发、运维代付或整体打包；中标公告中的品牌与制造商字段常指向第三方</td>
+<td>陕西辰诺瑞（西安项目中标方，制造商为青岛帕特）、至诚远信（北京，石景山项目）、安普信和（北京，门头沟含仪器打包）、湖南日鑫管理咨询、则成信息科技（山西）、湖南谨信质检技术服务</td>
+<td>不是竞品，是实施与交付资源；也可作为"谁在基层真正成交"的观察窗口</td>
+</tr>
+</tbody>
+</table>
+<p class="note">另有第四类边界主体：<strong>检测机构自建/本地服务商</strong>（湖南东宸检测、江西瑞成环境检测），既是采购方也承接实施与运维，见价格表注。这类主体的存在说明中小机构更愿意把 LIMS 当"本地服务"而不是"软件产品"买。</p>
+
+<h3>2.2 用户已知线索的核实与更正</h3>
+<table>
+<thead><tr><th style="width:16%">线索</th><th style="width:34%">核实结果</th><th style="width:50%">更正与说明</th></tr></thead>
+<tbody>
+<tr><td>凌思云 lims.cn</td><td>成立且为环境检测垂直产品</td><td>主体为广州市云景信息科技有限公司，2010-09-16 成立，注册地广州市天河区软件路 17 号 G2 栋 7 楼 706 房，注册资本 4000 万元。云端共享实验室模式。已在华南环科院江门站监测平台项目中标（111.68 万元）。<strong>更正：先河环保曾持股 47.12%，2019 年转让后不再持股</strong>，故不能算"先河系 LIMS"。</td></tr>
+<tr><td>白码 bnocode</td><td>成立且有中标记录</td><td>主体为广州白码科技有限公司，通用低代码平台延伸出的 LIMS，非环境行业出身。2026-05-28 成交四川经准检验检测集团 LIMS 系统采购，报价 22.9 万元。<strong>本次取证未在官方公告中确认注册地与成立日期，属未核实。</strong></td></tr>
+<tr><td>皓狐智检 wmrh.cn</td><td>品牌成立，域名需更正</td><td>皓狐智检的官方站点为 limisi.vip / www.limisi.vip，主体为理密思（重庆）科技有限公司，自述 2017 年成立。<strong>wmrh.cn 未见对应官方站点，按未核实处理。</strong></td></tr>
+<tr><td>envlims.cn</td><td>未能核实</td><td>本次检索未定位到该域名对应的可核主体与产品，<strong>不纳入样本，列为未核实项</strong>。域名易与"环测链"混淆，需使用者自行区分。</td></tr>
+<tr><td>sygt168</td><td>成立，主体为北京盛元广通科技有限公司</td><td>产品为通用实验室 LIMS 云平台（高校、中小学、科研院所、第三方检测多线），环境检测为其中一个子方案，<strong>非环境行业出身，本次未见环境侧中标记录</strong>。</td></tr>
+<tr><td>壹博 cqaoba</td><td>成立，主体为重庆壹博信息技术有限公司</td><td>力软信息技术（苏州）控股子公司及西南研发中心，核心业务是低代码定制开发（APS、MES、WMS、档案），LIMS 为配套模块，<strong>环境检测场景未见落地证据</strong>。</td></tr>
+<tr><td>环测链</td><td>成立，主体为江苏衡正区块链科技有限公司</td><td>成立 2020-08-17，注册地南京市江宁区菲尼克斯路 70 号总部基地 34 栋 2 楼 206 室，注册资本 1000 万元，参保 24 人（2025 年报）。产品"环测链 LIMS"，SaaS 托管为主，厂商自述"六年研发"。</td></tr>
+<tr><td>盛元广通</td><td>成立</td><td>见上，属参照类，非竞品。</td></tr>
+<tr><td>谱育科技（聚光科技）</td><td>存在环境 LIMS 方案</td><td>聚光科技旗下自主孵化子公司杭州谱育科技发展有限公司。聚光科技官网案例页列有"环境监测实验室管理系统（LIMS）"，环博会报道提及其黑灯实验室实现"LIMS 系统对接"。<strong>LIMS 作为独立产品线未获独立中标证据。</strong></td></tr>
+<tr><td>雪迪龙</td><td>存在智慧实验室布局</td><td>北京雪迪龙科技股份有限公司，创立于 2001 年，2012 年深交所上市。CIEPEC2026 展出黑灯实验室相关产品。<strong>是否自研可投标 LIMS 软件未核实。</strong></td></tr>
+<tr><td>先河环保</td><td>与云景的历史关系需说明</td><td>河北先河环保科技股份有限公司（300137）为综合环境服务商。2019 年转让云景 47.12% 股权后不再持股，<strong>目前不构成其自有 LIMS 产品线</strong>。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="s3">
+<h2>三、精简横向矩阵（厂商 × 关键维度）</h2>
+<p class="lead">只保留定位与形态判断所需的关键维度，每格给结论而非宣传语。金额列全部来自官方中标/合同公告，标注项目名；无公开中标记录的厂商价格列写"无公开中标记录"，不引用厂商报价页。</p>
+<div class="scroll">
+<table class="matrix">
+<thead><tr>
+<th style="min-width:150px">厂商 / 品牌</th><th style="min-width:170px">投标主体</th><th style="min-width:64px">成立</th><th style="min-width:70px">分型</th><th style="min-width:96px">环境检测出身</th><th style="min-width:96px">交付形态</th><th style="min-width:110px">已核公开中标金额</th><th style="min-width:170px">典型客户（可核）</th><th style="min-width:230px">强项</th><th style="min-width:230px">短板</th>
+</tr></thead>
+<tbody>
+<tr><td>凌思云 LIMS</td><td>广州市云景信息科技有限公司</td><td>2010-09-16</td><td>A 自研</td><td>是（智慧环境、移动源管控起步）</td><td>云端 SaaS 为主</td><td>111.68 万元（华南环科院江门站监测平台，2026-05-29）；37 万元（景德镇生态环境综合服务，2025-06-19）</td><td>生态环境部华南环境科学研究所、景德镇市生态环境综合服务中心</td><td>移动源/工业源数据与实验室同源，采样-分析打通；全国多省交付</td><td>官网功能表述偏通用，未见条款级合规说明</td></tr>
+<tr><td>环测链 LIMS</td><td>江苏衡正区块链科技有限公司</td><td>2020-08-17</td><td>A 自研</td><td>是（仅做环境监测）</td><td>SaaS 托管，可私有化</td><td>无 LIMS 软件公开中标记录（2026-05-28 甘肃项目中标 19.8 万元的标段为检测仪器设备，非 LIMS 软件）</td><td>未核实</td><td>环境场景最贴合：质控样、交接表、原始记录表全可自定义；年费低至万元级（厂商口径）</td><td>团队 24 人规模小（2025 年报）；公开客户与中标均缺</td></tr>
+<tr><td>熙正 LIMS</td><td>青岛熙正数字科技有限公司</td><td>2017-05-02</td><td>A 自研</td><td>是（生态环境监测治理数智化）</td><td>轻量部署，成本自述 3 万元起/年</td><td>无公开中标记录</td><td>未核实</td><td>大模型+标准库+AI 场景；省级财金集团战投背景，团队 69 人</td><td>无公开中标与客户证据；注册地与注册资本口径在官网与工商页不一致（2333 万 vs 自述 5000 万）</td></tr>
+<tr><td>得淼 LIMS</td><td>上海得淼科技发展有限公司</td><td>2014-06-19</td><td>A 自研</td><td>是（深耕生态环境检测信息化）</td><td>项目制 + 标准化产品订阅</td><td>无公开中标记录</td><td>厂商公布：江苏方正环保集团、湖州鸿旭环境检测（资质复评审场景，厂商自述）</td><td>以"零风险交付"为定位，自述 2025 下半年已实施几十家机构；信创与电子签章合规为卖点</td><td>参保仅 10 人、注册资本 500 万；客户名单均为厂商单方发布，无第三方佐证</td></tr>
+<tr><td>皓狐智检 LIMS</td><td>理密思（重庆）科技有限公司</td><td>2017（自述）</td><td>A 自研</td><td>是（环保行业检验检测实验室数字化）</td><td>私有化 + SaaS + 定制</td><td>无公开中标记录</td><td>未核实</td><td>自述 4–8 周上线；报价方案云助手与 LIMS 同平台打包</td><td>无中标与客户证据；功能清单无公开可核细节</td></tr>
+<tr><td>尚 LIMS</td><td>北京尚云互联科技有限公司</td><td>未核实</td><td>A 自研</td><td>是（生态环境监测 LIMS）</td><td>面向中小机构 SaaS</td><td>无公开中标记录</td><td>未核实</td><td>公开更新日志到条可查（采样计划、原始记录绑定、CA 签章）；标准与方法结构化数据有数据知识产权登记（厂商口径）</td><td>母公司主业是环评云助手，LIMS 规模未知</td></tr>
+<tr><td>白码 LIMS</td><td>广州白码科技有限公司</td><td>未核实</td><td>A 自研</td><td>否（通用低代码平台延伸）</td><td>低代码私有化 + 云部署</td><td>22.9 万元（四川经准检验检测集团 LIMS，2026-05-28 成交）</td><td>四川经准检验检测集团（官方公告）</td><td>低价 + 低代码可配置，配置改动不依赖厂商二次开发；信创全栈自述适配</td><td>非环境出身，环境侧深度需验证；功能主张多为厂商口径</td></tr>
+<tr><td>P.T LIMS</td><td>青岛帕特智能科技有限公司</td><td>2015-06-08</td><td>A 自研</td><td>否（检验检测/数据监测通用）</td><td>私有化 + 云平台</td><td>37.97 万元（西安市新城分局环境监测站实验室能力提升，制造商为帕特，2025-10-16）</td><td>西安市生态环境局新城分局环境监测站（经集成商中标）</td><td>检测检验与数据监测双线；主模块涵盖 LIMS/APS/BPM/移动端</td><td>实际由集成商出面投标，厂商直接触达监测站的证据不足</td></tr>
+<tr><td>三维天地</td><td>北京三维天地科技股份有限公司（301159）</td><td>1995-07-03</td><td>A 自研</td><td>否（检验检测信息化全栈）</td><td>私有化项目制 + 长期运维</td><td>295.6 万元（河南省产品质量检验技术研究院，2026-09-09 中标 / 2026-10-08 签约）；229.37 万元（2025 年智慧实验室 LIMS 二期，2025-07-04）；运维 14.5 万元/年（大连生态环境监测中心 2025、2026 年度）、29.6 万元（西安市环境监测站 2025）</td><td>河南省产品质量检验技术研究院、西安市环境监测站、大连生态环境监测中心</td><td>唯一有可核"多年连续运维"记录的厂商；上市主体承担交付与担保；数据资产与标准化产品线可复用</td><td>项目制重、实施周期长；年费型与订阅型覆盖弱</td></tr>
+<tr><td>数字堂</td><td>武汉数字堂信息技术有限责任公司</td><td>2012-02-07</td><td>A 自研</td><td>否（政务与企业信息化）</td><td>私有化项目制</td><td>88.5 万元（湖北省生态环境科学研究院 LIMS 升级建设，2025-12-11 成交，履约至 2028-12-15）</td><td>湖北省生态环境科学研究院</td><td>省级环科院已落地并签三年长约；团队 93 人、2024 年营收 3244.68 万元（工商公示）</td><td>注册资本仅 155 万元；产品环境侧专属性弱，交付依赖关系型资源</td></tr>
+<tr><td>远大信息</td><td>江苏远大信息股份有限公司</td><td>未核实</td><td>A 自研</td><td>否（政务信息化）</td><td>私有化项目制，含硬件捆绑</td><td>92 万元（太湖东海中心 LIMS 建设，2026-10-19）；82 万元（新疆兵团第八师生态环境监测站 LIMS，2026-07-18）</td><td>生态环境部太湖流域东海海域局监测与科学研究中心、新疆生产建设兵团第八师生态环境监测站</td><td>能按子系统切分报价（监测业务 6.5 万、实验室资源 8.5 万、质量控制 8.5 万等 11 个子系统），预算可控；移动现场测与仪器数据采集独立成模块</td><td>以交付硬件与定制开发为主，产品复用度与标准化程度存疑</td></tr>
+<tr><td>九顶软件</td><td>广州九顶软件股份有限公司</td><td>未核实</td><td>A 自研</td><td>否</td><td>私有化项目制</td><td>80.5 万元（珠江南海局监测与科研中心 LIMS 建设，2026-08-31）</td><td>生态环境部珠江流域南海海域局监测与科学研究中心</td><td>部级监测与科研中心类客户已进入</td><td>仅取得转载版公告，金额需以官方原件复核；其余信息未核实</td></tr>
+<tr><td>明德软件</td><td>南京明德软件有限公司</td><td>未核实</td><td>A 自研</td><td>否</td><td>私有化项目制</td><td>95 万元（常熟市检验检测中心智慧检测一体化平台 LIMS，2026-06-29）</td><td>常熟市检验检测中心</td><td>以"智慧检测一体化平台"整体交付，评审 96.77 分</td><td>无环境侧专有信息；其他案例未核实</td></tr>
+<tr><td>中认环宇</td><td>北京中认环宇信息安全技术有限公司</td><td>未核实</td><td>A 自研</td><td>否（名称指向认证与信息安全）</td><td>私有化项目制 + 硬件打包</td><td>122.84 万元（北京市丰台区生态环境局 2025 年实验室信息管理系统，2025-04-17），其中 LIMS 109.42 万元、电子签章 8 万元、条码设备 5.39 万元</td><td>北京市丰台区生态环境局</td><td>能把 LIMS、电子签章、条码硬件打包一次交付，符合"机构一次性买齐"采购习惯</td><td>软件名"TIC 实验室 lims 管理系统 V1.0"，能力边界与自研程度未核实</td></tr>
+<tr><td>盛元广通</td><td>北京盛元广通科技有限公司</td><td>未核实</td><td>A 自研</td><td>否（高校/中小学/科研为主）</td><td>B/S 私有化 + 移动端 + 物联网</td><td>无公开中标记录</td><td>未核实</td><td>覆盖实验室类型最广，物联网与人脸门禁等硬件联动强</td><td>环境检测场景无公开落地证据；不建议作为环境竞品跟踪</td></tr>
+<tr><td>壹博</td><td>重庆壹博信息技术有限公司</td><td>未核实</td><td>A 自研</td><td>否（制造业定制）</td><td>私有化 + 源码交付</td><td>无公开中标记录</td><td>未核实</td><td>源码交付 + 信创适配承诺，对数据自主权敏感客户有吸引力</td><td>LIMS 是 WMS/MES 之外的配套模块，环境侧无落地证据</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">说明：厂商"成立时间"取自企业工商公示或企业信息公示页；官网与工商页口径不一致时以工商公示为准并在上表标出。功能模块的逐项覆盖情况见第四章。</p>
+</section>
+<section id="s4">
+<h2>四、完整功能模块矩阵（每厂商一行，可按字段筛选）</h2>
+<p class="lead">全部厂商按同一套字段填写，不适用写"未核实"或"未见公开信息"，不填宣传语。取值含义：<span class="tag t-ok">有·已核</span> 由中标/合同公告或官方文件直接证实；<span class="tag t-vendor">有·厂商口径</span> 仅厂商官网、案例页或宣传稿自述，未经独立交叉验证；<span class="tag t-part">部分</span> 提到相关能力但无细节或未覆盖本场景；<span class="tag t-na">未核实</span> 本次检索未找到可核依据；<span class="tag t-no">未见声明</span> 公开材料中未见相关表述（不等于没有该能力）。</p>
+
+<div class="toolbar">
+  <label>分型：<select class="cf" id="f-type"><option value="">全部</option><option>A 自研软件厂商</option><option>B 设备商/方案商</option><option>C 集成商/代理</option></select></label>
+  <label>信创适配：<select class="cf" id="f-xc"><option value="">全部</option><option>有·已核</option><option>有·厂商口径</option><option>未核实</option></select></label>
+  <label>第三方核验强度：<select class="cf" id="f-ev"><option value="">全部</option><option>有中标/合同公告</option><option>仅厂商自述</option><option>信息不足</option></select></label>
+  <label>关键字：<input class="cf" id="f-kw" type="search" placeholder="如：采样 / 电子签名 / 赋码"></label>
+  <span class="count" id="f-count"></span>
+</div>
+
+<div class="scroll">
+<table class="matrix" id="mtx">
+<thead><tr>
+<th style="min-width:140px">厂商</th><th style="min-width:70px">分型</th>
+<th style="min-width:78px">客户与委托</th><th style="min-width:78px">样品管理</th><th style="min-width:88px">采样端/移动采样</th><th style="min-width:82px">样品流转交接</th><th style="min-width:74px">分析任务</th><th style="min-width:96px">原始记录与电子签名</th><th style="min-width:96px">报告编制三级审核</th><th style="min-width:88px">留痕与审计追踪</th><th style="min-width:84px">权限与多站点</th><th style="min-width:100px">标准库与别名映射</th><th style="min-width:80px">报告赋码</th><th style="min-width:104px">监管平台上传对接</th><th style="min-width:74px">私有化</th><th style="min-width:80px">信创栈</th><th style="min-width:74px">SaaS/混合</th><th style="min-width:96px">开放接口二次开发</th><th style="min-width:80px">移动端</th><th style="min-width:110px">第三方核验强度</th>
+</tr></thead>
+<tbody>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>凌思云 LIMS（云景科技）</td><td>A</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径（含在线/离线录入、二维码）</td><td>有·厂商口径</td><td>有·厂商口径</td><td>部分（原始记录录入有，签名未见）</td><td>部分（数据复核/审核有，三级未见）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="信息不足"><td>环测链 LIMS（江苏衡正）</td><td>A</td><td>有·厂商口径（合同/报价/方案）</td><td>有·厂商口径</td><td>有·厂商口径（手机录样、点位与影像上传）</td><td>有·厂商口径（转码、交接表）</td><td>有·厂商口径</td><td>有·厂商口径（表单自定义、记录受控、仪器直采）</td><td>有·厂商口径（编制-审核-签发线上流转）</td><td>有·厂商口径（内置审计日志）</td><td>部分（权限到人，多站点未见）</td><td>部分（方法标准模块，别名映射未见）</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>信息不足</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="信息不足"><td>熙正 LIMS（青岛熙正）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径（不可篡改电子记录与可靠电子签名）</td><td>部分（关键步骤不可跳转，级数未见）</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径（标准库+大模型）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（轻量部署，成本起/年）</td><td>未核实</td><td>未核实</td><td>信息不足</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="有·厂商口径" data-ev="仅厂商自述"><td>得淼 LIMS（上海得淼）</td><td>A</td><td>未核实</td><td>未核实</td><td>有·厂商口径（移动 LIMS 手机端、采样信息化平板端）</td><td>未核实</td><td>未核实</td><td>有·厂商口径（电子签章合规为卖点）</td><td>未核实</td><td>有·厂商口径（数据可溯为定位）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径（国产化适配）</td><td>部分（标准化产品订阅）</td><td>未核实</td><td>有·厂商口径</td><td>仅厂商自述</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="信息不足"><td>皓狐智检 LIMS（理密思·重庆）</td><td>A</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径（采样环节）</td><td>有·厂商口径（接样）</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径（报告环节）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>未核实</td><td>信息不足</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="仅厂商自述"><td>尚 LIMS（尚云互联）</td><td>A</td><td>有·厂商口径（网上委托、审批、费用自动计价）</td><td>有·厂商口径（出入库、自定义样品柜）</td><td>有·厂商口径（采样计划完成校验、现场 QC 样）</td><td>有·厂商口径</td><td>有·厂商口径（自动分配、扫码确认）</td><td>有·厂商口径（原始记录绑定采样参数、CA 签章）</td><td>未核实</td><td>有·厂商口径（全流程留痕追溯）</td><td>部分（按实验室分组，未见多站点）</td><td>有·厂商口径（内置标准方法与质控规则）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>仅厂商自述</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="有·厂商口径" data-ev="有中标/合同公告"><td>白码 LIMS（广州白码）</td><td>A</td><td>有·厂商口径（合同、委托）</td><td>有·厂商口径</td><td>有·厂商口径（收样、采样）</td><td>未核实</td><td>有·厂商口径（任务）</td><td>未核实</td><td>有·厂商口径（报告自动生成）</td><td>有·厂商口径（全程留痕）</td><td>未核实</td><td>有·厂商口径（标准模块）</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>有·厂商口径（信创全栈自述）</td><td>有·厂商口径</td><td>有·厂商口径（低代码配置即二次开发）</td><td>未核实</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>P.T LIMS（青岛帕特）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>有·厂商口径（修约与签章在线自动完成）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>有·厂商口径</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>三维天地（301159）</td><td>A</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径（移动应用平台、数据采集与监控服务平台）</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径（GLP 一体化、实验室数据治理）</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有·厂商口径（数据标准管理平台）</td><td>未核实</td><td>有·厂商口径（数据交换服务平台）</td><td>有·厂商口径</td><td>未核实</td><td>部分（运维合同为主）</td><td>有·厂商口径</td><td>有·厂商口径</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>数字堂（武汉）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>远大信息（江苏）</td><td>A</td><td>有·已核（监测业务管理子系统 6.5 万元）</td><td>有·已核（实验室资源管理、仪器智能出入库子系统）</td><td>有·已核（移动现场测子系统、硬件移动终端+执法记录仪）</td><td>部分（现场/实验室电子记录单子系统，无独立交接模块）</td><td>有·已核（实验室电子记录单管理子系统 7.5 万元）</td><td>有·已核（现场与实验室电子记录单子系统）</td><td>未核实</td><td>部分（质量控制管理子系统，未见审计追踪专条）</td><td>未核实</td><td>部分（监测业务基础信息子系统，未见别名映射）</td><td>未核实</td><td>未核实</td><td>有·已核</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·已核（移动终端 5 台、流量卡等）</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>九顶软件（广州）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有中标/合同公告（转载版）</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>明德软件（南京）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="有中标/合同公告"><td>中认环宇（北京）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（配电子签章系统）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·已核</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（条码打印机、扫码枪配套）</td><td>有中标/合同公告</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="未核实" data-ev="信息不足"><td>盛元广通（北京）</td><td>A</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（实验计划与排程）</td><td>未核实</td><td>部分（实验成果管理）</td><td>未核实</td><td>有·厂商口径（角色管理、协同）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径（移动端+物联网）</td><td>信息不足</td></tr>
+<tr data-type="A 自研软件厂商" data-xc="有·厂商口径" data-ev="信息不足"><td>壹博（重庆壹博）</td><td>A</td><td>未核实</td><td>有·厂商口径（扫码登记、全生命周期状态）</td><td>未核实</td><td>未核实</td><td>有·厂商口径（按方法、仪器、人员排程）</td><td>有·厂商口径（电子签名与审核、操作留痕不可抵赖）</td><td>有·厂商口径（按模板自动生成报告）</td><td>有·厂商口径（合规审计追踪、操作日志）</td><td>未核实</td><td>部分（方法库管理，别名映射未见）</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>有·厂商口径（信创国产化适配）</td><td>未核实</td><td>有·厂商口径（源码交付、低代码）</td><td>未核实</td><td>信息不足</td></tr>
+<tr data-type="B 设备商/方案商" data-xc="未核实" data-ev="仅厂商自述"><td>谱育科技（聚光科技）</td><td>B</td><td>未核实</td><td>未核实</td><td>部分（黑灯实验室无人采样送样）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（数据可溯源表述）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>部分（与 LIMS 系统对接）</td><td>未核实</td><td>仅厂商自述</td></tr>
+<tr data-type="B 设备商/方案商" data-xc="未核实" data-ev="仅厂商自述"><td>雪迪龙（002658）</td><td>B</td><td>未核实</td><td>未核实</td><td>部分（CIEPEC2026 黑灯实验室展出）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>仅厂商自述</td></tr>
+<tr data-type="B 设备商/方案商" data-xc="未核实" data-ev="仅厂商自述"><td>先河环保（300137）</td><td>B</td><td>未核实</td><td>未核实</td><td>部分（黑灯实验室展出）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>仅厂商自述</td></tr>
+<tr data-type="B 设备商/方案商" data-xc="未核实" data-ev="仅厂商自述"><td>浩天环境检测 LIMS（苏州浩天）</td><td>B</td><td>未核实</td><td>未核实</td><td>有·厂商口径（移动采样、GIS 位置校验、现场照片存证）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径（多级审核流）</td><td>部分（可溯表述）</td><td>未核实</td><td>有·厂商口径（内置标准库、自动匹配限值与修约）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径</td><td>仅厂商自述</td></tr>
+<tr data-type="B 设备商/方案商" data-xc="未核实" data-ev="仅厂商自述"><td>EnviroLIMS（CNWAYLab）</td><td>B</td><td>未核实</td><td>未核实</td><td>部分（在线监测站数据实时接入）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>有·厂商口径（CMA 报告一键生成）</td><td>部分（质量可溯表述）</td><td>未核实</td><td>有·厂商口径（内置 HJ/GB/EPA 方法库）</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td>仅厂商自述</td></tr>
+<tr data-type="C 集成商/代理" data-xc="未核实" data-ev="有中标/合同公告"><td>陕西辰诺瑞（西安）</td><td>C</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>有中标/合同公告（集成第三方产品）</td></tr>
+<tr data-type="C 集成商/代理" data-xc="未核实" data-ev="有中标/合同公告"><td>至诚远信（北京）</td><td>C</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>有中标/合同公告（安装调试、培训、保修）</td></tr>
+<tr data-type="C 集成商/代理" data-xc="未核实" data-ev="有中标/合同公告"><td>安普信和（北京）</td><td>C</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>有中标/合同公告（软件+仪器打包）</td></tr>
+<tr data-type="C 集成商/代理" data-xc="未核实" data-ev="有中标/合同公告"><td>湖南东宸检测（张家界项目实施方）</td><td>C</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>有中标/合同公告（LIMS 租赁服务商）</td></tr>
+<tr data-type="C 集成商/代理" data-xc="未核实" data-ev="有中标/合同公告"><td>江西瑞成环境检测（吉州项目实施方）</td><td>C</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>有中标/合同公告（检测机构自建实施）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">B 类与 C 类在功能列统一记"—"：它们要么不作为独立 LIMS 产品投标，要么中标内容为整体交付与硬件，不具备逐模块对标的公开信息。筛选器支持按分型、信创适配、核验强度与关键字组合过滤。</p>
+</section>
+<section id="s5">
+<h2>五、公开中标与成交价格表</h2>
+<p class="lead">全部为官方采购平台或采购人官网发布的公告，可逐条复核。金额保留原始单位与口径（软件整体、系统集成、运维服务分开列）。产品形态与硬件捆绑关系单列，避免把"601.6 万买了一套质谱"误读成 LIMS 价格。</p>
+<div class="scroll">
+<table class="matrix" style="min-width:1250px">
+<thead><tr><th style="min-width:250px">项目名称</th><th style="min-width:170px">采购方</th><th style="min-width:96px">公告时间</th><th style="min-width:190px">中标/成交供应商</th><th style="min-width:120px">金额</th><th style="min-width:150px">内容性质</th><th style="min-width:230px">来源链接</th></tr></thead>
+<tbody>
+<tr><td>2025 年智慧实验室信息管理系统 LIMS 二期建设项目</td><td>江苏某智慧实验室（项目编号 JSZC-321200-NJCY-G2025-0014）</td><td>2025-07-04</td><td>北京三维天地科技股份有限公司</td><td>229.37 万元</td><td>系统二期升级改造（环境监测现场、分析测试、质量管理、数据分析）</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202507/t20250704_24905386.htm">中国政府采购网</a></td></tr>
+<tr><td>2025 年实验室信息管理系统建设项目</td><td>北京市丰台区生态环境局（本级）</td><td>2025-04-17</td><td>北京中认环宇信息安全技术有限公司</td><td>122.84 万元（其中 LIMS 109.42 万、电子签章 8 万、条码设备 5.39 万）</td><td>私有化 LIMS + 电子签章 + 条码硬件整体交付，9 个月分五阶段验收</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202504/t20250417_24460546.htm">中国政府采购网</a></td></tr>
+<tr><td>[门头沟区]监测站区级生态环境监测标准化建设项目</td><td>北京市门头沟区生态环境局</td><td>2025-05-06</td><td>北京安普信和科技有限公司</td><td>601.6 万元（其中 LIMS 209 万，其余为质谱与前处理仪器）</td><td>软件 + 大型仪器打包采购，不可当作 LIMS 单价</td><td><a class="src" href="http://www.ccgp-beijing.gov.cn/xxgg/qjxxgg/qjzbggs/2025/5/a6176756012d4c7c923e4186e35e29fb.htm">北京市政采网</a></td></tr>
+<tr><td>[石景山区]石景山区生态环境局实验室信息管理系统项目</td><td>北京市石景山区生态环境局</td><td>2025-05-20</td><td>至诚远信（北京）科技有限公司</td><td>175.91 万元</td><td>安装调试、试运行、验收、培训、保修维护（集成交付口径）</td><td><a class="src" href="http://www.ccgp-beijing.gov.cn/xxgg/qjxxgg/qjzbggs/2025/5/bdd4a2db36fd4472b520b4dd9eacca43.htm">北京市政采网</a></td></tr>
+<tr><td>2025 年吉州生态环境监测站 LIMS 系统建设项目</td><td>吉安市吉州生态环境局</td><td>2025-12-22</td><td>江西瑞成环境检测有限公司</td><td>20.5 万元（服务金额区间 17 万–25 万元）</td><td>检测机构承接建设实施（替代江西中检联检测）</td><td><a class="src" href="https://jxswszjcs.jxzwfww.gov.cn/jx-zjcs-pub/bidResultNotice/view/360800MB1E227302512150589">江西省网上中介服务超市</a></td></tr>
+<tr><td>采购 2025 年院实验室信息管理系统(LIMS)升级建设项目</td><td>湖北省生态环境科学研究院（省生态环境工程评估中心）</td><td>2025-12-11 成交 / 2025-12-15 合同</td><td>武汉数字堂信息技术有限责任公司</td><td>88.5 万元</td><td>升级建设，履约期 2025-12-15 至 2028-12-15（三年）</td><td><a class="src" href="https://ccgp-hubei.gov.cn/notice/202512/notice_b442ae3253dc88bd979ea4378288f4a9.html">湖北政采网成交公告</a> ｜ <a class="src" href="https://ccgp-hubei.gov.cn/contract/202512/contract_8a8481649ae38cfd019b1fe2ed1526d5.html">合同公告</a></td></tr>
+<tr><td>辽宁省大连生态环境监测中心 2025 年 LIMS 运维服务</td><td>辽宁省大连生态环境监测中心</td><td>2025-04-18</td><td>北京三维天地科技股份有限公司</td><td>14.5 万元</td><td>纯运维，服务期 2025-05-29 至 2026-05-28</td><td><a class="src" href="https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/czzj/zbcg/2025041815324062949/index.shtml">辽宁省生态环境厅</a></td></tr>
+<tr><td>辽宁省大连生态环境监测中心 2026 年 LIMS 运维服务</td><td>辽宁省大连生态环境监测中心</td><td>2026-05-28</td><td>北京三维天地科技股份有限公司</td><td>14.5 万元</td><td>连续第二年同额运维，服务期 2026-05-29 至 2027-05-28</td><td><a class="src" href="https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/czzj/zbcg/2026052811025034629/index.shtml">辽宁省生态环境厅</a></td></tr>
+<tr><td>西安市环境监测站 2025 年 LIMS 运维项目</td><td>西安市环境监测站</td><td>2025-09-03 合同</td><td>北京三维天地科技股份有限公司</td><td>29.6 万元</td><td>纯运维，服务期 2025-08-29 至 2026-08-28</td><td><a class="src" href="https://ggzy.shaanxi.gov.cn/jydt/001001/001001004/001001004007/20250903/8a69c9de9875925101990fe9bd2e5590.html">陕西省公共资源交易</a></td></tr>
+<tr><td>西安市生态环境局新城分局环境监测站实验室能力提升</td><td>西安市生态环境局新城分局环境监测站</td><td>2025-10-16</td><td>陕西辰诺瑞建设工程有限公司（制造商：青岛帕特智能科技有限公司，型号 P.T LIMS V5.0）</td><td>37.97 万元</td><td>集成商中标、第三方厂商制造，典型贴牌交付链路</td><td><a class="src" href="https://ggzy.shaanxi.gov.cn/jydt/001001/001001004/001001004003/20251016/8a69c6aa99e590300199ec4e5e4141a3.html">陕西政采结果公告</a> ｜ <a class="src" href="https://www.ccgp-shaanxi.gov.cn/gpx-bid-file/ZF_JGBM_000003/610101/2025/9/26/8a69c6bb98d071210199749e8ec026eb/gpx-bidconfirm/8a69c6ae98b38d940199ec4e5d3c5840.pdf">中标成交明细 PDF</a></td></tr>
+<tr><td>四川经准检验检测集团 LIMS 系统采购项目（第二次）</td><td>四川经准检验检测集团股份有限公司</td><td>2026-06-01（开标 2026-05-28）</td><td>广州白码科技有限公司</td><td>22.9 万元</td><td>第三方检测集团采购标准版私有化 LIMS</td><td><a class="src" href="https://ggzyjy.sc.gov.cn/jyxx/002007/002007002/20260601/8eaca78d-4fc1-4df8-8e2a-34ba97845179.html">广安市公共资源交易中心</a></td></tr>
+<tr><td>河南省产品质量检验技术研究院 LIMS 项目</td><td>河南省产品质量检验技术研究院</td><td>2026-09-09 中标 / 2026-10-08 签约</td><td>北京三维天地科技股份有限公司</td><td>295.6 万元</td><td>公开招标，5 个月上线试运行、第 6 个月初验，2027 年底终验</td><td><a class="src" href="https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20260909/29c986c8-58c7-48f3-b6ef-18ccb965bdad.html">河南省公共资源交易中心</a> ｜ <a class="src" href="https://zfcg.henan.gov.cn/henan/content?infoId=2032954&amp;channelCode=H601401&amp;bz=1">河南省政采网合同</a></td></tr>
+<tr><td>常熟市检验检测中心智慧检测一体化平台(LIMS)项目</td><td>常熟市检验检测中心</td><td>2026-06-29</td><td>南京明德软件有限公司</td><td>95 万元</td><td>行业应用软件开发服务，12 个月内上线验收</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202606/t20260629_26835144.htm">中国政府采购网</a></td></tr>
+<tr><td>本级项目 0471 2026 年师市环保专项资金—师市生态环境监测站实验室管理(LIMS)项目</td><td>新疆生产建设兵团第八师生态环境监测站</td><td>2026-07-18</td><td>江苏远大信息股份有限公司</td><td>82 万元</td><td>11 个子系统定制开发 + 移动终端 5 台、执法记录仪、标签打印机等硬件</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202607/t20260718_26962532.htm">中国政府采购网</a> ｜ <a class="src" href="https://www.12369zb.com/view/517/n-uFb58BLRKCxEZfLaUi.html">公告转载（含分项报价明细）</a></td></tr>
+<tr><td>太湖东海中心实验室信息管理系统(LIMS)建设项目</td><td>生态环境部太湖流域东海海域生态环境监督管理局监测与科学研究中心</td><td>2026-10-19</td><td>江苏远大信息股份有限公司</td><td>92 万元</td><td>2026-12-31 前初验、2027-06-30 前终验</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202610/t20261019_27516197.htm">中国政府采购网</a></td></tr>
+<tr><td>珠江南海局监测与科研中心 LIMS 建设项目</td><td>生态环境部珠江流域南海海域生态环境监督管理局监测与科学研究中心</td><td>2026-08-31</td><td>广州九顶软件股份有限公司</td><td>80.5 万元</td><td>国内公开征集（项目编号 YXGL26GZ18199）</td><td><a class="src" href="http://yesin.net.cn/NewsDetail.aspx?ID=1350">中招国际转载公告（官方原件未取到，待复核）</a></td></tr>
+<tr><td>实验室信息管理系统(LIMS)租赁服务（询价）</td><td>张家界市生态环境局</td><td>2026-10-27</td><td>湖南东宸检测技术有限公司</td><td>4.98 万元（预算 7 万元，1 年期）</td><td>四家报价中的最低价中选；另有湖南日鑫 5.6 万、则成信息科技（山西）5.0 万、湖南谨信质检 6.2 万</td><td><a class="src" href="https://hbj.zjj.gov.cn/c6610/20261027/i1188891.html">张家界市生态环境局</a></td></tr>
+<tr><td>承德市环境监控中心 LIMS 系统项目</td><td>承德市生态环境局</td><td>2026-02-03</td><td>未核实</td><td>未核实</td><td>竞争性磋商成交公告，金额与供应商未在检索摘要中取得</td><td><a class="src" href="https://szj.chengde.gov.cn/cdsggzy/jyxx/002001/002001002/002001002004/20260203/0bb9ed78-f66c-49ee-b84a-ea3537caf09c.html">承德市公共资源交易中心</a></td></tr>
+<tr><td>生态质量综合监测站（广东江门站）监测平台项目</td><td>生态环境部华南环境科学研究所</td><td>2026-05-29</td><td>北京星视图科技（308.8 万）、广州市云景信息科技（111.68 万）、广州大穗科技（101.88 万）</td><td>分包合计 522.36 万元</td><td>云景所获分包含 LIMS 相关能力，但公告未拆分 LIMS 金额</td><td><a class="src" href="https://www.ccgp.gov.cn/cggg/zygg//zbgg/202605/t20260529_26657787.htm">中国政府采购网</a></td></tr>
+<tr><td>分析检测实验室信息管理系统(lims)采购项目（询价公示）</td><td>杭州职业技术大学</td><td>2026-09-23</td><td>未中标（询价公示阶段）</td><td>未定</td><td>需求文件已公开：要求信创国产 OS 与国产数据库、GM/T 0031 电子签章、浙江省智控平台对接、70 项以上功能</td><td><a class="src" href="https://cgmh.hzvtc.edu.cn/J-pb-purchase/anno/projectAnnoReader.jsf?annoId=10216259">杭州职业技术大学采购公告</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 价格带归纳（仅统计已核金额）</h3>
+<table>
+<thead><tr><th style="width:16%">档位</th><th style="width:30%">区间</th><th style="width:34%">典型项目</th><th style="width:20%">采购方类型</th></tr></thead>
+<tbody>
+<tr><td>年费/租赁</td><td>4.98 万 – 29.6 万 / 年</td><td>张家界生态环境局 4.98 万；大连监测中心运维 14.5 万；西安环境监测站运维 29.6 万</td><td>市/县级监测站，已有系统的运维与租赁</td></tr>
+<tr><td>轻量项目制</td><td>20.5 万 – 37.97 万</td><td>吉州监测站 20.5 万；四川经准 22.9 万；西安新城分局 37.97 万</td><td>中小检测机构、地市级监测站</td></tr>
+<tr><td>中型建设</td><td>80.5 万 – 175.91 万</td><td>珠江南海局 80.5 万；湖北环科院 88.5 万；太湖东海 92 万；常熟 95 万；中认环宇 122.84 万；石景山 175.91 万</td><td>省/市级监测与科研中心、区级监测机构</td></tr>
+<tr><td>大型建设与升级</td><td>229.37 万 – 601.6 万</td><td>江苏智慧实验室二期 229.37 万；河南产品质检院 295.6 万；门头沟 601.6 万（含仪器）</td><td>省市级平台、含仪器与集成打包</td></tr>
+</tbody>
+</table>
+<p class="note">可观察到的两条规律：一是<b>运维年费稳定在 5 万–30 万区间</b>，与建设费无关，这是可预期的续费收入池；二是<b>没有中间档</b>——从 37.97 万直接跳到 80.5 万，45 万到 80 万之间的预算无对应产品形态，这正是自研产品线可以切入的位置。</p>
+</section>
+
+<section id="s6">
+<h2>六、合规支撑核对表</h2>
+<p class="lead">核对三项硬要求：补充要求（2025 年）第十七条、CNAS-CL01:2018 第 7.11 条、RB/T 264 电子记录要求。判定标准是"有没有可核查的功能说明"，不是"厂商说不符合"。</p>
+<div class="scroll">
+<table class="matrix" style="min-width:1100px">
+<thead><tr><th style="min-width:150px">厂商</th><th style="min-width:250px">补充要求 2025 第十七条（信息管理系统专条）</th><th style="min-width:180px">CNAS-CL01:2018 第 7.11 条</th><th style="min-width:200px">RB/T 264 电子记录要求</th><th style="min-width:150px">可核查的验证/审计追踪说明</th><th style="min-width:120px">整体判定</th></tr></thead>
+<tbody>
+<tr><td>得淼科技</td><td>厂商称其 LIMS 满足补充要求信息管理系统条款，并以客户复评审通过作为佐证（<a class="src" href="https://demitech.cn/NewsDetail/6824843.html">厂商发布</a>）</td><td>未核实</td><td>未核实</td><td>有厂商口径描述（数据可溯、设备互联、电子签章合规、国产化适配）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>白码</td><td>厂商官网环境页称"按补充要求制作"，覆盖合同、委托、采样、收样、任务、报告、标准、体系全流程（<a class="src" href="https://www.bnocode.com/huanjing.html">厂商页</a>）</td><td>厂商口径（ISO/IEC 17025、CNAS 导向）</td><td>未核实</td><td>厂商口径（全程留痕）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>环测链</td><td>厂商称对标 CMA 评审标准与补充要求，含体系文件受控、修改全程留痕（<a class="src" href="https://www.chem17.com/product/detail/40355677.html">厂商页</a>）</td><td>未核实</td><td>未核实</td><td>厂商口径（内置审计追踪日志、可生成不可篡改电子记录）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>熙正</td><td>厂商称把 CMA/CNAS 与 SOP 内嵌为强制工作流，关键步骤不可跳转（<a class="src" href="https://www.xizhengtech.com/limsSystemNew.html">厂商页</a>）</td><td>厂商口径</td><td>未核实</td><td>厂商口径（不可篡改电子记录、可靠电子签名、审计追踪）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>尚云</td><td>厂商称深度融合条例与补充要求 2025，内置标准方法与质控规则（<a class="src" href="https://www.eiacloud.com/xwdt/20260721/1116.html">厂商页</a>）</td><td>厂商口径</td><td>未核实</td><td>厂商口径（全流程留痕追溯）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>凌思云</td><td>官网声明遵循 ISO/IEC 17025 体系管理要求（<a class="src" href="https://www.lims.cn/pages/about.html">厂商页</a>）；<strong>未见按补充要求第十七条逐项对应的说明</strong></td><td>厂商口径</td><td>未核实</td><td>未核实（未见审计追踪专项说明）</td><td><span class="tag t-na">证据不足</span></td></tr>
+<tr><td>皓狐智检</td><td>厂商称以 CNAS-CL01 与 ISO/IEC 17025:2017 为基础自研（<a class="src" href="https://www.163.com/dy/article/H5DIPL7O05531K6M.html">厂商自述稿</a>）</td><td>厂商口径</td><td>未核实</td><td>未核实</td><td><span class="tag t-na">证据不足</span></td></tr>
+<tr><td>三维天地</td><td>中标公告列"实验室信息管理系统（LIMS）一套"，<strong>未见按补充要求条款拆分的模块清单</strong></td><td>未核实</td><td>厂商口径（GLP 一体化平台、实验室数据治理管控平台）</td><td>有厂商口径的产品线描述</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>帕特智能</td><td>中标明细仅列型号 P.T LIMS V5.0，<strong>未见功能对照说明</strong></td><td>未核实</td><td>未核实</td><td>厂商口径（修约与签章在线自动完成）</td><td><span class="tag t-na">证据不足</span></td></tr>
+<tr><td>远大信息</td><td>新疆项目分项含"现场电子记录单管理子系统""实验室电子记录单管理子系统""质量控制管理子系统"，是本次样本中<strong>唯一在官方中标明细里出现电子记录单独立子系统的厂商</strong></td><td>未核实</td><td>部分（电子记录单子系统，可视为方向一致，但未见条款号对照）</td><td>有中标分项可核</td><td><span class="tag t-part">部分可核</span></td></tr>
+<tr><td>壹博</td><td>厂商称满足 CMA/CNAS 合规（<a class="src" href="https://www.cqaoba.cn/lims">厂商页</a>）</td><td>厂商口径</td><td>未核实</td><td>厂商口径（合规审计追踪、操作日志）</td><td><span class="tag t-part">厂商口径</span></td></tr>
+<tr><td>数字堂 / 九顶 / 明德 / 中认环宇</td><td>未核实</td><td>未核实</td><td>未核实</td><td>未核实</td><td><span class="tag t-na">证据不足</span></td></tr>
+<tr><td>盛元广通 / 谱育 / 雪迪龙 / 先河 / 浩天 / CNWAYLab</td><td>厂商口径或未见声明</td><td>厂商口径或未核实</td><td>未核实</td><td>厂商口径</td><td><span class="tag t-na">证据不足</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="kbox">
+<h3>合规维度的核心结论</h3>
+<p><strong>没有任何一家厂商公开给出条款级功能对照表。</strong>在补充要求第十七条、CNAS-CL01:2018 第 7.11 条、RB/T 264 这三条具体要求上，全部厂商的公开表述都停在"符合 CMA/CNAS""满足评审要求"这一层，无法据此判断某个功能到底存不存在。这不是厂商不重视，而是这类对照表天然会暴露短板，没有厂商愿意公开。</p>
+<p>唯一在官方中标文件里露出结构的是新疆兵团第八师项目——远大信息把"现场电子记录单""实验室电子记录单""质量控制管理"做成独立子系统并分项报价（各 6.5 万–7.5 万元），说明<strong>电子记录单是可独立计价、独立验收的模块</strong>。这个细节对自研产品线的模块切分与报价有直接参考价值。</p>
+</div>
+</section>
+<section id="s7">
+<h2>七、自研空位分析与能力补齐优先级</h2>
+<p class="lead">空位判断以公开可见的竞争状态为依据：只有当"多数厂商都没做或都没说清"且"客户真实会因此丢分或退货"时，才算空位。单纯别人没做但客户也不在乎的，不列。</p>
+
+<h3>7.1 三个角度的真实空位</h3>
+<table>
+<thead><tr><th style="width:12%">角度</th><th style="width:40%">空位描述</th><th style="width:48%">依据与佐证</th></tr></thead>
+<tbody>
+<tr><td>功能</td><td><strong>移动采样端 + 样品流转闭环是公开信息里最薄的一环。</strong>矩阵中明确写出"离线录入/无信号回传/样品流转二维码闭环"的只有凌思云与浩天两家，且均为厂商口径；其余厂商的采样端多停留在"移动端可用"。</td><td>第六章远大信息新疆项目分项表显示，采样侧只做到了"移动现场测子系统 6.5 万 + 移动终端 5 台"，样品交接、流转扫码、退回与留样处置在官方文件里看不到独立模块——说明这一段在预算表里往往被压缩或并入其他模块。</td></tr>
+<tr><td>功能</td><td><strong>标准库与项目别名映射无人做成数据字典级。</strong>多数厂商写"内置标准库""方法库管理"，但没有一家公开说明别名/多标准/多方法版本如何映射、跨标方法如何切换。</td><td>对照南京 DB3201/T 1237—2024（数据字典）与北京 DB11/T 2321—2024（模块划分最完整）两份地方标准，这些恰恰是可直接当字段清单与映射规则来源的现成规范；厂商侧无人公开实现说明。浩天"自动匹配限值、修约规则"是厂商口径中最接近的一条。</td></tr>
+<tr><td>功能</td><td><strong>报告赋码与监管平台上传对接全部空白。</strong>矩阵中该两列无一家有"有·已核"或"有·厂商口径"的填写。</td><td>这是唯一两项整列空白的字段——对照 2026-03 智慧监管攻坚行动方案要求报告赋码与数据实时上传全程留痕，这正是自研产品线可以做成"开箱即用对接件"的位置。杭州职业技术大学的公开需求文件也把"浙里检对接、智控平台对接"列为独立功能项，说明采购方会专门为此打分。</td></tr>
+<tr><td>合规</td><td><strong>条款→规则→断言的可回归校验，无人产品化。</strong>这是本次取证发现的最大空白。</td><td>第六章：全部厂商的合规表述停在"符合 CMA/CNAS"口号层，无一公开条款级对照表。而浙江省药检院《案例集锦》这类"评审现场真实不符合场景 + 条款号"已可作为回归断言来源，RB/T 132—2026、T/CITS 0042—2023 已可作为受控规则源。把这些做成产品内建的断言引擎，等于直接给客户评审现场兜底。</td></tr>
+<tr><td>合规</td><td><strong>电子记录单的"不可抵赖"证据包形态缺失。</strong>厂商普遍有"留痕""审计追踪"，但未见"一键导出评审证据包（变更前后值、操作人、时间戳、原始记录快照）"的产品形态。</td><td>远大信息的分项把电子记录单做成独立子系统（各 6.5 万–7.5 万），证明这一段可以独立验收；白码强调"变更留痕"，但公开材料中看不到面向评审现场的一键取证形态。</td></tr>
+<tr><td>交付</td><td><strong>40 万–80 万预算档无对应产品形态。</strong>可核价格序列是 4.98 万（租赁）、20.5–37.97 万（轻量项目）、80.5 万起（中型建设），中间空 45 万到 80 万。</td><td>第五章 5.2 价格带表。中型采购方（地市级监测站、几十人检测公司）通常落在这一区间，而这一区间在公开中标记录里为零。</td></tr>
+<tr><td>交付</td><td><strong>"标准产品订阅 + 按需实施 + 标准库可迁移"的组合无人占据。</strong>要么是重项目制（5 个月上线到 3 年终验）、要么是轻量 SaaS（无实施无定制）。</td><td>河南省产品质检院项目 5 个月上线试运行、第 6 个月初验、2027 年底终验；湖北环科院项目履约期整整三年——项目制的周期成本被采购方接受，说明客户能吃下重交付，但没人提供中间形态。</td></tr>
+<tr><td>交付</td><td><strong>多站点/多机构权限模型在公开信息里完全缺位。</strong>矩阵中无一厂商明确说明多站点或集团多机构管理。</td><td>集团型检测机构与省市县多站点监测体系是环境检测的实际组织形态；而远大信息的分项显示监测业务、实验室资源、质量控制、统计管理是分开的独立子系统，说明这些能力在工程上是可分离的。</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 能力补齐优先级</h3>
+<table>
+<thead><tr><th style="width:7%">优先</th><th style="width:20%">能力</th><th style="width:41%">为什么是这个顺序</th><th style="width:32%">可参考的现成规范与实现锚点</th></tr></thead>
+<tbody>
+<tr><td><span class="pri p0">P0</span></td><td>条款级合规校验与证据链：把补充要求第十七条、CNAS-CL01:2018 第 7.11 条、RB/T 264 拆成可回归断言，配置变更须先批准并留痕，审计追踪与原始记录可导出为评审证据包</td><td>唯一无人占据且直接决定评审成败的能力；也是自研产品线最能讲清楚差异化的地方。评审现场最怕的是"临时补材料"，产品内建断言等于把补材料的动作提前到平时。</td><td>RB/T 132—2026《检验检测机构数字化建设指南》；T/CITS 0042—2023《数字化实验室数据控制和信息管理要求》；浙江省药检院《案例集锦》的 7.11 不符合场景；补充要求 2025 第十四/十五/十七/十八/十九/二十二条</td></tr>
+<tr><td><span class="pri p0">P0</span></td><td>移动采样端 + 样品流转闭环：离线优先、现场质控项强制化（现场空白/运输空白/平行样/采样深度/保存剂）、照片与 GPS 水印、二维码流转、实验室扫码入库、回程批量同步</td><td>采样是环境检测机构信息化最常漏的一段，也是补充要求第十七条点名的业务环节；且矩阵显示这一段公开信息最薄。做成"采样记录 + 样品流转 + 直接喂报告与申报材料"的入口，与 CMA 扩项自检是同一条线。</td><td>补充要求 2025 第十七条；DB11/T 2321—2024 模块划分；DB13/T 6055—2025 质量控制与溯源；T/HZAEPI 006—2024 原始记录</td></tr>
+<tr><td><span class="pri p1">P1</span></td><td>标准库与项目别名映射（数据字典级）：多标准/多方法版本、别名对照、跨标切换、修约规则、限值自动匹配</td><td>直接对应南京 DB3201/T 1237—2024 的数据字典定位；对"同一检测项目在不同标准下方法不同"这一环境检测常态问题，是能否减少人工核对的关键。也是可独立售卖的模块。</td><td>DB3201/T 1237—2024；DB11/T 2321—2024；GB/T 8170—2008 四舍六入五留双</td></tr>
+<tr><td><span class="pri p1">P1</span></td><td>监管平台对接与报告赋码：数据实时上传、赋码、状态回传，按省级平台做可插拔适配器</td><td>整列空白的位置，且采购需求文件里它是独立功能项与独立评分点。做成"适配器包"可随监管要求更新而独立迭代，不牵动主流程。</td><td>2026-03 智慧监管攻坚行动方案的报告赋码与实时上传要求；杭州职业技术大学需求中的"浙里检对接、智控平台对接"写法可作适配接口范例</td></tr>
+<tr><td><span class="pri p2">P2</span></td><td>仪器直采与开放 API：主流色谱/质谱/在线监测设备直采模板、开放接口、二次开发与源交付能力</td><td>欧洲对标结论里已指出这是真实差距项；但环境检测侧不必追求 GMP 级 CSV 文档包，做够用即可排在合规与采样之后。开放 API 的价值同时在于与设备商合作。</td><td>对标欧洲：审计追踪深度、仪器直连与开放接口、多站点权限模型三项必须补；不需要 GMP 级 CSV 验证文档包</td></tr>
+<tr><td><span class="pri p2">P2</span></td><td>多站点与多机构权限模型：统一标准库 + 各站点独立配置 + 跨站点数据隔离与汇总</td><td>与 P1 的标准库复用直接绑定，是"一套标准多机构落地"的交付前提，也是 40–80 万档产品形态成立的基础。</td><td>参考远大信息把监测业务、实验室资源、质量控制、统计管理拆成独立子系统的模块切法</td></tr>
+<tr><td><span class="pri p3">P3</span></td><td>ELN 与报告数据一致性、统计分析视图、微信端/移动填报联动</td><td>有增量但不决定成交，且矩阵显示多数厂商已有近似能力，属"跟得上"而非"领先"项。</td><td>参考尚 LIMS 的公开更新日志粒度（采样计划完成校验、原始记录绑定采样参数、CA 签章）</td></tr>
+</tbody>
+</table>
+<p class="note">不建议投入的方向（与欧洲对照结论一致）：GMP 级完整 CSV 验证文档包、欧盟符合性宣称。环境检测机构无适用性，且没有可挂的标志，投入无回收。</p>
+</section>
+
+<section id="s8">
+<h2>八、适合作为合作方或集成方的厂商</h2>
+<p class="lead">以下判断基于公开中标记录里的角色事实，不是印象。</p>
+<table>
+<thead><tr><th style="width:22%">厂商</th><th style="width:26%">公开事实</th><th style="width:26%">适合的角色</th><th style="width:26%">合作价值与注意</th></tr></thead>
+<tbody>
+<tr><td>帕特智能（青岛）</td><td>西安市新城分局项目制造商，型号 P.T LIMS V5.0，由陕西辰诺瑞出面中标</td><td>产品供应方 + 被集成方</td><td>说明其产品已经进入政府采购清单、具备被集成资质；可作为"通用检验检测 LIMS 基座"合作，但环境侧深度需自证</td></tr>
+<tr><td>南京明德软件、广州九顶软件、武汉数字堂</td><td>分别中标常熟 95 万、珠江南海局 80.5 万、湖北环科院 88.5 万</td><td>实施与二次开发方</td><td>已有省级、部级监测机构交付经验，实施可信度高；自研产品线可考虑区域交付分包，但需确认其是否愿意只做实施不做产品</td></tr>
+<tr><td>谱育科技（聚光科技）、雪迪龙、先河环保</td><td>均展出黑灯实验室/无人化方案；聚光案例页含"环境监测实验室管理系统(LIMS)"，环博会报道其黑灯实验室实现与 LIMS 系统对接</td><td>仪器直采与硬件数据入口合作方</td><td>合作价值最高的一类：把仪器直采与前处理自动化做进自研 LIMS，同时避开正面抢单。可换取设备侧接口与联合方案</td></tr>
+<tr><td>远大信息（江苏）</td><td>新疆项目按 11 个子系统切分报价，实验室资源 8.5 万、质量控制 8.5 万、实验室电子记录单 7.5 万等</td><td>模块化交付参考对象 / 分包候选</td><td>其模块切法与单价可以直接当作自研产品线的模块拆分与定价参照；本身是项目制集成属性，不构成产品威胁</td></tr>
+<tr><td>安普信和、至诚远信、陕西辰诺瑞</td><td>分别以整体打包（LIMS+质谱）、安装调试培训、第三方制造三种形态中标</td><td>交付与实施资源</td><td>可换取基层交付经验；其存在也提示：采购方往往不区分"软件厂商"与"集成商"，渠道与交付网络与产品同等重要</td></tr>
+<tr><td>湖南东宸检测、江西瑞成环境检测</td><td>分别以 LIMS 租赁服务商（4.98 万）与检测机构自建（20.5 万）承接</td><td>渠道 / 场景合作方</td><td>它们是中小机构选型的真实决策现场。可通过联合方案换现场流程输入与真实需求样本，代价是渠道让渡与价格锚点下移</td></tr>
+<tr><td>三维天地</td><td>唯一有多年连续运维记录者（大连 2025/2026、西安市监测站 2025）</td><td>不建议作为合作方，宜作为竞对观察对象</td><td>上市主体、资金与交付能力都强，运维续约意味着客户已锁定；合作空间小</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s9">
+<h2>九、证据不足、待核实清单</h2>
+<p class="lead">以下条目在本次取证中未能落实，明确标注口径，避免被当作结论使用。</p>
+<table>
+<thead><tr><th style="width:26%">缺口</th><th style="width:40%">现状</th><th style="width:34%">补齐方式与影响</th></tr></thead>
+<tbody>
+<tr><td>厂商"符合 CMA/CNAS"无条款级证据</td><td>全部厂商合规表述停在口号层，无法逐条核对补充要求第十七条、CNAS 7.11、RB/T 264</td><td>需索取各厂商的功能说明书原文或现场演示记录。这直接限制了本报告能给出的合规结论强度</td></tr>
+<tr><td>RB/T 264 电子记录要求的准确编号与条款</td><td>本轮按"RB/T 264 电子记录要求"引用，<strong>其标准号、名称与现行状态未在本次取证中核实</strong></td><td>须查 rbtest.cnca.cn 官方文本后再写入任何对外材料；此前相关报告中的同一声称同样待复核</td></tr>
+<tr><td>报告赋码与监管平台上传对接</td><td>矩阵中该两列全部空白，非"厂商没有"，而是公开材料中无一家提及</td><td>不能据此断言任一厂商不具备该能力；只能断言公开信息中不可见</td></tr>
+<tr><td>envlims.cn</td><td>未能定位对应主体与产品</td><td>若确有其产品，需补入样本重排矩阵；当前不计入厂商数量级</td></tr>
+<tr><td>白码科技、盛元广通、九顶软件、明德软件、中认环宇、尚云互联的成立时间与注册资本</td><td>除个别外未取到工商公示信息</td><td>影响分型判断中的"自研主体规模"维度；需逐家查国家企业信用信息公示系统</td></tr>
+<tr><td>承德市环境监控中心 LIMS 项目的金额与供应商</td><td>成交公告已定位，金额与供应商未在检索摘要中取得</td><td>补齐后可完善价格带序列（2026-02-03）</td></tr>
+<tr><td>珠江南海局 80.5 万元公告的官方原件</td><td>仅有中招国际转载页</td><td>须以生态环境部或采购人官网原件复核，替换引用链接</td></tr>
+<tr><td>环测链、熙正、得淼、皓狐智检、尚云的第三方客户佐证</td><td>客户名单均来自厂商单方发布</td><td>需向采购方侧求证（监测站或检测机构官网公示、项目验收公告）</td></tr>
+<tr><td>白码"83% 的事业单位、国企及上市公司选择"等占比数字</td><td>仅见于厂商页面，无统计口径与样本</td><td>不作为事实依据引用；本次未采信</td></tr>
+<tr><td>各类"市场规模""渗透率""行业首选"类统计</td><td>多家来源口径互相不一致，且多为厂商投放内容</td><td>本次整体不采信，故本报告不含市场规模结论</td></tr>
+<tr><td>GB/T 27025-2019、CNAS-CL01:2018 等母本细节</td><td>本轮未重新取证，沿用前序已核实结论</td><td>本报告仅在合规核对表引用条款号，不重复展开条款原文</td></tr>
+<tr><td>杭州职业技术大学询价项目最终成交结果</td><td>仅到询价公示阶段</td><td>该项目的信创与平台对接需求条款已可作为需求侧证据，成交结果待补</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s10">
+<h2>十、来源清单</h2>
+<h3>10.1 政府采购与公共资源交易（价格与交付事实）</h3>
+<ul class="tight">
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202507/t20250704_24905386.htm">2025 年智慧实验室信息管理系统 LIMS 二期建设项目中标公告</a>（2025-07-04，三维天地 229.37 万元）</li>
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202504/t20250417_24460546.htm">2025 年实验室信息管理系统建设项目中标公告</a>（2025-04-17，北京市丰台区生态环境局，中认环宇 122.84 万元）</li>
+<li>北京市政采网：<a class="src" href="http://www.ccgp-beijing.gov.cn/xxgg/qjxxgg/qjzbggs/2025/5/a6176756012d4c7c923e4186e35e29fb.htm">门头沟区监测站区级生态环境监测标准化建设项目中标公告</a>（2025-05-06，安普信和 601.6 万元）</li>
+<li>北京市政采网：<a class="src" href="http://www.ccgp-beijing.gov.cn/xxgg/qjxxgg/qjzbggs/2025/5/bdd4a2db36fd4472b520b4dd9eacca43.htm">石景山区生态环境局实验室信息管理系统项目成交公告</a>（2025-05-20，至诚远信 175.91 万元）</li>
+<li>江西省网上中介服务超市：<a class="src" href="https://jxswszjcs.jxzwfww.gov.cn/jx-zjcs-pub/bidResultNotice/view/360800MB1E227302512150589">2025 年吉州生态环境监测站 LIMS 系统建设项目中选结果公告</a>（2025-12-22，江西瑞成环境检测 20.5 万元）</li>
+<li>湖北政采网：<a class="src" href="https://ccgp-hubei.gov.cn/notice/202512/notice_b442ae3253dc88bd979ea4378288f4a9.html">2025 年院实验室信息管理系统(LIMS)升级建设项目成交结果公告</a>及<a class="src" href="https://ccgp-hubei.gov.cn/contract/202512/contract_8a8481649ae38cfd019b1fe2ed1526d5.html">合同公告</a>（数字堂 88.5 万元）</li>
+<li>辽宁省生态环境厅：<a class="src" href="https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/czzj/zbcg/2025041815324062949/index.shtml">大连生态环境监测中心 2025 年 LIMS 运维服务成交公告</a>（14.5 万元）与<a class="src" href="https://sthj.ln.gov.cn/sthj/zfxxgk/fdzdgknr/czzj/zbcg/2026052811025034629/index.shtml">2026 年运维成交公告</a>（14.5 万元）</li>
+<li>陕西省公共资源交易：<a class="src" href="https://ggzy.shaanxi.gov.cn/jydt/001001/001001004/001001004007/20250903/8a69c9de9875925101990fe9bd2e5590.html">西安市环境监测站 2025 年 LIMS 运维项目合同公告</a>（29.6 万元）</li>
+<li>陕西省政府采购网：<a class="src" href="https://ggzy.shaanxi.gov.cn/jydt/001001/001001004/001001004003/20251016/8a69c6aa99e590300199ec4e5e4141a3.html">西安市生态环境局新城分局环境监测站实验室能力提升中标结果</a>与<a class="src" href="https://www.ccgp-shaanxi.gov.cn/gpx-bid-file/ZF_JGBM_000003/610101/2025/9/26/8a69c6bb98d071210199749e8ec026eb/gpx-bidconfirm/8a69c6ae98b38d940199ec4e5d3c5840.pdf">中标成交明细 PDF</a>（帕特 P.T LIMS V5.0，37.97 万元）</li>
+<li>广安市公共资源交易中心：<a class="src" href="https://ggzyjy.sc.gov.cn/jyxx/002007/002007002/20260601/8eaca78d-4fc1-4df8-8e2a-34ba97845179.html">四川经准检验检测集团 LIMS 系统采购项目（第二次）成交结果公告</a>（白码 22.9 万元）</li>
+<li>河南省公共资源交易中心：<a class="src" href="https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20260909/29c986c8-58c7-48f3-b6ef-18ccb965bdad.html">河南省产品质量检验技术研究院 LIMS 项目中标公告</a>（三维天地 295.6 万元）；<a class="src" href="https://zfcg.henan.gov.cn/henan/content?infoId=2032954&amp;channelCode=H601401&amp;bz=1">河南省政采网合同公告</a>（2026-10-22）</li>
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202606/t20260629_26835144.htm">常熟市检验检测中心智慧检测一体化平台(LIMS)项目中标结果公告</a>（明德软件 95 万元）</li>
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202607/t20260718_26962532.htm">第八师生态环境监测站实验室管理(LIMS)项目中标公告</a>（远大信息 82 万元）；分项明细转载：<a class="src" href="https://www.12369zb.com/view/517/n-uFb58BLRKCxEZfLaUi.html">12369 招标网</a></li>
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/zygg/cjgg/202610/t20261019_27516197.htm">太湖东海中心实验室信息管理系统(LIMS)建设项目成交公告</a>（远大信息 92 万元）</li>
+<li>中招国际转载：<a class="src" href="http://yesin.net.cn/NewsDetail.aspx?ID=1350">珠江南海局监测与科研中心 LIMS 建设项目成交公告</a>（九顶软件 80.5 万元，官方原件待复核）</li>
+<li>张家界市生态环境局：<a class="src" href="https://hbj.zjj.gov.cn/c6610/20261027/i1188891.html">实验室信息管理系统(LIMS)租赁服务询价结果公示</a>（4.98 万元，四家报价明细）</li>
+<li>承德市公共资源交易中心：<a class="src" href="https://szj.chengde.gov.cn/cdsggzy/jyxx/002001/002001002/002001002004/20260203/0bb9ed78-f66c-49ee-b84a-ea3537caf09c.html">承德市环境监控中心 LIMS 系统项目竞争性磋商成交公告</a>（金额与供应商未核实）</li>
+<li>中国政府采购网：<a class="src" href="https://www.ccgp.gov.cn/cggg/zygg//zbgg/202605/t20260529_26657787.htm">生态环境部华南环境科学研究所生态质量综合监测站（广东江门站）监测平台项目中标公告</a>（云景 111.68 万元等三家分包）</li>
+<li>杭州职业技术大学采购公告：<a class="src" href="https://cgmh.hzvtc.edu.cn/J-pb-purchase/anno/projectAnnoReader.jsf?annoId=10216259">分析检测实验室信息管理系统(lims)采购项目信息公示</a>（信创与平台对接需求条款原文）</li>
+<li>江西省网上中介服务超市：<a class="src" href="https://jxswszjcs.jxzwfww.gov.cn/jx-zjcs-pub/bidResultNotice/view/360200MB1N866602506161547">景德镇市生态环境综合服务中选结果公告</a>（云景 37 万元，2025-06-19）</li>
+</ul>
+
+<h3>10.2 企业工商与官方公示（主体信息）</h3>
+<ul class="tight">
+<li>企查查：<a class="src" href="https://www.qcc.com/firm/1c05022c76e7209a00a6caf6f55f1f60.html">江苏衡正区块链科技有限公司</a>（成立 2020-08-17，注册资本 1000 万元，参保 24 人，南京江宁）</li>
+<li>企查查：<a class="src" href="https://www.qcc.com/crun/037367c5e819c3b17db7a07a81594668.html">青岛熙正数字科技有限公司</a>（成立 2017-05-02，注册资本 2333.3334 万元，青岛崂山）</li>
+<li>企查查：<a class="src" href="https://www.qcc.com/firm_ee8c669bd189435bcf0d80c819f9d5bb.html">武汉数字堂信息技术有限责任公司</a>（成立 2012-02-07，注册资本 155 万元，参保 93 人，2024 年营收 3244.68 万元）</li>
+<li>三维天地官网公司简介与联系我们：<a class="src" href="https://sunwayworld.com/abouts/">sunwayworld.com/abouts/</a>、<a class="src" href="https://www.sunwayworld.com/about_contacts/">about_contacts/</a>（成立 1995 年，深交所创业板 301159，2022-01-07 上市）</li>
+<li>百度百科企业词条：<a class="src" href="https://baike.baidu.com/item/广州市云景信息科技有限公司/7324109">广州市云景信息科技有限公司</a>（成立 2010-09-16，注册资本 4000 万元，法定代表人李毓勤，先河环保 2019 年转让 47.12% 股权后不再持股）；<a class="src" href="https://baike.baidu.com/item/上海得淼科技发展有限公司/52122381">上海得淼科技发展有限公司</a>（成立 2014-06-19，注册资本 500 万元，参保 10 人）</li>
+<li>BOSS 直聘企业页（主体自述，用于交叉印证岗位与公司规模描述）：<a class="src" href="https://www.zhipin.com/job_detail/26b931095e6c948a03R72Nu6FFNY.html">青岛帕特智能科技有限公司</a>（成立 2015-06-08，注册资本 2000 万元）、<a class="src" href="https://www.zhipin.com/job_detail/8b0b138944cc44b60nd42dy9GFZS.html">青岛熙正数字科技</a></li>
+</ul>
+
+<h3>10.3 厂商官网与产品页（仅作"厂商口径"，不作事实依据）</h3>
+<ul class="tight">
+<li>凌思云：<a class="src" href="https://www.lims.cn/">lims.cn</a>、<a class="src" href="http://www.lims.cn/pages/product.html">产品功能页</a>、<a class="src" href="https://www.lims.cn/pages/about.html">关于页</a>；公司主体站 <a class="src" href="https://www.cloudscape.cn/">cloudscape.cn</a></li>
+<li>白码：<a class="src" href="https://www.bnocode.com/huanjing.html">环境 LIMS 系统页</a>、<a class="src" href="https://www.bnocode.com/article/kfdzdsq-lims.html">采购单价格说明文章</a>（该文为厂商自述，价格数据已用官方公告替换）</li>
+<li>环测链：<a class="src" href="https://www.chem17.com/product/detail/40355677.html">chem17 产品页</a>、<a class="src" href="https://m.labbase.net/IndustryNewsDetial-161931.html">labbase 厂商稿</a></li>
+<li>熙正：<a class="src" href="https://www.xizhengtech.com/limsSystemNew.html">LIMS 系统页</a>、<a class="src" href="https://www.xizhengtech.com/about.html">关于页</a></li>
+<li>得淼：<a class="src" href="https://www.demitech.cn/">demitech.cn</a>、<a class="src" href="https://demitech.cn/NewsDetail/6824843.html">客户复评审公告</a>、<a class="src" href="http://demitech.cn/NewsDetail/6717356.html">标准化产品说明</a></li>
+<li>皓狐智检：<a class="src" href="http://www.limisi.vip/">limisi.vip</a>、<a class="src" href="http://www.limisi.vip/about">企业荣誉/公司概览</a>、<a class="src" href="https://www.163.com/dy/article/H5DIPL7O05531K6M.html">产品介绍（网易号，厂商自述）</a></li>
+<li>尚云：<a class="src" href="https://fyxc.net/">fyxc.net 尚 LIMS</a>、<a class="src" href="https://www.eiacloud.com/xwdt/20260721/1116.html">数据知识产权登记公告</a>、<a class="src" href="https://www.eiacloud.com/xwdt/20261015/1149.html">更新日志</a></li>
+<li>帕特智能：<a class="src" href="https://www.qdptzn.com/">qdptzn.com</a>、<a class="src" href="https://www.grapecity.com.cn/casestudies/qdpt">SpreadJS 案例（厂商稿）</a></li>
+<li>壹博：<a class="src" href="https://www.cqaoba.cn/lims">LIMS 产品页</a>、<a class="src" href="https://www.cqaoba.cn/about/jianjie">公司简介</a></li>
+<li>盛元广通：<a class="src" href="https://sygt168.com/index.html">sygt168.com</a></li>
+<li>聚光科技/谱育：<a class="src" href="https://fpi-inc.com/case_cont_c_126_2541.html">环境监测实验室管理系统(LIMS) 案例页</a>、<a class="src" href="https://www.puyukeji.cn">puyukeji.cn</a></li>
+<li>雪迪龙：<a class="src" href="https://chsdl.com/">chsdl.com</a>；黑灯实验室展会报道：<a class="src" href="https://m.sensorexpert.com.cn/article/490415.html">仪器信息网 CIEPEC2026 报道</a></li>
+<li>苏州浩天：<a class="src" href="http://www.haotianinfo.com/">haotianinfo.com</a>；CNWAYLab：<a class="src" href="http://www.cnwaylab.net/product-envirolims.html">cnwaylab.net EnviroLIMS</a></li>
+</ul>
+
+<h3>10.4 已排除的来源类型</h3>
+<ul class="tight">
+<li>各类"LIMS 厂商排名报告""主流厂商横评""选型指南"类投放内容（含 ifeng、bjnews、qianlong、zqbao、cenr、yesky、donews、ruanfujia、instrument 论坛厂商号等）：<strong>命中厂商推广痕迹与 SEO 问答结构，按既定口径不作事实依据，本次不引用其中任何数据</strong>。</li>
+<li>厂商自述的百分比类营销数据（如"83% 的事业单位选择"）、未经说明统计口径的市场规模与渗透率数字：全部不采信。</li>
+</ul>
+</section>
+
+<footer>
+编制于 2026-11-06。所有价格、主体与项目事实均附官方来源链接，可逐条复核；厂商功能表述一律标注为"厂商口径"，未经独立交叉验证者不作为事实使用。<br>
+报告口径：国内厂商、环境检测与生态环境监测场景为主，通用实验室厂商作参照；分型为 A 自研软件厂商 / B 设备商与整体方案商 / C 系统集成商与代理。
+</footer>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('mtx');
+  if(!t) return;
+  var rows=Array.prototype.slice.call(t.tBodies[0].rows);
+  var fType=document.getElementById('f-type'),fXc=document.getElementById('f-xc'),
+      fEv=document.getElementById('f-ev'),fKw=document.getElementById('f-kw'),
+      cnt=document.getElementById('f-count');
+  function apply(){
+    var ty=fType.value, xc=fXc.value, ev=fEv.value, kw=(fKw.value||'').trim().toLowerCase();
+    var n=0;
+    rows.forEach(function(r){
+      var ok=true;
+      if(ty && r.getAttribute('data-type')!==ty) ok=false;
+      if(xc && r.getAttribute('data-xc')!==xc) ok=false;
+      if(ev && r.getAttribute('data-ev')!==ev) ok=false;
+      if(ok && kw && r.textContent.toLowerCase().indexOf(kw)===-1) ok=false;
+      r.style.display=ok?'':'none';
+      if(ok) n++;
+    });
+    cnt.textContent='显示 '+n+' / '+rows.length+' 家';
+  }
+  [fType,fXc,fEv].forEach(function(s){s.addEventListener('change',apply);});
+  fKw.addEventListener('input',apply);
+  apply();
+})();
+</script>
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+@media print{.env-contact-card{margin-top:16px;padding:9px 0 0;background:none;border-top:1px solid #999;font-size:10px}.env-contact-card a{color:#000;border:0}}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础水质自行监测 · 采样到报告全套作业资料</title>
+<style>
+:root{
+  --paper:#FBFAF7;
+  --ink:#17202A;
+  --ink2:#42515E;
+  --ink3:#7C8A96;
+  --line:#DFE5E8;
+  --line2:#EDF1F3;
+  --panel:#FFFFFF;
+  --teal:#0E5C63;
+  --teal-soft:#E7F1F1;
+  --clay:#B4552E;
+  --clay-soft:#FAECE4;
+  --sand:#F3EFE6;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",serif;
+  --sans:"Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px}
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,247,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:var(--teal);white-space:nowrap}
+.brand b{font-weight:700}
+.nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-size:13px;color:var(--ink3);text-decoration:none;white-space:nowrap;
+  padding-bottom:2px;border-bottom:1px solid transparent;transition:.2s;
+}
+.nav a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+/* 封面 */
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.kicker{
+  font-size:12px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.kicker i{display:block;width:28px;height:1px;background:var(--clay)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(34px,5.2vw,54px);line-height:1.22;
+  font-weight:600;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{
+  margin-top:22px;font-size:16px;color:var(--ink2);max-width:660px;line-height:1.85;
+}
+.meta{
+  margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 34px;
+  font-size:12.5px;color:var(--ink3);font-family:var(--mono);
+}
+.meta b{display:block;font-family:var(--sans);color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.02em;margin-top:3px}
+/* 章节 */
+section{padding:56px 0 8px}
+.chapter-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:34px}
+.chapter-head .num{
+  font-family:var(--serif);font-size:15px;color:var(--clay);letter-spacing:.1em;
+  border:1px solid var(--clay);padding:2px 9px;white-space:nowrap;
+}
+.chapter-head h2{font-family:var(--serif);font-size:clamp(23px,3.2vw,30px);font-weight:600;letter-spacing:.01em}
+h3{
+  font-family:var(--serif);font-size:19px;font-weight:600;margin:36px 0 14px;color:var(--ink);
+  padding-left:12px;border-left:3px solid var(--teal);
+}
+h4{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px;color:var(--ink2)}
+p strong{color:var(--ink);font-weight:600}
+.note{
+  background:var(--sand);border-left:3px solid var(--clay);
+  padding:14px 18px;margin:18px 0 22px;font-size:14px;color:var(--ink2);line-height:1.8;
+}
+.note b{color:var(--clay);font-weight:700}
+.note.plain{background:var(--teal-soft);border-left-color:var(--teal)}
+.note.plain b{color:var(--teal)}
+/* 表格 */
+.tablewrap{overflow-x:auto;max-width:100%;margin:16px 0 26px;border:1px solid var(--line);background:var(--panel)}
+table{width:100%;max-width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
+caption{
+  caption-side:top;text-align:left;padding:11px 14px;background:var(--teal-soft);
+  font-size:12.5px;color:var(--teal);font-weight:600;letter-spacing:.03em;
+}
+th{
+  background:#F5F7F7;color:var(--ink);font-weight:600;text-align:left;
+  padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5;
+}
+td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2);line-height:1.6;word-break:break-word}
+td b,td strong{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.nowrap,th.nowrap{white-space:nowrap}
+table.form{table-layout:fixed}
+table.form th,table.form td{font-size:12.5px;padding:7px 8px}
+table.form caption{font-weight:500}
+.tag{
+  display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;
+  background:var(--teal-soft);color:var(--teal);font-weight:600;white-space:nowrap;
+}
+.tag.hot{background:var(--clay-soft);color:var(--clay)}
+.tag.grey{background:#EEF1F3;color:var(--ink3)}
+/* 条目卡 */
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;margin:0 0 16px;align-items:start}
+.step .idx{
+  font-family:var(--mono);font-size:12px;color:var(--teal);font-weight:600;
+  border-top:2px solid var(--teal);padding-top:5px;
+}
+.step .body{font-size:14.5px;color:var(--ink2);line-height:1.8}
+.step .body b{color:var(--ink);font-weight:600}
+/* 双列 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 24px}
+.cols2 .cell{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.cols2 .cell h5{font-size:13px;color:var(--teal);letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.cols2 .cell p{font-size:13.5px;margin:0 0 8px;line-height:1.75}
+.cols2 .cell p:last-child{margin-bottom:0}
+/* 条款条 */
+.clause{
+  display:grid;grid-template-columns:130px 1fr;gap:18px;
+  padding:16px 0;border-bottom:1px solid var(--line2);font-size:14px;
+}
+.clause .src{font-family:var(--mono);font-size:11.5px;color:var(--clay);line-height:1.6;letter-spacing:.02em}
+.clause .txt{color:var(--ink2);line-height:1.8}
+.clause .txt b{color:var(--ink)}
+/* 因子大卡 */
+.assay{
+  border:1px solid #D2DCDE;background:var(--panel);margin:0 0 24px;
+}
+.assay .hd{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+  padding:13px 18px;background:#E9F0F0;border-bottom:1px solid #D2DCDE;
+  border-left:3px solid var(--teal);
+}
+.assay .hd .no{font-family:var(--mono);font-size:11.5px;color:var(--teal);font-weight:600}
+.assay .hd h4{margin:0;font-family:var(--serif);font-size:17px;font-weight:600}
+.assay .hd .std{font-family:var(--mono);font-size:11.5px;color:var(--teal);margin-left:auto}
+.assay .bd{padding:16px 18px 18px}
+.assay .bd .row{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:7px 0;font-size:13.5px;line-height:1.75}
+.assay .bd .row:not(:last-child){border-bottom:1px dotted var(--line)}
+.assay .bd .row em{font-style:normal;color:var(--ink3);font-size:12.5px;display:block}
+.assay .bd .row .v{color:var(--ink2)}
+.assay .bd .row .v b{color:var(--ink)}
+.assay .bd .row .v code{font-family:var(--mono);background:#F2F5F5;padding:1px 5px;font-size:12.5px;color:var(--teal)}
+.pit{
+  margin-top:12px;background:var(--clay-soft);padding:11px 14px;font-size:13px;
+  color:#8C4222;line-height:1.75;
+}
+.pit b{color:var(--clay)}
+/* 清单 */
+.check{list-style:none;margin:10px 0 24px}
+.check li{
+  display:grid;grid-template-columns:20px 1fr;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px;color:var(--ink2);line-height:1.7;
+}
+.check li span.sq{
+  width:13px;height:13px;border:1px solid var(--ink3);display:block;margin-top:4px;
+}
+/* 页脚 */
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 46px;font-size:12.5px;color:var(--ink3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  body{font-size:15px}
+  .cols2{grid-template-columns:1fr}
+  .clause{grid-template-columns:1fr;gap:4px}
+  .assay .bd .row{grid-template-columns:1fr;gap:2px}
+  .topbar .wrap{height:52px;gap:14px}
+  .brand{display:none}
+  .hero{padding:40px 0 30px}
+  section{padding:40px 0 6px}
+  table{font-size:12.5px;min-width:560px}
+}
+@media print{
+  .topbar{display:none}
+  body{background:#fff;font-size:10.5pt}
+  section{padding:0;page-break-inside:auto}
+  .chapter-head{page-break-after:avoid}
+  .assay,.tablewrap{page-break-inside:avoid}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">基础水质 · <b>自行监测</b></div>
+    <nav class="nav">
+      <a href="#c0">速览</a>
+      <a href="#c1">法规</a>
+      <a href="#c2">方案</a>
+      <a href="#c3">采样</a>
+      <a href="#c4">实验</a>
+      <a href="#c5">质控</a>
+      <a href="#c6">记录</a>
+      <a href="#c7">报告</a>
+      <a href="#c8">罚则自查</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><i></i>Wastewater Self-Monitoring · Field to Report</div>
+    <h1>从采样到报告<br><em>基础水质自行监测全套作业资料</em></h1>
+    <p class="sub">按 2026 年现行法规标准编制：一部法典、一部条例、一套指南、一份许可证。覆盖废水手工监测的方案、采样、九个基础项目实验、质量控制、记录表单、报告公开与执法自查，可直接落到排污单位的日常运转里。</p>
+    <div class="meta">
+      <div>依据版本<b>2026 年 11 月现行</b></div>
+      <div>适用范围<b>废水手工监测（基础九项 + 微生物）</b></div>
+      <div>核心标准<b>HJ 819 / HJ 91.1 / HJ 493</b></div>
+      <div>保存期限<b>原始记录 ≥ 5 年</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 0 速览 ============ -->
+<section id="c0">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">00</div><h2>一页速览：这件事的骨架</h2></div>
+
+    <p>基础水质自行监测不是"采个样送去测"，而是一条有法定起点和终点的链条：<strong>方案 → 点位 → 采样 → 实验 → 质控 → 记录 → 报告 → 公开</strong>。链条上任何一环缺失，执法检查时都对应一条罚则。</p>
+
+    <h3>三张必守的时间表</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 0-1　法定时点与责任动作</caption>
+        <thead><tr><th class="nowrap">时点</th><th>必须已经完成的事</th><th class="nowrap">依据</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">投产前 / 产生实际排污行为之前</td><td>完成自行监测方案编制、点位与采样口建设、人员与设备到位（新建项目还要纳入验收）</td><td class="nowrap">HJ 819-2017 §4.1</td></tr>
+          <tr><td class="nowrap">申请排污许可证时</td><td>按自行监测技术指南编制方案，随申请一并提交，方案的点位、指标、频次要符合国家规范</td><td class="nowrap">办法 §19（2024 版条序）</td></tr>
+          <tr><td class="nowrap">许可生效后</td><td>按许可证载明的点位、因子、频次、方法开展监测，主要点位视频监控安装并联网</td><td class="nowrap">条例 §19；监测条例 §21</td></tr>
+          <tr><td class="nowrap">每次监测后</td><td>如实记录工况与原始数据；异常或超标立即处置并报告</td><td class="nowrap">监测条例 §24；条例 §21</td></tr>
+          <tr><td class="nowrap">按许可规定周期</td><td>信息公开（全国排污许可证管理信息平台）+ 执行报告</td><td class="nowrap">条例 §23；办法 §38</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>五条不能碰的红线</h3>
+    <ul class="check">
+      <li><span class="sq"></span><span><b>没方案就监测</b>：方案不是内部文件，是许可材料。点位、因子、频次与许可不一致，等于"未按许可规定制定方案"。</span></li>
+      <li><span class="sq"></span><span><b>没有工况记录</b>：手工监测期间的生产负荷、污染防治设施运行状态必须同步记录，否则数据代表性无法自证。</span></li>
+      <li><span class="sq"></span><span><b>原始记录不全或过期</b>：现场记录、仪器记录、谱图、滴定原始数据、质控数据，一个都不能少，且保存不少于 5 年。</span></li>
+      <li><span class="sq"></span><span><b>超标不报</b>：发现超标立即采取措施并如实记台账、报主管部门，说明原因；瞒报本身是独立违法行为。</span></li>
+      <li><span class="sq"></span><span><b>数据弄虚作假</b>：未实际监测即出报告、改数据、漏检项目、调换样品、干扰采样、改设备参数，都是明文列举的造假行为。</span></li>
+    </ul>
+
+    <h3>六类必须留存的记录</h3>
+    <div class="cols2">
+      <div class="cell">
+        <h5>运行侧</h5>
+        <p>生产负荷与产量记录</p>
+        <p>污染防治设施运行记录（含药剂投加、故障与检修）</p>
+        <p>排放口流量、水温记录</p>
+      </div>
+      <div class="cell">
+        <h5>监测侧</h5>
+        <p>现场采样记录（含照片、视频监控截取）</p>
+        <p>样品交接单、保存条件记录</p>
+        <p>原始分析记录、质控记录、报告与公开截图</p>
+      </div>
+    </div>
+
+    <div class="note plain"><b>一句话判断标准：</b>把这一年的记录摊在桌上，能不能不看人、只看纸，把"哪一天、哪个口、什么负荷、谁采的、怎么运的、谁测的、测得准不准、结果报给谁"完整复述一遍。能，就是合规；不能，缺的那一环就是问题所在。</div>
+  </div>
+</section>
+
+<!-- ============ 1 法规 ============ -->
+<section id="c1">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">01</div><h2>法规依据（2026 年现行版）</h2></div>
+
+    <div class="note"><b>这一节必须先看，因为它刚变过。</b>《中华人民共和国生态环境法典》2026 年 3 月 12 日通过、<b>2026 年 8 月 15 日施行</b>，同时废止环境保护法、大气污染防治法、水污染防治法等十部法律；《生态环境监测条例》<b>2026 年 1 月 1 日施行</b>。凡引用"水污染防治法第某条"的旧模板，现在都要换成法典对应条款。</div>
+
+    <h3>1.1 四个层级</h3>
+    <div class="clause">
+      <div class="src">生态环境法典<br>2026-08-15 施行</div>
+      <div class="txt">第二编污染防治·第一分编通则·第二章排污许可管理（第 174–178 条）确立"以排污许可制为核心的固定污染源监管制度"；第 151 条要求排放污染物必须符合排放标准、总量控制指标、排污许可管理和相关法律法规要求。<b>十部单行法同时废止，法律依据统一收口到法典。</b></div>
+    </div>
+    <div class="clause">
+      <div class="src">生态环境监测条例<br>国务院令·2026-01-01</div>
+      <div class="txt">第三章"自行监测"第 20–26 条，是自行监测最直接的行政法规依据：应当制定监测方案；<b>主要监测点位安装视频监控并联网</b>；使用符合标准的设备并定期检定校准；手工监测须记录生产负荷与设施运行工况；建立数据质量管理制度；原始记录至少保存 5 年；依法公开。</div>
+    </div>
+    <div class="clause">
+      <div class="src">排污许可管理条例<br>国务院令 736 号·2021-03-01</div>
+      <div class="txt">第 19 条 依法开展自行监测、保存原始记录（<b>不少于 5 年</b>）、对数据真实准确负责；第 20 条 重点管理单位安装自动监测设备并联网；第 21 条 建立环境管理台账（<b>不少于 5 年</b>）、超标须记录并报告；第 22 条 提交执行报告；第 23 条 在信息平台公开排放信息。</div>
+    </div>
+    <div class="clause">
+      <div class="src">排污许可管理办法<br>部令 32 号·2026-09-20 修正</div>
+      <div class="txt">第 19 条（2024 版条序）申请许可证时按自行监测技术指南编制方案，方案须含点位及示意图、指标、频次、分析方法、质控要求、记录存档要求、信息公开要求；第 34/36/38 条 分别对应自行监测、台账、公开；核发条件之一是"自行监测方案的点位、指标、频次等符合国家自行监测规范"。</div>
+    </div>
+
+    <h3>1.2 技术标准清单（基础水质相关）</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 1-1　现行技术标准与用途</caption>
+        <thead><tr><th class="nowrap">编号</th><th>名称</th><th>在本套资料里的用途</th><th class="nowrap">状态</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">HJ 819-2017</td><td>排污单位自行监测技术指南 总则</td><td>方案八要素、质控框架、记录与报告要求的总纲</td><td><span class="tag">现行</span></td></tr>
+          <tr><td class="nowrap">HJ 91.1-2019</td><td>污水监测技术规范</td><td>方案制定、点位、采样、保存运输交接、数据处理、质控（<b>废水手工监测的主标准</b>）</td><td><span class="tag">现行</span></td></tr>
+          <tr><td class="nowrap">HJ 493-2009</td><td>水质 样品的保存和管理技术规定</td><td>容器材质、保存剂用量、保存时间、标签与交接</td><td><span class="tag">现行</span></td></tr>
+          <tr><td class="nowrap">HJ 630-2011</td><td>环境监测质量管理技术导则</td><td>质量体系、人员、仪器、内审与管理评审</td><td><span class="tag">现行</span></td></tr>
+          <tr><td class="nowrap">HJ 168-2020</td><td>环境监测分析方法标准制订技术导则</td><td>自建方法或方法变更时的验证与确认</td><td><span class="tag">现行</span></td></tr>
+          <tr><td class="nowrap">HJ 1405-2024</td><td>排污单位污染物排放口监测点位设置技术规范</td><td>采样口、监测平台、监测孔、断面位置</td><td><span class="tag hot">2027-01-01 实施</span></td></tr>
+          <tr><td class="nowrap">HJ 1480-2026</td><td>排污单位自行监测视频监控系统建设与联网技术要求</td><td>视频监控点位、清晰度、存储、联网</td><td><span class="tag hot">2026-10-01 已实施</span></td></tr>
+          <tr><td class="nowrap">HJ 1297</td><td>排污单位污染物排放口二维码标识技术规范</td><td>排放口标识牌与二维码</td><td><span class="tag">现行</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><b>HJ 1405-2024 是提前量。</b>2027 年 1 月 1 日实施，但它管的是采样口位置、平台尺寸、监测孔数量这些"建完就改不动"的实体。新建或改造排放口，现在就按它做，比明年返工便宜得多。</div>
+
+    <h3>1.3 地方层面（河南）</h3>
+    <p>《河南省大气污染防治条例》2026 年 8 月第三次修正，第 67 条要求依法实行排污许可管理的单位按许可证要求开展自行监测、建立管理台账、保存原始监测记录；第 18 条将监测数据保存期限由 3 年改为 <strong>5 年</strong>。水方面另受《河南省水污染防治条例》约束，<strong>地方标准可能严于国标</strong>——限值一律取"国标、地方标准、许可载明值"中最严者。</p>
+
+    <p>另有一类易被忽略的参考：安徽已于 2025 年发布地方标准《排污单位自行监测规范》（2025-06-06 实施），把方案、实施、报告、年度报告、应急报告、自建实验室要求整合成一本。跨省做项目时可当模板参照，但不能替代本地要求。</p>
+  </div>
+</section>
+
+<!-- ============ 2 方案 ============ -->
+<section id="c2">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">02</div><h2>监测方案：八要素与三张表</h2></div>
+
+    <p>方案是整条链条的起点，也是执法检查第一眼看的东西。HJ 819 与排污许可管理办法给了明确的八要素，缺一项就是形式不完备。</p>
+
+    <h3>2.1 八要素清单</h3>
+    <ul class="check">
+      <li><span class="sq"></span><span><b>单位基本情况</b>：行业类别、主要产品与产能、生产工艺、原辅材料（尤其涉水污染物产生的）、用水与排水量、去向。</span></li>
+      <li><span class="sq"></span><span><b>监测点位及示意图</b>：总排口、车间或工序排口、雨水口、生活污水口，逐一编号并画在平面图上。</span></li>
+      <li><span class="sq"></span><span><b>监测指标</b>：与许可载明因子逐一对齐，含特征因子。</span></li>
+      <li><span class="sq"></span><span><b>执行标准及限值</b>：国家排放标准、地方标准、行业标准、许可载明值，取严。</span></li>
+      <li><span class="sq"></span><span><b>监测频次</b>：与许可一致，注明是瞬时样还是混合样、几个样。</span></li>
+      <li><span class="sq"></span><span><b>采样与样品保存方法</b>：容器、保存剂、保存时间、运输条件。</span></li>
+      <li><span class="sq"></span><span><b>监测分析方法与仪器</b>：方法号 + 主要仪器型号与编号。</span></li>
+      <li><span class="sq"></span><span><b>质量保证与质量控制</b>：空白、平行、加标、曲线、标准物质、期间核查的具体安排。</span></li>
+    </ul>
+
+    <p>采用自动监测的，还要在方案里补：设备名称型号、监测指标、与主管部门联网及验收情况、运维与质控安排。委托第三方监测的，补：受托机构名称、资质、委托项目与频次、数据交接方式。</p>
+
+    <h3>2.2 点位表（模板）</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 2-1　废水监测点位登记表（示例结构，按实际填）</caption>
+        <thead><tr><th class="nowrap">编号</th><th>点位名称</th><th>性质</th><th>监测方式</th><th>是否视频监控</th><th class="nowrap">备注</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">DW001</td><td>废水总排放口</td><td>外排口</td><td>手工（+流量）</td><td>是（联网）</td><td>纳管 / 直排须写清去向与受纳水体</td></tr>
+          <tr><td class="nowrap">DW002</td><td>××车间生产废水排口</td><td>车间口</td><td>手工</td><td>是</td><td>涉重金属、有毒有害特征因子的必设</td></tr>
+          <tr><td class="nowrap">DW003</td><td>雨水排放口</td><td>雨水口</td><td>手工（有流动水时）</td><td>按地方要求</td><td>监测频次通常与"是否有水流出"挂钩</td></tr>
+          <tr><td class="nowrap">DW004</td><td>生活污水排口</td><td>生活源</td><td>手工</td><td>否</td><td>纳管时按纳管协议与地方要求</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>点位设置的硬规矩：</strong>排放口位置、数量、排放方式、去向必须与许可证一致；采样口设在排放口下游、混合均匀、便于操作处；有旁路的旁路也要有监测条件。废水排放量大于 100 t/d 的，应安装自动测流设施并开展流量自动监测（HJ 819 §4.2）。</p>
+
+    <h3>2.3 因子与频次（以许可证为准）</h3>
+    <div class="note"><b>频次不能凭经验写。</b>唯一合法来源是排污许可证载明的监测频次；行业自行监测技术指南（HJ 819 或对应行业分则）、环评批复、地方要求更严时从严。下表只是"基础水质常见组合"，用于核对许可是否有遗漏，<b>不能替代许可</b>。</div>
+    <div class="tablewrap">
+      <table>
+        <caption>表 2-2　基础水质常见因子组合与频次区间（核对用）</caption>
+        <thead><tr><th>因子</th><th class="nowrap">方法</th><th>常见频次区间</th><th>适用场景</th></tr></thead>
+        <tbody>
+          <tr><td><b>pH</b></td><td class="nowrap">HJ 1147-2020</td><td>日 / 周（现场测定居多）</td><td>所有外排口</td></tr>
+          <tr><td><b>悬浮物 SS</b></td><td class="nowrap">GB/T 11901-1989</td><td>日 / 周 / 月</td><td>所有外排口</td></tr>
+          <tr><td><b>化学需氧量 COD</b></td><td class="nowrap">HJ 828-2017</td><td>月 / 季（纳管常为月）</td><td>有机污染主体指标</td></tr>
+          <tr><td><b>五日生化需氧量 BOD₅</b></td><td class="nowrap">HJ 505-2009</td><td>季 / 半年</td><td>与 COD 配对判断可生化性</td></tr>
+          <tr><td><b>氨氮</b></td><td class="nowrap">HJ 535-2009</td><td>月 / 季</td><td>涉氮行业必测</td></tr>
+          <tr><td><b>总氮</b></td><td class="nowrap">HJ 636-2012</td><td>月 / 季</td><td>排入湖库、封闭水体从严</td></tr>
+          <tr><td><b>总磷</b></td><td class="nowrap">GB 11893-1989</td><td>月 / 季</td><td>排入湖库从严</td></tr>
+          <tr><td><b>石油类 / 动植物油</b></td><td class="nowrap">HJ 637-2018</td><td>季 / 半年</td><td>涉油、餐饮、机械加工</td></tr>
+          <tr><td><b>阴离子表面活性剂</b></td><td class="nowrap">GB/T 7494-1987</td><td>季</td><td>洗涤、日化、纺织</td></tr>
+          <tr><td><b>粪大肠菌群</b></td><td class="nowrap">HJ 347.2-2018 / HJ 1001-2018</td><td>月 / 季</td><td>医疗机构、生活污水、畜禽</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.4 方案变更的触发条件</h3>
+    <p>出现下列任一情形，方案必须修订并在台账记录变更原因（HJ 819 §5.7）：执行的排放标准发生变化；生产工艺或原辅材料变化导致因子改变；排放口位置、数量、去向变化；新增或停用自动监测设备；许可证载明内容变更；连续监测发现数据异常需调整点位。</p>
+
+    <div class="note plain"><b>实操建议：</b>把方案做成"一页表 + 三张附表"——一页纸写清点位、因子、频次、方法、限值；附表分别是点位示意图、仪器设备清单、质控安排。检查时对方翻三页就能核完，比厚厚一本更容易过关。</div>
+  </div>
+</section>
+
+<!-- ============ 3 采样 ============ -->
+<section id="c3">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">03</div><h2>采样：现场这半小时决定数据成败</h2></div>
+
+    <p>实验室误差可以靠质控收窄，采样误差收不回来。<strong>基础水质的问题，八成出在现场</strong>：点位没代表性、容器用错、保存剂漏加、样品超时、工况没记。</p>
+
+    <h3>3.1 点位与采样条件</h3>
+    <div class="step"><div class="idx">01</div><div class="body"><b>确认有水、有代表性。</b>管道流、明渠流都要在混合均匀段取样；不得在死水区、回流区、刚排出未混合处取。表面漂浮物、底部沉积物不能带入样品。</div></div>
+    <div class="step"><div class="idx">02</div><div class="body"><b>记录流量与流向。</b>至少记录当时的流量（或水位、堰高）与水温；流量波动大的要注明。废水排放量大的点位应具备自动测流。</div></div>
+    <div class="step"><div class="idx">03</div><div class="body"><b>同步记工况。</b>采样起止时间内的生产负荷（产量或运行设备台数）、污染防治设施运行状态（加药量、曝气、停留时间）、有无异常与检修。<b>这是《生态环境监测条例》第 24 条的硬要求</b>，不是可选项。</div></div>
+    <div class="step"><div class="idx">04</div><div class="body"><b>拍现场。</b>点位全景、采样动作、容器标签、流量计读数各一张；主要点位按 HJ 1480-2026 由视频监控覆盖，可截取留存。</div></div>
+
+    <h3>3.2 采样方式怎么选</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 3-1　三种采样方式的适用与操作</caption>
+        <thead><tr><th class="nowrap">方式</th><th>操作要点</th><th>适用</th><th class="nowrap">注意</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><b>瞬时样</b></td><td>一次取样，或按规范在短时间内取 3 个瞬时样混合/分别测定</td><td>多数手工监测因子；许可写"至少 3 个瞬时样"时按此执行</td><td>须记录取样时刻的流量与工况</td></tr>
+          <tr><td class="nowrap"><b>混合样</b></td><td>按流量比例或等时间间隔采集后混合，常见 24 h 混合</td><td>连续排放、浓度波动大的点位</td><td>混合后须充分摇匀再分装；保存时间从混合完成起算</td></tr>
+          <tr><td class="nowrap"><b>现场测定</b></td><td>pH、水温、溶解氧等在现场直接读数</td><td>易变参数</td><td>pH 测定前不得提前开瓶（HJ 1147-2020 §13.3）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 容器与保存（最常错的一张表）</h3>
+    <div class="note"><b>用法：</b>下表是常用值，落到具体项目必须回到 HJ 493-2009 表 1 与 HJ 91.1-2019 附录 A.1 逐项核对——<b>保存剂用量、pH 值、保存温度、时限</b>四项都要对得上，不能只对时间。P=聚乙烯，G=硬质玻璃。</div>
+    <div class="tablewrap">
+      <table>
+        <caption>表 3-2　基础水质项目采样与保存要点（常用值）</caption>
+        <thead><tr><th>项目</th><th class="nowrap">容器</th><th>保存剂</th><th>保存条件与时限</th><th class="nowrap">最少采样量</th></tr></thead>
+        <tbody>
+          <tr><td><b>pH</b></td><td class="nowrap">P / G</td><td>不加</td><td>最好现场测定；送实验室须 4 ℃ 冷藏、尽快（当日）</td><td>100 mL</td></tr>
+          <tr><td><b>悬浮物</b></td><td class="nowrap">P / G</td><td>不加</td><td>4 ℃ 冷藏，24 h 内完成，不宜久置</td><td>500 mL</td></tr>
+          <tr><td><b>COD</b></td><td class="nowrap">G</td><td>硫酸酸化至 pH &lt; 2</td><td>4 ℃ 冷藏，2 d 内测定</td><td>500 mL</td></tr>
+          <tr><td><b>BOD₅</b></td><td class="nowrap">G</td><td>不加</td><td>4 ℃ 暗处，12 h 内开始培养（最长不超过 24 h）</td><td>1000 mL（满瓶不留气泡）</td></tr>
+          <tr><td><b>氨氮</b></td><td class="nowrap">P / G</td><td>硫酸酸化至 pH &lt; 2</td><td>4 ℃ 冷藏，24 h 内测定</td><td>500 mL</td></tr>
+          <tr><td><b>总氮</b></td><td class="nowrap">P / G</td><td>硫酸酸化至 pH 1–2</td><td>4 ℃ 冷藏可保存 7 d；−20 ℃ 冷冻可保存 1 个月</td><td>500 mL</td></tr>
+          <tr><td><b>总磷</b></td><td class="nowrap">P / G</td><td>硫酸酸化至 pH &lt; 2</td><td>4 ℃ 冷藏，24 h 内测定</td><td>500 mL</td></tr>
+          <tr><td><b>石油类 / 动植物油</b></td><td class="nowrap">G（广口、棕色）</td><td>盐酸或硫酸酸化至 pH ≤ 2</td><td>4 ℃ 冷藏，3 d 内萃取测定；<b>不得用塑料瓶</b></td><td>1000 mL（满瓶）</td></tr>
+          <tr><td><b>阴离子表面活性剂</b></td><td class="nowrap">P / G</td><td>4 ℃ 冷藏（必要时加固定剂）</td><td>24 h 内测定</td><td>500 mL</td></tr>
+          <tr><td><b>粪大肠菌群</b></td><td class="nowrap">灭菌 G（带塞）</td><td>加硫代硫酸钠除余氯（必要时）</td><td>4 ℃ 冷藏，6 h 内接种（最长不超过 8 h）</td><td>500 mL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.4 现场十步作业流程</h3>
+    <div class="step"><div class="idx">01</div><div class="body"><b>备瓶。</b>按项目分瓶，核对容器材质与洗涤方式（测油、测微生物不能用同一批瓶子），贴空白标签。</div></div>
+    <div class="step"><div class="idx">02</div><div class="body"><b>润洗。</b>除微生物与油类样品外，采样瓶（器）用待采水样润洗 2–3 次。</div></div>
+    <div class="step"><div class="idx">03</div><div class="body"><b>取样。</b>采样器出水口贴近瓶壁缓慢注入，避免曝气；测油、测 BOD₅ 的瓶子必须装满、不留气泡。</div></div>
+    <div class="step"><div class="idx">04</div><div class="body"><b>加保存剂。</b>按项目加酸或固定剂，加后轻摇混匀；现场用 pH 试纸确认酸化到位（pH &lt; 2 或 1–2）。</div></div>
+    <div class="step"><div class="idx">05</div><div class="body"><b>贴标签。</b>样品编号、点位、项目、采样时间、保存剂、采样人，一次写全，用防水笔。</div></div>
+    <div class="step"><div class="idx">06</div><div class="body"><b>测现场参数。</b>pH、水温、必要时溶解氧、余氯，就地读数并记录仪器编号。</div></div>
+    <div class="step"><div class="idx">07</div><div class="body"><b>记工况。</b>产量、设备运行、设施运行、异常情况，同步写进现场记录。</div></div>
+    <div class="step"><div class="idx">08</div><div class="body"><b>做现场空白与现场平行。</b>至少各 1 个，随同样品流转，用于判断运输与容器污染。</div></div>
+    <div class="step"><div class="idx">09</div><div class="body"><b>装冷藏箱。</b>加冰袋维持 4 ℃ 左右，避免样品直接接触冰袋冻结；避光。</div></div>
+    <div class="step"><div class="idx">10</div><div class="body"><b>交接。</b>填样品交接单，双方签字并注明交接时间；实验室接收时核对标签、封口、温度、体积。</div></div>
+
+    <div class="pit"><b>现场最常见的五个错：</b>① 测油用塑料瓶；② BOD₅ 瓶里有气泡；③ 加了酸但没测 pH，实际没到 pH &lt; 2；④ 样品超时（COD 隔天、氨氮第三天）；⑤ 只记采样时间，不记当时的产量和设施状态——数据一被质疑就无从解释。</div>
+
+    <h3>3.5 视频监控（2026 年新增硬要求）</h3>
+    <p>《生态环境监测条例》第 21 条：自行监测的<strong>主要监测点位</strong>应按规定安装、使用可以获取监测活动过程和设备运行情况的视频监控设备，并与生态环境主管部门或其他有关部门联网。技术落地按 HJ 1480-2026（2026-10-01 已实施）。</p>
+    <p>实操上要抓住三点：<strong>看得见采样动作</strong>（点位、采样口、采样器与人员操作在画面内）、<strong>看得清设备状态</strong>（自动监测仪器面板、流量计读数可辨）、<strong>存得住</strong>（按规范留存期限保存，能回溯到对应监测时段）。只装不联、只联不存，都算没落实。</p>
+  </div>
+</section>
+<!-- ============ 4 实验 ============ -->
+<section id="c4">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">04</div><h2>实验：九个基础项目的作业卡</h2></div>
+
+    <p>每个项目都按同一结构写：<strong>方法、量程、关键试剂、校准曲线、操作次序、计算、干扰、质控、坑</strong>。参数取自标准原文，可直接抄进作业指导书；标"常用值"的地方，正式文件里仍须回到标准核对。</p>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.1</span><h4>pH 值</h4><span class="std">HJ 1147-2020</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">电极法（玻璃电极 / 复合电极），两点校准后直读。适用于地表水、地下水、生活污水和工业废水。</div></div>
+        <div class="row"><em>量程</em><div class="v">0–14；酸度计精度 <b>0.01 个 pH 单位</b>，带温度补偿。</div></div>
+        <div class="row"><em>校准</em><div class="v">先用中性（或弱酸、弱碱）缓冲液，再用酸性或碱性缓冲液；重复第一步后示值与标准值之差应 <code>≤ 0.05</code>，否则重校。</div></div>
+        <div class="row"><em>测定</em><div class="v">不提前开瓶；样品沿壁倒入烧杯后立即浸入电极，缓慢水平搅拌，待 1 min 内变化 <code>&lt; 0.05</code> 视为稳定。</div></div>
+        <div class="row"><em>结果</em><div class="v">保留 1 位小数，<b>必须注明测定时温度</b>；超出 0–14 报"强酸/强碱，超出测量范围"。</div></div>
+        <div class="pit"><b>坑：</b>pH &gt; 10 的强碱样品要用聚乙烯烧杯，否则玻璃杯的碱误差；测定前开瓶放置会让样品吸收空气中的 CO₂ 使读数漂移；用过缓冲液绝不倒回原瓶。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.2</span><h4>悬浮物（SS）</h4><span class="std">GB/T 11901-1989</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">重量法。0.45 µm 滤膜（或中速定量滤纸）抽滤，103–105 ℃ 烘至恒重。</div></div>
+        <div class="row"><em>量程</em><div class="v">取样 100 mL 时检出限约 <b>4 mg/L</b>；SS 低时加大取样体积。</div></div>
+        <div class="row"><em>恒重</em><div class="v">两次称量之差 <code>≤ 0.2 mg</code> 视为恒重；称量前在干燥器中冷却至室温，读数稳定。</div></div>
+        <div class="row"><em>操作</em><div class="v">滤膜预先恒重并编号 → 抽滤 → 用无离子水洗涤 3 次（去可溶盐）→ 连膜转移至称量皿 → 103–105 ℃ 烘 1 h → 冷却称量 → 复烘至恒重。</div></div>
+        <div class="row"><em>计算</em><div class="v"><code>SS (mg/L) = (A − B) × 10⁶ / V</code>，A 为膜 + 残留物重（g），B 为空白膜重（g），V 为取样体积（mL）。</div></div>
+        <div class="pit"><b>坑：</b>取样前没摇匀，取的是一段清液；洗涤不充分，可溶盐被算成悬浮物（高盐废水尤甚）；滤膜未预恒重，空白膜本身质量漂移；烘干后未在干燥器冷却就称，吸水导致偏高。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.3</span><h4>化学需氧量（COD）</h4><span class="std">HJ 828-2017</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">重铬酸盐法。强酸介质、硫酸银催化、沸腾回流 2 h，剩余重铬酸钾用硫酸亚铁铵滴定，试亚铁灵指示剂。</div></div>
+        <div class="row"><em>量程</em><div class="v">取样 10.0 mL 时检出限 <b>4 mg/L</b>、测定下限 <b>16 mg/L</b>、不稀释测定上限 <b>700 mg/L</b>；超出须稀释。<b>氯离子 &gt; 1000 mg/L（稀释后）不适用本方法</b>。</div></div>
+        <div class="row"><em>抗氯干扰</em><div class="v">按 <code>m(HgSO₄) : m(Cl⁻) ≥ 20 : 1</code> 加硫酸汞溶液，最大加入量 2 mL（对应氯离子上限 1000 mg/L）。</div></div>
+        <div class="row"><em>标定</em><div class="v">硫酸亚铁铵约 0.05 mol/L，<b>每日临用前用重铬酸钾标准溶液标定</b>，标定做平行双样。</div></div>
+        <div class="row"><em>终点</em><div class="v">溶液由蓝绿色变为红褐色即为终点；空白与样品同步回流、同体积试剂。</div></div>
+        <div class="row"><em>计算</em><div class="v"><code>COD (mg/L) = (V₀ − V₁) × c × 8 × 1000 / V</code>，V₀ 空白消耗体积、V₁ 样品消耗体积（mL），c 为硫酸亚铁铵浓度（mol/L），V 取样体积（mL）。</div></div>
+        <div class="pit"><b>坑：</b>氯离子高又没足量加汞盐，结果虚高；硫酸亚铁铵放久了浓度下降未重标，全线漂移；回流没真正沸腾 2 h；空白值偏高多因试剂或器皿带入有机物；样品超 2 d 才测，结果偏低。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.4</span><h4>五日生化需氧量（BOD₅）</h4><span class="std">HJ 505-2009</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">稀释与接种法。20 ± 1 ℃ 暗处培养 5 d，测培养前后溶解氧。</div></div>
+        <div class="row"><em>量程</em><div class="v">检出限 <b>0.5 mg/L</b>，测定下限 <b>2 mg/L</b>。</div></div>
+        <div class="row"><em>稀释原则</em><div class="v">稀释后 DO 消耗 <code>&gt; 2 mg/L</code> 且剩余 DO <code>≥ 1 mg/L</code>；按预估 BOD₅ 与 DO 差值算稀释倍数，做 2–3 个倍数平行更稳。</div></div>
+        <div class="row"><em>稀释水</em><div class="v">曝气至饱和（DO ≥ 8 mg/L），加营养盐；空白稀释水 5 d 消耗应 <code>≤ 0.5 mg/L</code>。样品含难降解或抑制性物质时接种。</div></div>
+        <div class="row"><em>接种</em><div class="v">生活污水上清液、土壤浸出液或商品接种液；接种空白同样培养 5 d 并扣除。</div></div>
+        <div class="row"><em>计算</em><div class="v"><code>BOD₅ = [(D₁ − D₂) − (B₁ − B₂) · f₁] / f₂</code>，f₁ 为稀释水（或接种液）在培养液中的比例，f₂ 为样品在培养液中的比例。</div></div>
+        <div class="pit"><b>坑：</b>稀释倍数估得太高，DO 消耗不足 2 mg/L，结果无意义；瓶内有气泡；培养箱温度波动超过 ±1 ℃；含硝化菌的样品未加硝化抑制剂，5 d 内氨氮被氧化导致虚高；稀释水有机物超标使空白不合格。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.5</span><h4>氨氮</h4><span class="std">HJ 535-2009</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">纳氏试剂分光光度法，420 nm；50 mL 水样 + 20 mm 比色皿。</div></div>
+        <div class="row"><em>量程</em><div class="v">检出限 <b>0.025 mg/L</b>、测定下限 <b>0.10 mg/L</b>、测定上限 <b>2.0 mg/L</b>（以 N 计）；超出须稀释。</div></div>
+        <div class="row"><em>掩蔽</em><div class="v">加酒石酸钾钠消除钙、镁等金属离子干扰；有余氯先加硫代硫酸钠还原，用淀粉-碘化钾试纸确认除尽。</div></div>
+        <div class="row"><em>预处理</em><div class="v">浑浊或有色：预蒸馏法，或絮凝沉淀法（硫酸锌 + 氢氧化钠）。含大量有机物或高盐时优先预蒸馏。</div></div>
+        <div class="row"><em>曲线</em><div class="v">0–2.0 mg/L 至少 5 个浓度点，含零浓度；显色后放置 10 min 再测，同批样品与曲线同步。</div></div>
+        <div class="pit"><b>坑：</b>纳氏试剂含汞，配制与废液按危废管；无氨水不合格（用去离子水直接配，空白偏高）；比色皿没配对、外壁有水渍；样品酸化后未中和就显色，强酸抑制显色。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.6</span><h4>总氮</h4><span class="std">HJ 636-2012</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">碱性过硫酸钾消解-紫外分光光度法。120–124 ℃ 消解 30 min，测 220 nm 与 275 nm。</div></div>
+        <div class="row"><em>量程</em><div class="v">取样 10 mL 时检出限 <b>0.05 mg/L</b>，测定范围 <b>0.20–7.00 mg/L</b>。</div></div>
+        <div class="row"><em>计算</em><div class="v">校正吸光度 <code>A = A₂₂₀ − 2 A₂₇₅</code>；浓度按曲线求。</div></div>
+        <div class="row"><em>试剂</em><div class="v">碱性过硫酸钾：40.0 g 过硫酸钾 + 15.0 g 氢氧化钠，定容 1000 mL，聚乙烯瓶保存，<b>可存一周</b>；过硫酸钾含氮量须 <code>&lt; 0.0005%</code>。</div></div>
+        <div class="row"><em>干扰</em><div class="v">碘离子超过总氮 22 倍、溴离子超过 34 倍时干扰；六价铬、三价铁可加 5% 盐酸羟胺 1–2 mL 消除。</div></div>
+        <div class="row"><em>保存</em><div class="v">酸化至 pH 1–2、4 ℃ 可存 7 d；−20 ℃ 冷冻可存 1 个月。</div></div>
+        <div class="pit"><b>坑：</b>过硫酸钾纯度不够，空白值高到吃掉低浓度样品；消解温度不到 120 ℃，有机氮转化不完全；用玻璃比色皿（必须石英）；消解后不加盐酸直接测，碳酸盐干扰 220 nm。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.7</span><h4>总磷</h4><span class="std">GB 11893-1989</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">过硫酸钾消解-钼酸铵分光光度法。120 ℃ 消解 30 min，加抗坏血酸显色 15 min，700 nm 测定。</div></div>
+        <div class="row"><em>量程</em><div class="v">25 mm 比色皿时检出限约 <b>0.01 mg/L</b>，测定上限约 <b>0.6 mg/L</b>（取样 25 mL）。</div></div>
+        <div class="row"><em>干扰</em><div class="v">砷、铬、硫化物、高浓度铁有干扰；硫化物可用硫代硫酸钠或亚硫酸钠消除，必要时按标准做校正。</div></div>
+        <div class="row"><em>器皿</em><div class="v">所有玻璃器皿用稀硝酸浸泡清洗，<b>不得用含磷洗涤剂</b>。</div></div>
+        <div class="row"><em>显色</em><div class="v">显色温度低时反应慢，须适当延长或控温；比色皿光程按浓度选择。</div></div>
+        <div class="pit"><b>坑：</b>有机磷消解不完全（消解时间或温度不足）；器皿残留磷导致空白高；样品酸化后未调 pH 就消解；显色后放置过久褪色。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.8</span><h4>石油类 / 动植物油</h4><span class="std">HJ 637-2018</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">红外分光光度法。pH ≤ 2 条件下用<b>四氯乙烯</b>萃取，4 cm 石英比色皿，测 2930、2960、3030 cm⁻¹ 吸光度，按校正系数 X、Y、Z、F 计算。</div></div>
+        <div class="row"><em>区分</em><div class="v">萃取液直接测为<b>油类</b>；经硅酸镁吸附去除极性物质后再测为<b>石油类</b>；动植物油 = 油类 − 石油类。</div></div>
+        <div class="row"><em>四氯乙烯验收</em><div class="v">以 4 cm 空石英皿为参比，2930、2960、3030 cm⁻¹ 处吸光度分别 <code>≤ 0.34、≤ 0.07、= 0</code>，合格才能用。</div></div>
+        <div class="row"><em>校准</em><div class="v">正十六烷 20.0 mg/L、异辛烷 20.0 mg/L、苯 100 mg/L 三个标准溶液联立求校正系数。</div></div>
+        <div class="row"><em>版本提示</em><div class="v">新版修订稿（取代 HJ 637-2018，扩展到地表水、地下水、海水）已在征求意见阶段，<b>目前仍执行 2018 版</b>；发布后须重新验证方法。</div></div>
+        <div class="pit"><b>坑：</b>用塑料瓶采油样（油被器壁吸附）；四氯乙烯纯度不够未做验收；比色皿不干燥残留水分；硅酸镁未活化或用量不足，吸附不完全；萃取时剧烈振摇产生乳化不分层。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.9</span><h4>阴离子表面活性剂</h4><span class="std">GB/T 7494-1987</span></div>
+      <div class="bd">
+        <div class="row"><em>方法</em><div class="v">亚甲蓝分光光度法。样品与亚甲蓝溶液反应生成蓝色络合物，用三氯甲烷（氯仿）萃取，652 nm 测定。</div></div>
+        <div class="row"><em>量程</em><div class="v">取样 100 mL 分取时检出限约 <b>0.05 mg/L</b>，测定范围约 <b>0.05–5.0 mg/L</b>（以 LAS 计）。</div></div>
+        <div class="row"><em>干扰</em><div class="v">季铵盐类阳离子表面活性剂、酚类、有机硫酸盐/磺酸盐会干扰；必要时按标准做校正或净化。</div></div>
+        <div class="row"><em>操作要点</em><div class="v">萃取分层必须彻底，取有机相；萃取次数与洗涤按标准执行；比色皿用氯仿润洗。</div></div>
+        <div class="pit"><b>坑：</b>三氯甲烷易挥发且有毒，须在通风条件下操作并收集废液；分液漏斗活塞污染带入干扰；标准曲线与样品萃取次数不一致导致系统偏差。</div>
+      </div>
+    </div>
+
+    <div class="assay">
+      <div class="hd"><span class="no">4.10</span><h4>粪大肠菌群</h4><span class="std">HJ 347.2-2018 / HJ 1001-2018</span></div>
+      <div class="bd">
+        <div class="row"><em>方法一</em><div class="v">多管发酵法（HJ 347.2-2018，部分代替 HJ/T 347-2007）。初发酵、复发酵，按阳性管数查 MPN 表。</div></div>
+        <div class="row"><em>方法二</em><div class="v">酶底物法（HJ 1001-2018）。51 孔定量盘，44.5 ℃ 培养 24 h，荧光或显色判定，查 MPN 表报 MPN/100 mL。</div></div>
+        <div class="row"><em>单位</em><div class="v">结果以 <b>MPN/L</b> 或 MPN/100 mL 表示，必须写明方法与单位，不能写成"个/L"。</div></div>
+        <div class="row"><em>采样</em><div class="v">灭菌玻璃瓶、带塞、不润洗、不留气泡；有余氯的样品加硫代硫酸钠；4 ℃ 保存 6 h 内接种。</div></div>
+        <div class="pit"><b>坑：</b>瓶灭菌不彻底或开盖过久；样品超时还在室温放着；稀释梯度没做，高浓度样品全阳性无法定量；培养基灭菌后 pH 不对，假阴性。</div>
+      </div>
+    </div>
+
+    <div class="note plain"><b>方法选用的合法性：</b>优先用许可载明的方法。许可未写明时，用现行国家/行业标准方法；同一项目有多个方法时，选量程覆盖实际浓度、且在资质范围内的那个。<b>没有标准方法的，须按 HJ 168-2020 做方法验证/确认并留存记录</b>，不能凭仪器说明书直接出数。</div>
+  </div>
+</section>
+
+<!-- ============ 5 质控 ============ -->
+<section id="c5">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">05</div><h2>质量控制：自证数据可信的最小配置</h2></div>
+
+    <p>质控不是"多做几个样"，而是<strong>每一批数据都带一套可检验的证据</strong>。检查时对方不看你说得多规范，只看这批样品有没有空白、平行、加标、曲线和标准物质。</p>
+
+    <h3>5.1 每批样品的标准配置</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 5-1　一批样品（同方法、同批次）的最低质控要求</caption>
+        <thead><tr><th class="nowrap">质控项</th><th>数量</th><th>目的</th><th>不合格时怎么办</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><b>实验室空白</b></td><td>每批 ≥ 2 个</td><td>试剂、器皿、环境的本底</td><td>查试剂与纯水，重做本批</td></tr>
+          <tr><td class="nowrap"><b>现场空白</b></td><td>每批 ≥ 1 个</td><td>采样、运输、容器污染</td><td>追查容器与保存剂，本批数据存疑</td></tr>
+          <tr><td class="nowrap"><b>平行双样</b></td><td>≥ 10% 样品，且不少于 1 个</td><td>精密度</td><td>超差则单个样品重测</td></tr>
+          <tr><td class="nowrap"><b>加标回收</b></td><td>≥ 10% 样品</td><td>准确度、基体干扰</td><td>回收超范围须查干扰并重做</td></tr>
+          <tr><td class="nowrap"><b>校准曲线</b></td><td>≥ 5 个浓度点（含零浓度），每批或每 24 h 重绘</td><td>定量基准</td><td>相关系数不达标须重绘</td></tr>
+          <tr><td class="nowrap"><b>有证标准物质 / 质控样</b></td><td>每批 1 个（或每周至少 1 次）</td><td>溯源性、系统性偏差</td><td>超出允许范围须停机排查</td></tr>
+          <tr><td class="nowrap"><b>仪器校准核查</b></td><td>每次测定前后</td><td>pH、天平、分光光度计、滴定管</td><td>偏差超标须校准后重测</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.2 判定限值怎么定</h3>
+    <p>判定限值<strong>以所执行的该方法标准为准</strong>，方法标准未规定的按 HJ 91.1-2019 与 HJ 630-2011 执行。工程上通常按浓度段分级：结果在测定下限以上时，平行双样相对偏差控制在 10% 以内；接近检出限时放宽到 20% 左右；加标回收一般在 80%–120% 区间（低浓度或难测项目可放宽）。<strong>这些是行业通行量级，正式判定表必须逐项目按标准原文填写</strong>，不能一把尺子套所有项目。</p>
+
+    <h3>5.3 数据无效的八种情形</h3>
+    <ul class="check">
+      <li><span class="sq"></span><span>空白值超过方法规定（试剂或器皿污染）。</span></li>
+      <li><span class="sq"></span><span>平行双样相对偏差超出限值，且重测仍超。</span></li>
+      <li><span class="sq"></span><span>加标回收率超出允许范围，说明基体干扰未消除。</span></li>
+      <li><span class="sq"></span><span>校准曲线相关系数不达标，或截距过大未做校正。</span></li>
+      <li><span class="sq"></span><span>标准物质核查值超出允许误差，仪器或试剂已漂移。</span></li>
+      <li><span class="sq"></span><span>样品超出保存时限、保存剂漏加、标签信息缺失。</span></li>
+      <li><span class="sq"></span><span>样品瓶破损、封口失效、微生物样品受污染。</span></li>
+      <li><span class="sq"></span><span>工况记录缺失，无法证明样品代表当时的排放状态。</span></li>
+    </ul>
+
+    <h3>5.4 仪器与方法的周期性核查</h3>
+    <div class="cols2">
+      <div class="cell">
+        <h5>仪器</h5>
+        <p>强制检定目录内的（天平、pH 计、分光光度计、滴定管等）按规定送检，检定证书在有效期内。</p>
+        <p>非强检设备做<b>期间核查</b>：用有证标准物质或核查标准定期复核，留存记录。</p>
+        <p>每次使用前做功能性检查（零点、空白、重复性）。</p>
+      </div>
+      <div class="cell">
+        <h5>方法</h5>
+        <p>首次采用或标准换版时，按 HJ 168-2020 做方法验证：检出限、测定下限、精密度、准确度。</p>
+        <p>每年至少做一次方法确认（标准物质 + 加标）。</p>
+        <p>人员变动、设备更换、试剂更换品牌，都要重新确认。</p>
+      </div>
+    </div>
+
+    <div class="note"><b>委托第三方时：</b>受托机构须具备相应资质，委托项目与方法要在资质范围内。方案里写清受托机构、项目、频次与数据交接方式；数据到手不等于责任转移——<b>排污单位仍对数据真实性、准确性负责</b>。</div>
+  </div>
+</section>
+
+<!-- ============ 6 记录 ============ -->
+<section id="c6">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">06</div><h2>记录表单：六张表撑住一年</h2></div>
+
+    <p>下面六张表按实际流程顺序排列，可作为自建表单的骨架。所有记录<strong>保存不少于 5 年</strong>；纸质件按批次装订，电子件按月备份并留版本。修改一律"划改 + 签名 + 日期"，不得涂黑或覆盖。</p>
+
+    <h3>表 6-1　废水采样现场记录</h3>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>采样人　｜　采样日期　｜　天气　｜　页次</caption>
+        <thead><tr><th class="nowrap">样品编号</th><th>点位</th><th class="nowrap">采样时间<br>（起—止）</th><th>项目</th><th>容器/保存剂</th><th class="nowrap">水温<br>℃</th><th class="nowrap">流量<br>m³/h</th><th>外观</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <caption>工况与设施记录（必填，对应监测时段）</caption>
+        <thead><tr><th>产品产量 / 运行设备</th><th>污水处理设施运行状态</th><th>加药与关键参数</th><th>异常与检修</th></tr></thead>
+        <tbody>
+          <tr><td style="height:56px"></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>表 6-2　样品交接单</h3>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>交出方　｜　接收方　｜　交接时间　｜　冷藏箱温度</caption>
+        <thead><tr><th class="nowrap">样品编号</th><th>项目</th><th class="nowrap">体积<br>mL</th><th>保存剂已加</th><th>封口完好</th><th>标签完整</th><th>接收人签字</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>表 6-3　分光光度法原始记录（氨氮 / 总氮 / 总磷通用）</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>项目　｜　方法号　｜　仪器型号/编号　｜　比色皿光程　｜　测定波长　｜　测定日期</caption>
+        <thead><tr><th class="nowrap">曲线点</th><th>浓度 μg</th><th>吸光度 A</th><th>空白 A₀</th><th>校正 A</th><th>回归方程</th><th class="nowrap">r</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">0</td><td></td><td></td><td></td><td></td><td rowspan="6" style="vertical-align:middle"></td><td rowspan="6" style="vertical-align:middle"></td></tr>
+          <tr><td class="nowrap">1</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="nowrap">2</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="nowrap">3</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="nowrap">4</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="nowrap">5</td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>样品测定与质控</caption>
+        <thead><tr><th class="nowrap">样品编号</th><th>稀释倍数</th><th>吸光度</th><th class="nowrap">结果<br>mg/L</th><th>平行偏差 %</th><th>加标量</th><th>回收率 %</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>表 6-4　滴定法原始记录（COD）</h3>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>硫酸亚铁铵标定：c = ______ mol/L　标定日期______　滴定管编号______</caption>
+        <thead><tr><th class="nowrap">样品编号</th><th>取样体积 mL</th><th>稀释倍数</th><th>硫酸汞加入 mL</th><th>空白消耗 mL</th><th>样品消耗 mL</th><th class="nowrap">COD<br>mg/L</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>表 6-5　质控汇总表（按月）</h3>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>项目　｜　月份　｜　汇总人　｜　审核人</caption>
+        <thead><tr><th class="nowrap">项目</th><th class="nowrap">批次数</th><th class="nowrap">空白合格率</th><th class="nowrap">平行合格率</th><th class="nowrap">加标合格率</th><th class="nowrap">标准物质核查</th><th>不符合项与处置</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>表 6-6　环境管理台账（月度节选）</h3>
+    <div class="tablewrap">
+      <table class="form">
+        <caption>单位　｜　月份　｜　台账类型：废水排放与设施运行</caption>
+        <thead><tr><th class="nowrap">日期</th><th>生产负荷</th><th>设施运行</th><th>排放量 m³</th><th>监测结果摘要</th><th>异常情况与措施</th><th class="nowrap">记录人</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note plain"><b>电子化建议：</b>现场用平板直接填表，照片自动带时间水印；实验室记录用电子表格但锁定公式、留修改痕迹；每月导出一次 PDF 归档。<b>纸质与电子至少有一套能独立还原全过程</b>，别让"系统里有但导不出来"成为缺口。</div>
+  </div>
+</section>
+
+<!-- ============ 7 报告 ============ -->
+<section id="c7">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">07</div><h2>报告与公开：链条的出口</h2></div>
+
+    <h3>7.1 报告分三类，别混着用</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 7-1　三类报告的区别</caption>
+        <thead><tr><th class="nowrap">类型</th><th>用途</th><th>关键内容</th><th class="nowrap">周期</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><b>单次监测报告</b></td><td>单批次数据交付、内部留档、异常复测</td><td>点位、因子、方法、结果、限值、判定、质控摘要、采样工况</td><td>每批</td></tr>
+          <tr><td class="nowrap"><b>月度/季度汇总</b></td><td>内部管理、应对检查</td><td>完成率、超标情况、异常处置、质控合格率</td><td>月 / 季</td></tr>
+          <tr><td class="nowrap"><b>年度报告</b></td><td>依法公开、并入排污许可证执行报告</td><td>全年监测执行情况、数据统计、超标与整改、信息公开情况</td><td>年</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.2 单次报告必备七项</h3>
+    <ul class="check">
+      <li><span class="sq"></span><span><b>点位与样品信息</b>：编号、点位名称、采样时间、采样方式、样品状态。</span></li>
+      <li><span class="sq"></span><span><b>方法与仪器</b>：方法号与名称、仪器型号编号、检出限。</span></li>
+      <li><span class="sq"></span><span><b>采样工况</b>：生产负荷、设施运行状态——这一项现在必须有。</span></li>
+      <li><span class="sq"></span><span><b>结果与限值</b>：实测值、执行标准与限值、是否达标；低于检出限的按规定表述（如"&lt; 4 mg/L"）。</span></li>
+      <li><span class="sq"></span><span><b>质控摘要</b>：空白、平行、加标、标准物质结果，一句话说明本批数据有效。</span></li>
+      <li><span class="sq"></span><span><b>判定与建议</b>：达标/超标结论；超标须给出原因初判与处置建议。</span></li>
+      <li><span class="sq"></span><span><b>签署</b>：采样人、分析人、审核人、批准人，日期齐全。</span></li>
+    </ul>
+
+    <h3>7.3 公开怎么做</h3>
+    <p>按许可证规定的内容、频次和时间，在<strong>全国排污许可证管理信息平台</strong>公开污染物排放信息：排放种类、浓度、排放量，污染防治设施建设运行情况，执行报告，以及自行监测数据。水污染物排入市政排水管网的，还要公开接入位置与排放方式。</p>
+    <p>公开不是"贴个结果"，要点是<strong>可追溯</strong>：公开的数据要能与原始记录、报告对应上；改了要留痕；漏报、迟报、报错都属"未按规定公开"。</p>
+
+    <h3>7.4 异常与超标处置：六步走</h3>
+    <div class="step"><div class="idx">01</div><div class="body"><b>发现即停。</b>超标结果先自查：样品是否超时、稀释是否错误、质控是否合格。排除实验室原因前不下结论，但也不压着不报。</div></div>
+    <div class="step"><div class="idx">02</div><div class="body"><b>立即复测。</b>按同一方法重新采样复测，留第二份证据。</div></div>
+    <div class="step"><div class="idx">03</div><div class="body"><b>立即处置。</b>查明来源，采取限产、停产、调整工艺或加强处理等措施，消除或减轻危害后果。</div></div>
+    <div class="step"><div class="idx">04</div><div class="body"><b>如实记台账。</b>时间、点位、数值、原因、措施、恢复情况，逐项写清。</div></div>
+    <div class="step"><div class="idx">05</div><div class="body"><b>报告主管部门。</b>向属地生态环境部门报告并说明原因；自动监测数据异常的，还要检查修复设备。</div></div>
+    <div class="step"><div class="idx">06</div><div class="body"><b>计入排放量。</b>超标期间的排放计入污染物排放量，并在执行报告中如实反映。</div></div>
+
+    <div class="note"><b>报告最常被挑的三个毛病：</b>① 结论只写"达标"，不写执行的是哪个标准哪一条限值；② 质控栏空着或只写"合格"，没有具体数据；③ 超标批次在报告里消失，台账里也查不到——这已经从"记录不全"变成"隐瞒"。</div>
+  </div>
+</section>
+
+<!-- ============ 8 罚则自查 ============ -->
+<section id="c8">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">08</div><h2>罚则对照与自查清单</h2></div>
+
+    <h3>8.1 行为—条款—后果</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>表 8-1　自行监测相关违法情形与处罚（现行）</caption>
+        <thead><tr><th>违法行为</th><th class="nowrap">依据</th><th>处罚</th></tr></thead>
+        <tbody>
+          <tr><td>未按许可证规定制定自行监测方案并开展自行监测</td><td class="nowrap">条例 §36(5)</td><td>责令改正，<b>2 万–20 万</b>；拒不改正责令停产整治</td></tr>
+          <tr><td>未按许可证规定保存原始监测记录</td><td class="nowrap">条例 §36(6)</td><td>同上</td></tr>
+          <tr><td>未按规定公开或不如实公开排放信息</td><td class="nowrap">条例 §36(7)</td><td>同上</td></tr>
+          <tr><td>发现自动监测数据异常或超标而不报告</td><td class="nowrap">条例 §36(8)</td><td>同上</td></tr>
+          <tr><td>未建立台账制度 / 未按规定记录 / 未如实记录 / 未提交执行报告</td><td class="nowrap">条例 §37</td><td><b>每次 5 千–2 万</b></td></tr>
+          <tr><td>不遵守监测规范或标准导致数据失真等（自行监测环节）</td><td class="nowrap">监测条例 §42</td><td>责令改正，<b>2 万–20 万</b>；拒不改正责令停产停业</td></tr>
+          <tr><td>未取得排污许可证排放污染物</td><td class="nowrap">法典 §1102</td><td><b>20 万–100 万</b>，可责令限产停产；情节严重责令停业关闭</td></tr>
+          <tr><td>监测数据弄虚作假（未监测即出报告、改数据、漏检、换样、干扰采样、改设备参数等）</td><td class="nowrap">监测条例 §25</td><td>按监测条例与法典相应条款从重处理，含对责任人的处罚</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 自查清单（三十条）</h3>
+
+    <h4>一、方案与许可（7 条）</h4>
+    <ul class="check">
+      <li><span class="sq"></span><span>方案文本齐全，八要素逐项对应，有编制与批准签署。</span></li>
+      <li><span class="sq"></span><span>点位编号与平面图、许可证、现场标识牌三者一致。</span></li>
+      <li><span class="sq"></span><span>因子清单与许可载明因子逐一对齐，无遗漏特征因子。</span></li>
+      <li><span class="sq"></span><span>频次、采样方式（瞬时样个数 / 混合样）与许可一致。</span></li>
+      <li><span class="sq"></span><span>执行标准取严：国标、地方标准、许可载明值中取最严。</span></li>
+      <li><span class="sq"></span><span>采用自动监测的，设备信息、联网与验收情况已写入方案。</span></li>
+      <li><span class="sq"></span><span>发生标准变更、工艺变更、点位变更时，方案已修订并留痕。</span></li>
+    </ul>
+
+    <h4>二、点位与设施（6 条）</h4>
+    <ul class="check">
+      <li><span class="sq"></span><span>采样口位置便于操作、混合均匀，具备安全作业条件。</span></li>
+      <li><span class="sq"></span><span>新建或改造排放口按 HJ 1405-2024 预留监测孔与平台条件。</span></li>
+      <li><span class="sq"></span><span>排放口有规范标识牌，二维码信息可扫、与实际一致。</span></li>
+      <li><span class="sq"></span><span>主要点位视频监控已安装，覆盖采样动作与设备状态，并联网。</span></li>
+      <li><span class="sq"></span><span>视频存储期限满足规范，能回溯对应监测时段。</span></li>
+      <li><span class="sq"></span><span>废水排放量大于 100 t/d 的，已装自动测流并开展流量监测。</span></li>
+    </ul>
+
+    <h4>三、采样与实验（9 条）</h4>
+    <ul class="check">
+      <li><span class="sq"></span><span>采样容器材质、洗涤方式按项目区分（油类用玻璃、微生物用灭菌瓶）。</span></li>
+      <li><span class="sq"></span><span>保存剂种类与用量正确，酸化后现场确认 pH 到位。</span></li>
+      <li><span class="sq"></span><span>样品在保存时限内完成分析，超时样品有处置记录。</span></li>
+      <li><span class="sq"></span><span>样品交接单完整，双方签字、时间清楚。</span></li>
+      <li><span class="sq"></span><span>现场空白与现场平行按批配置。</span></li>
+      <li><span class="sq"></span><span>使用的方法在许可或标准清单内，量程覆盖实测浓度。</span></li>
+      <li><span class="sq"></span><span>仪器在检定/校准有效期内，使用前做过核查。</span></li>
+      <li><span class="sq"></span><span>校准曲线每批重绘，相关系数与截距符合方法要求。</span></li>
+      <li><span class="sq"></span><span>原始记录无涂改痕迹，划改处有签名与日期。</span></li>
+    </ul>
+
+    <h4>四、记录、报告与公开（8 条）</h4>
+    <ul class="check">
+      <li><span class="sq"></span><span>每批次同时留存工况记录（产量、设施运行、异常）。</span></li>
+      <li><span class="sq"></span><span>台账按月记录，含排放量、监测结果、异常与措施。</span></li>
+      <li><span class="sq"></span><span>原始记录、报告、质控记录保存不少于 5 年，可检索。</span></li>
+      <li><span class="sq"></span><span>执行报告按许可周期提交，内容与台账一致。</span></li>
+      <li><span class="sq"></span><span>信息公开在平台按时更新，数据与报告对应。</span></li>
+      <li><span class="sq"></span><span>超标与异常有处置记录、有复测、有报告回执。</span></li>
+      <li><span class="sq"></span><span>委托第三方时，受托方资质、委托范围、数据交接有据可查。</span></li>
+      <li><span class="sq"></span><span>年度内审覆盖自行监测环节，不符合项有整改与验证。</span></li>
+    </ul>
+
+    <div class="note plain"><b>用这张表的方法：</b>不要一次全打勾。按"方案—点位—采样实验—记录报告"四组，每组挑一个月份的数据倒查：拿一个真实样品编号，从现场记录一路查到公开数据，能把链条走通，这一组就算过关。走不通的地方，就是下一次检查的风险点。</div>
+  </div>
+</section>
+
+<!-- 附录 -->
+<section id="appendix">
+  <div class="wrap">
+    <div class="chapter-head"><div class="num">附</div><h2>标准与条款索引</h2></div>
+    <h3>法规</h3>
+    <p>《中华人民共和国生态环境法典》（2026-08-15 施行）；《生态环境监测条例》（2026-01-01 施行）；《排污许可管理条例》（国务院令 736 号）；《排污许可管理办法》（部令 32 号，2026-09-20 修正）。</p>
+    <h3>技术标准</h3>
+    <p>HJ 819-2017 总则；HJ 91.1-2019 污水监测技术规范；HJ 493-2009 样品保存与管理；HJ 630-2011 质量管理技术导则；HJ 168-2020 方法验证；HJ 1405-2024 排放口监测点位设置（2027-01-01 实施）；HJ 1480-2026 视频监控建设与联网（2026-10-01 实施）；HJ 1297 排放口二维码标识。</p>
+    <h3>分析方法</h3>
+    <p>HJ 1147-2020（pH）；GB/T 11901-1989（悬浮物）；HJ 828-2017（COD）；HJ 505-2009（BOD₅）；HJ 535-2009（氨氮）；HJ 636-2012（总氮）；GB 11893-1989（总磷）；HJ 637-2018（石油类与动植物油）；GB/T 7494-1987（阴离子表面活性剂）；HJ 347.2-2018 与 HJ 1001-2018（粪大肠菌群）。</p>
+    <div class="note"><b>版本说明：</b>本资料按 2026 年 11 月可查的现行版本编制。标准更新较快，投用前请在国家生态环境标准平台复核一次编号与实施日期；地方另有更严要求的，以地方为准。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>基础水质自行监测 · 采样到报告全套作业资料</div>
+    <div>2026 年 11 月版 · 依现行法规标准编制</div>
+  </div>
+</footer>
+
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+@media print{.env-contact-card{margin-top:16px;padding:9px 0 0;background:none;border-top:1px solid #999;font-size:10px}.env-contact-card a{color:#000;border:0}}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

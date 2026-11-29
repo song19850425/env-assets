@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环境检测机构扩项评审陪跑阶段文档资料包</title>
+<meta name="description" content="环境检测机构资质扩项与评审陪跑业务的阶段文档资料包：预检、整改陪跑、复评订阅三阶段各含资料索取清单、输出模板清单与待核依据清单，附 16 份可填写打印模板、24 组评审现场预演问答、30/60/90 天落地节奏，以及与预检工具规则严重级的对应关系。">
+<style>
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0;background:#f5f6f8;color:#1d2129;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+header.top{background:#12333f;color:#eaf3f5;padding:26px 0 22px;border-bottom:4px solid #1f7a6d}
+header.top .wrap{padding-bottom:0}
+h1{font-size:25px;margin:0 0 8px;letter-spacing:.5px;font-weight:700}
+.sub{font-size:13px;color:#a9c6c9;margin:0 0 14px}
+.metaline{font-size:12px;color:#8fb0b4;border-top:1px solid #1e4b58;padding-top:10px}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d9dee2;box-shadow:0 2px 6px rgba(18,51,63,.06)}
+.nav .wrap{display:flex;gap:8px;align-items:center;padding:8px 20px;flex-wrap:wrap}
+.nav a{font-size:12.5px;color:#12333f;text-decoration:none;padding:4px 9px;border:1px solid #d5dee1;border-radius:3px;background:#fbfcfc}
+.nav a:hover{background:#1f7a6d;color:#fff;border-color:#1f7a6d}
+.filterbar{margin:18px 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;padding:12px 14px;border:1px solid #dde3e6;border-radius:4px}
+.filterbar label{font-size:13px;color:#3c4a52}
+.filterbar input{flex:1;min-width:220px;padding:7px 10px;font-size:13.5px;border:1px solid #c6d0d4;border-radius:3px;font-family:inherit}
+.filterbar button{padding:7px 14px;font-size:13px;border:1px solid #c6d0d4;background:#f2f5f6;border-radius:3px;cursor:pointer;font-family:inherit}
+.filterbar button:hover{background:#e4ebed}
+.hint{font-size:12px;color:#7c8b92}
+section{background:#fff;border:1px solid #e2e7ea;border-radius:4px;padding:22px 24px;margin:18px 0}
+h2{font-size:19px;margin:0 0 4px;color:#12333f;border-left:5px solid #1f7a6d;padding-left:10px}
+h3{font-size:15.5px;margin:22px 0 8px;color:#14505f;border-bottom:1px dashed #d8e0e3;padding-bottom:5px}
+h4{font-size:14px;margin:14px 0 6px;color:#2a4a55}
+p{margin:8px 0}
+.note{font-size:12.5px;color:#6b7a82;background:#f4f7f8;border-left:3px solid #b9c8cd;padding:8px 12px;margin:10px 0}
+.warn{font-size:12.5px;color:#7a4a12;background:#fdf6ec;border-left:3px solid #d99b3f;padding:10px 12px;margin:12px 0}
+.warn b{color:#5d3708}
+table.grid{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:12.5px;line-height:1.6}
+table.grid th{background:#eef3f4;color:#12333f;text-align:left;font-weight:600;padding:7px 8px;border:1px solid #d3dcdf;vertical-align:top}
+table.grid td{padding:6px 8px;border:1px solid #dde3e6;vertical-align:top;word-break:break-word}
+table.grid tbody tr:nth-child(even){background:#fafcfc}
+.kv{display:grid;grid-template-columns:170px 1fr;border:1px solid #dde3e6;font-size:13px;margin:8px 0 14px}
+.kv div{padding:7px 10px;border-bottom:1px solid #eef1f3}
+.kv .k{background:#f4f7f8;font-weight:600;color:#2a4a55}
+.card{border:1px solid #dde3e6;border-radius:4px;margin:14px 0;background:#fff}
+.card>.hd{background:#f2f7f7;padding:10px 14px;border-bottom:1px solid #dde3e6;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card>.hd .t{font-size:14.5px;color:#12333f;font-weight:600}
+.card>.hd .t .id{font-family:"Consolas",monospace;background:#1f7a6d;color:#fff;padding:1px 6px;border-radius:3px;font-size:12.5px;margin-right:8px}
+.card>.bd{padding:12px 14px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:9px;background:#e7eef0;color:#3c4a52;margin-right:5px;white-space:nowrap}
+.tag.b{background:#f7dcdc;color:#8c1f1f}
+.tag.s{background:#fbe8cf;color:#8a5110}
+.tag.g{background:#e2edda;color:#3f6b25}
+.tag.i{background:#e4e8f2;color:#3b4a75}
+.sev b{color:#8c1f1f}
+.tplmeta{font-size:12.5px;color:#4a5b63;margin:0 0 10px}
+.tplmeta div{margin:3px 0}
+.btnrow{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:5px 12px;font-size:12.5px;border:1px solid #1f7a6d;background:#1f7a6d;color:#fff;border-radius:3px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#1f7a6d}
+.btn:hover{opacity:.88}
+.tplbody{background:#fcfdfd}
+.hidden{display:none !important}
+.empty{font-size:13px;color:#8c9aa1;padding:14px 0}
+.qa{border:1px solid #dde3e6;border-radius:4px;margin:12px 0;overflow:hidden}
+.qa .qh{background:#eef4f4;padding:7px 12px;font-size:13px;font-weight:600;color:#14505f;border-bottom:1px solid #dde3e6;display:flex;gap:8px;align-items:center}
+.qa .qh .dir{font-size:11.5px;background:#1f7a6d;color:#fff;padding:1px 7px;border-radius:9px;font-weight:400}
+.qa .qh .no{font-family:"Consolas",monospace;color:#7c8b92;font-weight:400;font-size:12px}
+.qa table{border-collapse:collapse;width:100%;font-size:12.5px}
+.qa td{padding:7px 10px;border-top:1px solid #eef1f3;vertical-align:top;line-height:1.65}
+.qa td:first-child{width:34%;color:#12333f;font-weight:500}
+.qa td:nth-child(2){width:33%}
+.qa td:nth-child(3){width:33%;color:#3f5560}
+.qa .ev{background:#fafcfc}
+.toc{columns:2;column-gap:26px;font-size:13px}
+.toc a{display:block;color:#14505f;text-decoration:none;padding:3px 0;break-inside:avoid}
+.toc a:hover{text-decoration:underline}
+footer.bot{margin-top:26px;font-size:12px;color:#7c8b92;text-align:center;padding:16px}
+.legend{font-size:12.5px;color:#4a5b63;margin:8px 0 0}
+.legend span{margin-right:14px}
+footer .copy{font-size:12px;color:#8896a0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ header.top{background:#fff;color:#12333f;border-bottom:2px solid #12333f;padding:0 0 8px}
+ header.top .sub,header.top .metaline{color:#5b6b73}
+ .nav,.filterbar,.btnrow,.no-print{display:none !important}
+ .wrap{max-width:none;padding:0}
+ section{border:none;border-radius:0;padding:0;margin:14px 0;break-inside:auto}
+ h2{break-after:avoid;page-break-after:avoid}
+ h3,h4{break-after:avoid;page-break-after:avoid}
+ table.grid{break-inside:auto;font-size:10px}
+ table.grid thead{display:table-header-group}
+ table.grid tr{break-inside:avoid;page-break-inside:avoid}
+ .card{break-inside:avoid;page-break-inside:avoid;border-color:#999}
+ .qa{break-inside:avoid;page-break-inside:avoid}
+ .kv div{break-inside:avoid}
+ a{color:#000;text-decoration:none}
+ .print-only{display:block}
+}
+@media screen{.print-only{display:none}}
+
+</style></head><body>
+<header class="top"><div class="wrap">
+<h1>环境检测机构扩项评审陪跑阶段文档资料包</h1>
+<p class="sub">预检 · 整改陪跑 · 复评订阅 ｜ 资料索取清单 / 可填写模板库 / 现场预演问答 / 30-60-90 天节奏 ｜ 与预检工具规则严重级一一对应</p>
+<div class="metaline">编制日期：2026-11-07　｜　版本：v1.0　｜　离线单文件，双击即可打开，不联网、无外部字体与外链　｜　示例机构为虚构数据，任何结论以官方原文核对为准</div>
+</div></header>
+<div class="nav"><div class="wrap">
+<a href="#s0">目录</a>
+<a href="#s1">阶段总览</a>
+<a href="#s2">三阶段清单</a>
+<a href="#s3">模板库</a>
+<a href="#s4">现场预演问答</a>
+<a href="#s5">30/60/90 节奏</a>
+<a href="#s6">与工具衔接</a>
+<a href="#s7">附录</a>
+</div></div>
+<div class="wrap">
+<div class="filterbar"><label for="kw">关键词过滤</label><input id="kw" type="search" placeholder="输入关键词过滤模板与清单，例如：样品、阻断、能力表、备份、设备"><button id="clear">清空</button><span class="hint" id="cnt"></span></div>
+<section id="s0"><h2>目录与使用说明</h2><div class="toc">
+<a href="#s1">1. 阶段总览表：三个阶段的触发条件、周期、交付物、投入、判据、报价假设与卡点</a>
+<a href="#s1a">2. 阶段一 预检：索取清单 / 输出模板清单 / 待索取官方依据</a>
+<a href="#s1b">3. 阶段二 整改陪跑：索取清单 / 输出模板清单 / 待索取官方依据</a>
+<a href="#s1c">4. 阶段三 复评订阅：索取清单 / 输出模板清单 / 待索取官方依据</a>
+<a href="#s2">5. 模板库：16 份可填写打印模板（T01–T16）</a>
+<a href="#s3">6. 评审现场预演问答脚本：24 组，按六个方向编排</a>
+<a href="#s4">7. 30/60/90 天落地节奏</a>
+<a href="#s5">8. 与预检工具的衔接：模板与规则严重级对应、差距报告转任务书、增补规则的方法</a>
+<a href="#s6">9. 附录 A：对外报价与合同要点清单</a>
+<a href="#s7">10. 附录 B：风险红线</a>
+<a href="#s7b">11. 附录 C：待取得依据与占位清单</a>
+</div>
+<div class="warn"><b>使用与标注纪律（三条硬约束）</b><br>一、凡已取得官方原文的条款（《检验检测机构资质认定评审补充要求（2025年）》第十四条至十六条、第十七条至二十三条，来源生态环境部官网公开 PDF），标注「原文已核」；CNAS-CL01 2023 第 7.11 条、评审案例集锦四类不符合场景、监测机构通用基线一律标注「依据公开转述整理，待原文校对」；评审指导书附件 2 全文、RB/T 264-2026 条款正文、报告赋码编码规则、各地监管平台上传协议未取得原文，只写占位说明，不得编造条款号或条文内容。<br>二、本资料包内出现的「中原环境检测（示例·虚构数据）」为演示机构，人员、设备、证书编号、检测数值全部虚构；对外提供时不得删去示例行的虚构标注。<br>三、报价区间（预检 3–8 万、整改陪跑 8–20 万、复评订阅 3–6 万/年）为内部定价假设，未经市场验证，只作条款清单使用，对外一律以书面报价单为准。</div>
+</section>
+<section id="s1"><h2>1. 阶段总览表</h2>
+<p class="note">三个阶段可独立售卖，也可顺序承接。报价一栏为内部假设区间，未做市场验证。</p>
+<div class="card" data-filter><div class="hd"><span class="t">阶段一 预检（扩项差距诊断）</span><span><span class="tag">3–8 万（假设区间，未做市场验证）</span></span></div><div class="bd">
+<div class="kv">
+<div class="k">触发条件</div><div>客户已有扩项/新增类别意向，或收到评审机构整改通知前 30 个工作日；书面确认启动单后进入。</div>
+<div class="k">周期</div><div>2–3 周（含资料接收、能力表核查、现场/线上走查、差距报告交付）。不含整改实施时间。</div>
+<div class="k">交付物</div><div>客户资料交接清单、能力表核查表、差距报告（按严重级分组）、预检结论与报价建议书。</div>
+<div class="k">我方投入</div><div>顾问 1 人主责 8–12 人日；含 1 次现场走查 1–2 人日；报告编写 3–4 人日。</div>
+<div class="k">客户投入</div><div>1 名技术负责人对接；提供人员、设备、能力表、记录样本与场所条件；安排 1 次现场走访。</div>
+<div class="k">交付判据</div><div>差距报告中每一条均有：依据条款号、严重级、证据要求、责任角色、建议期限；客户书面确认接收并回复差距清单。</div>
+<div class="k">报价区间假设</div><div>3–8 万（按参检类别数与现场工作量分档，非正式报价；最终以书面报价单为准）。</div>
+<div class="k">常见卡点</div><div>能力表与附录 2 基础项目缺口未提前自查；租借设备未落实；记录样本拿不出来；客户不接受“待原文校对”类结论只接受“符合”。</div>
+</div>
+<h4>A. 向客户索取的资料清单（阶段一）</h4>
+<p class="hint">每条写明索取格式要求，以及客户拿不出时如何降级处理——降级不等于放行，缺口必须记入差距报告。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>机构资质类</td><td>营业执照、资质认定证书及附表、检验检测能力申请表（申报表）</td><td>加盖公章的扫描件 PDF；申报表提供可编辑 xls/xlsx 原件而非图片</td><td>改用客户书面自述 + 现场核验原件，记为「待核验」，在差距报告标注为证据缺失而非视为合格</td><td>阻断 / 严重（ENV-2025-023-01 阻断）</td></tr><tr><td>2</td><td>机构资质类</td><td>申请类别与参数清单（拟申请/现有）</td><td>按「类别-参数-方法-限制范围」四列的表格，另附方法标准编号</td><td>由顾问依客户口述现场代填，标注「客户自述·待书面确认」，并在报告中列入证据待补</td><td>阻断（ENV-2025-023-01）</td></tr><tr><td>3</td><td>人员类</td><td>人员名册、岗位、职称、从业年限、上岗证/职业资格证明</td><td>名册含姓名/岗位/职称/年限四列，各证扫描件单独成文件</td><td>仅核验现场在岗人员与证书照片，姓名与年限标「待核」，人员配置类结论不出具</td><td>严重（ENV-BAS-11、ENV-BAS-12）</td></tr><tr><td>4</td><td>人员类</td><td>授权签字人授权范围与签字样式</td><td>书面授权文件，写明授权覆盖的方法编号与参数</td><td>以「授权范围不清」记录，报告中人员与报告签署类条目直接判为不符合</td><td>严重（ENV-CASE-02）</td></tr><tr><td>5</td><td>设备类</td><td>设备台账（名称/型号/编号/检定或校准证书号/有效期）</td><td>Excel 台账 + 每台设备对应证书扫描件，编号与台账一一对应</td><td>现场清点设备与证书原件并当场拍照，标注「现场核验·未取得证书扫描件」</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>6</td><td>设备类</td><td>方法标准与仪器方法对应关系（设备覆盖哪些参数）</td><td>以能力表参数为行、设备编号为列的覆盖矩阵</td><td>由顾问现场比对，设备与能力表不符项直接判不符合</td><td>严重（ENV-CASE-03）</td></tr><tr><td>7</td><td>方法与能力表类</td><td>现行方法标准清单及其版本年号</td><td>标准编号全称+年号，注明是否为现行有效</td><td>只做「格式与要素完整」检查，输出「现行有效性待外部核验」，不宣称现行有效</td><td>提示（ENV-EXT-01）</td></tr><tr><td>8</td><td>方法与能力表类</td><td>方法验证/确认记录（首次使用前）</td><td>验证报告或记录表，含验证项目、判定标准、原始记录附件</td><td>无记录即判不符合，不接受「计划补做」作为满足条件</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>9</td><td>记录与原始记录类</td><td>近 12 个月原始记录样本（采样、实验室分析、质控）</td><td>按记录类型各 2 份，含纸质件扫描与电子件导出</td><td>无样本时该条追溯类结论不出具，报告统一标注「样本缺失，不做符合性判断」</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>10</td><td>记录与原始记录类</td><td>样品流转与接收记录</td><td>流转单/系统流转记录各 2 份，含交接时间与温度记录</td><td>以现场实物与台账反查，无记录不视为可追溯</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>11</td><td>记录与原始记录类</td><td>报告样本（三级审核与批准痕迹）</td><td>含报告原件、审核记录、原始记录三件套</td><td>仅审核痕迹缺失一项即列为不符合项</td><td>严重（ENV-BAS-09）</td></tr><tr><td>12</td><td>环境与场所类</td><td>实验室功能分区、温湿度与洁净度监控记录</td><td>分区图 + 近 12 个月监控记录</td><td>现场查看监控装置与近 3 个月记录，历史部分标注缺失区间</td><td>一般（ENV-BAS-07）</td></tr><tr><td>13</td><td>已发生的不符合与整改类</td><td>以往评审/监督不符合项及整改闭环证据</td><td>不符合项清单+闭环证据扫描件，按项成对</td><td>无历史不符合清单则按首次评审口径准备，同时提示客户准备整改闭环说明</td><td>提示（工具限制说明）</td></tr><tr><td>14</td><td>已发生的不符合与整改类</td><td>投诉与处理记录、能力验证/比对结果</td><td>各 1 份，含处理结论与评价</td><td>无记录时不出具能力验证覆盖结论，标注「需外部核验」</td><td>一般（ENV-BAS-14）</td></tr><tr><td>15</td><td>已发生的不符合与整改类</td><td>能力验证结果与内审/管理评审记录</td><td>含结论、覆盖参数、不符合项闭环</td><td>缺项列入差距报告严重级条目，并写入整改任务书首月必办项</td><td>严重（ENV-BAS-09）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段一）</h4>
+<p class="hint">模板正文见「模板库」章节，编号 T01–T16 与该章节一一对应。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T01</td><td>客户资料交接清单</td><td>锁定阶段一索取的 15 类资料、交接方式与签收状态，是后续所有结论的证据起点</td><td>启动会后 2 个工作日内发出，资料进场时逐项签收</td><td>提示（ENV-INFO-01）</td></tr><tr><td>T02</td><td>扩项能力表核查表</td><td>逐行核对类别-参数-方法-设备-人员-附录 2 基础项目覆盖情况</td><td>现场走查后 3 个工作日内出初稿</td><td>阻断（ENV-2025-023-01）</td></tr><tr><td>T03</td><td>人员持证与授权矩阵</td><td>把人员台账、方法授权、授权签字人范围连成一张可抽查的矩阵</td><td>与 T02 同批交付</td><td>严重（ENV-BAS-01、ENV-BAS-02、ENV-CASE-02）</td></tr><tr><td>T04</td><td>设备台账与证书有效期台账</td><td>把设备、证书号、有效期、覆盖参数、期间核查状态并到一行</td><td>与 T02 同批交付</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>T12</td><td>差距报告模板</td><td>阶段一主交付物，按严重级分组、逐条给依据与证据要求</td><td>阶段一结束前 2 个工作日</td><td>全严重级汇总</td></tr><tr><td>T11</td><td>评审现场预演问答卡</td><td>提前把高概率抽查路径排成问答，供客户内部演练</td><td>差距报告交付后 1 周内</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段一）</h4>
+<p class="hint">本清单决定哪些结论只能写成「待核验」，不能写成「符合」。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E01</td><td>《检验检测机构资质认定评审指导书》附件 2 全文</td><td>确认扩项基本要求与现场评审范围</td><td>更新 ENV-2025-023-01 的判定口径与 T02 基础项目列</td></tr><tr><td>E02</td><td>RB/T 264-2026 条款正文</td><td>确认适用范围与条款要求</td><td>更新对应严重级条目与 T04/T05 引用字段</td></tr><tr><td>E03</td><td>CNAS-CL01:2023 第 7.11 条原文</td><td>校对工具中 5 条 CNAS 规则（当前标注「依据公开转述整理，待原文校对」）</td><td>ENV-CNAS-711-01 至 ENV-CNAS-711-05 的依据与判定逻辑</td></tr><tr><td>E04</td><td>评审案例集锦四类不符合场景原文</td><td>校对 ENV-CASE-01 至 ENV-CASE-04 的场景描述与严重级</td><td>ENV-CASE-01～04 与 T11 问答卡对应条目</td></tr><tr><td>E05</td><td>监测机构通用基线各条出处</td><td>校对 ENV-BAS-01～14 的依据等级（当前均为「依据公开转述整理，待原文校对」）</td><td>ENV-BAS-01～14 的 basis.source_title 与 evidence_level</td></tr><tr><td>E06</td><td>人员数量≥20、中级及以上≥25%、技术负责人 8 年、授权签字人 6 年口径的条款号</td><td>替换 T03 中「条款号待核」占位</td><td>ENV-BAS-11、ENV-BAS-12 的 clause_no</td></tr><tr><td>E07</td><td>报告赋码编码规则与各地监管平台上传协议</td><td>确定报告出具与上传环节的附加要求</td><td>ENV-EXT-03 与 T12「待外部核验」条目</td></tr><tr><td>E08</td><td>标准现行有效性核验渠道（各参检方法标准）</td><td>把「格式正确」升级为「现行有效」</td><td>ENV-EXT-01 与 T04 有效期列的判据说明</td></tr></tbody></table>
+</div></div>
+<div class="card" data-filter><div class="hd"><span class="t">阶段二 整改陪跑（条款级整改落地）</span><span><span class="tag">8–20 万（假设区间，未做市场验证）</span></span></div><div class="bd">
+<div class="kv">
+<div class="k">触发条件</div><div>阶段一差距报告经客户确认后签署整改服务合同；或客户自行完成预检后转入陪跑。</div>
+<div class="k">周期</div><div>4–10 周，视阻断项数量与客户内部资源；整改期限建议按评审整改 30 个工作日倒排。</div>
+<div class="k">交付物</div><div>三件套：条款级整改任务书、证据模板包（含 16 份可填写模板）、评审现场预演。</div>
+<div class="k">我方投入</div><div>顾问 1–2 人全程，合计 25–60 人日；含每周例会、证据复核、现场预演 1–2 轮。</div>
+<div class="k">客户投入</div><div>每条阻断/严重项指定 1 名责任人并给权限；至少 1 名中层以上人员参与方法验证签字；每周例会出席。</div>
+<div class="k">交付判据</div><div>任务书中全部阻断与严重项状态为「已完成并核验」，证据齐备率 100%，预演问答 24 组全部通过。</div>
+<div class="k">报价区间假设</div><div>8–20 万（按差距项数量与是否含现场预演分档，非正式报价；最终以书面报价单为准）。</div>
+<div class="k">常见卡点</div><div>客户责任人不落实；方法验证用现成模板套数；记录补记与倒填；整改与日常运营两张皮，复评时又回到原点。</div>
+</div>
+<h4>A. 向客户索取的资料清单（阶段二）</h4>
+<p class="hint">阶段二索取的已经不是「制度文件」，而是「正在产生的过程证据」。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>记录与原始记录类</td><td>整改后的原始记录（新填、非补填）</td><td>连续 3 批次新记录，含编号连续性检查</td><td>无新记录则该项整改不予核验，状态保持「进行中」</td><td>阻断（ENV-CASE-01、ENV-CASE-04）</td></tr><tr><td>2</td><td>记录与原始记录类</td><td>样品流转与接收记录、留样与销毁记录</td><td>含时间戳、交接双签、留样期限</td><td>无流转记录则样品可追溯性不予核验</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>3</td><td>方法与能力表类</td><td>方法验证原始数据与计算过程</td><td>含标曲、检出限、精密度、回收率原始数据文件</td><td>只提供结论不接受，判定为「验证不充分」</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>4</td><td>人员类</td><td>培训记录、上岗考核记录、授权签字人授权文件</td><td>按人归档，含考核人与日期</td><td>无法定岗或未授权的人员从能力表撤下，缩范围保合规</td><td>严重（ENV-CASE-02）</td></tr><tr><td>5</td><td>设备类</td><td>在检定/校准有效期内的证书、期间核查记录</td><td>证书原件扫描+核查记录</td><td>过期设备对应参数从能力表撤下，不得带病申报</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>6</td><td>环境与场所类</td><td>功能分区调整记录、温湿度与洁净度监控连续记录</td><td>调整前后平面图 + 连续 3 个月记录</td><td>调整未落地的，场所类结论不出具</td><td>一般（ENV-BAS-07）</td></tr><tr><td>7</td><td>已发生的不符合与整改类</td><td>周例会纪要与整改例会纪要</td><td>按周归档，含客户责任人签署</td><td>连续两周无纪要视为陪跑中断节点，触发进度预警</td><td>严重（ENV-BAS-09）</td></tr><tr><td>8</td><td>已发生的不符合与整改类</td><td>内审与管理评审记录（含不符合项闭环）</td><td>含输入输出与结论，不得事后补做</td><td>缺项按严重级列入任务书并延长整改期</td><td>严重（ENV-BAS-09）</td></tr><tr><td>9</td><td>已发生的不符合与整改类</td><td>能力验证/比对结果及评价</td><td>含覆盖参数与评价结论</td><td>无结果时不出具覆盖结论，标注需外部核验</td><td>一般（ENV-BAS-14）</td></tr><tr><td>10</td><td>机构资质类</td><td>申报表最新版本与拟申请范围变更说明</td><td>版本化文件，含变更说明与日期</td><td>范围变更须先冻结能力表再改，避免前后不一致</td><td>阻断（ENV-2025-023-01）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段二）</h4>
+<p class="hint">三件套的实体就是这批模板的组装。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T13</td><td>整改任务书模板</td><td>把差距报告逐条转成有责任人、期限、状态、验收证据的任务书</td><td>整改启动会当天下发</td><td>全严重级汇总</td></tr><tr><td>T05</td><td>方法确认与验证记录表</td><td>支撑方法验证/确认签字，避免套模板</td><td>整改启动会后 2 周内收齐</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>T06</td><td>样品流转与保存记录</td><td>支撑样品接收、交接、保存条件与追溯</td><td>整改启动会后 2 周内收齐</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>T07</td><td>原始记录模板（完整追溯字段与签名栏）</td><td>统一现场与分析原始记录的字段、留痕与签名方式</td><td>整改启动会后 1 周内发布</td><td>阻断（ENV-CASE-01、ENV-CASE-04）</td></tr><tr><td>T08</td><td>质控计划与质控样台账</td><td>把质控频次、类型与判定线固定下来</td><td>整改启动会后 2 周内收齐</td><td>严重（ENV-2025-020-01）</td></tr><tr><td>T09</td><td>期间核查计划与记录表</td><td>固定期间核查方法、频次与判定</td><td>整改启动会后 2 周内收齐</td><td>一般（ENV-BAS-08）</td></tr><tr><td>T10</td><td>环境设施监控记录表</td><td>固定环境监控项目、限值与处置</td><td>整改启动会后 2 周内收齐</td><td>一般（ENV-BAS-07）</td></tr><tr><td>T15</td><td>评审证据交接台账</td><td>评审前把证据打包、编号、借还登记</td><td>现场评审前 3 个工作日</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>T16</td><td>评审现场问题应答记录单</td><td>记录评审员现场提问、答复与调证结果</td><td>评审当天随人手一份</td><td>提示（ENV-INFO-02）</td></tr><tr><td>T11</td><td>评审现场预演问答卡</td><td>按人员/设备/方法/记录/质控/报告六条线做 24 组演练</td><td>预演前 5 个工作日</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段二）</h4>
+<p class="hint">阶段二的关键是把「待核验」尽量清零，尤其是方法与人员口径。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E09</td><td>受理部门关于扩项范围划分口径的书面答复</td><td>确定「新增类别」是否必须满足附录 2 全部基础项目，直接决定申报范围</td><td>ENV-2025-023-01 判定条件与 T02 必填列</td></tr><tr><td>E10</td><td>各类别方法标准的现行版本与适用范围对照</td><td>防止方法标准名与附录 2 基础项目名不一致导致的漏项</td><td>ENV-2025-023-01 等价映射表与 T02 参数列</td></tr><tr><td>E11</td><td>CNAS-CL01:2023 第 7.11 条原文</td><td>校对信息管理系统相关 5 条规则</td><td>ENV-CNAS-711-01～05 与 T07 留痕字段</td></tr><tr><td>E12</td><td>评审案例集锦四类不符合场景原文</td><td>让 T07/T11 的拦截点与真实案例措辞对齐</td><td>ENV-CASE-01～04 与 T11 对应问答组</td></tr><tr><td>E13</td><td>通用基线各项出处</td><td>让严重级判定有据可依</td><td>ENV-BAS-01～14 的依据字段与 T03/T04 引用列</td></tr><tr><td>E14</td><td>各地监管平台上传与赋码协议</td><td>确定报告与数据上传环节要求</td><td>ENV-EXT-03 与 T12 待核条目</td></tr></tbody></table>
+</div></div>
+<div class="card" data-filter><div class="hd"><span class="t">阶段三 复评与年度监督订阅</span><span><span class="tag">3–6 万/年（假设区间，未做市场验证）</span></span></div><div class="bd">
+<div class="kv">
+<div class="k">触发条件</div><div>通过评审后进入证书周期内的年度监督准备；或距证书届满前 3 个月启动延续准备。</div>
+<div class="k">周期</div><div>按年订阅，建议每季度一次现场或远程巡检 + 评审前 30 个工作日一次专项复评准备。</div>
+<div class="k">交付物</div><div>季度巡检简报、年度监督准备清单、复评差距报告（复用 T12）、复盘与改进建议。</div>
+<div class="k">我方投入</div><div>每年 12–20 人日；含 4 次季度巡检、1 次复评前专项、1 次复盘。</div>
+<div class="k">客户投入</div><div>每季度配合 1 次半天巡检；指定 1 名联络人；年度监督前提供全套记录样本。</div>
+<div class="k">交付判据</div><div>季度巡检简报按时发出且问题闭环率 100%；复评差距报告中阻断项为 0。</div>
+<div class="k">报价区间假设</div><div>3–6 万/年（按参检类别数与巡检频次分档，非正式报价；最终以书面报价单为准）。</div>
+<div class="k">常见卡点</div><div>巡检变成走过场；客户在换证周期才想起整改；订阅期内标准更新未同步；能力验证结果无人跟踪。</div>
+</div>
+<h4>A. 向客户索取的资料清单（阶段三）</h4>
+<p class="hint">订阅期的资料索取以「周期性、可自证」为原则，避免每季度都要客户大搬运。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>记录与原始记录类</td><td>本季度新增原始记录与报告样本（按方法轮换抽取）</td><td>每季度每类方法 1 份，含编号连续性</td><td>连续两季缺样本，该方法在下次复评中列为高风险抽样对象</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>2</td><td>已发生的不符合与整改类</td><td>本季度不符合与纠正措施台账</td><td>含发现方式、原因、措施、验证结论</td><td>无台账则不出具体系运行结论</td><td>严重（ENV-BAS-09）</td></tr><tr><td>3</td><td>已发生的不符合与整改类</td><td>能力验证与比对计划及完成情况</td><td>年度计划 + 已完成结果</td><td>计划外结果一律不计入覆盖</td><td>一般（ENV-BAS-14）</td></tr><tr><td>4</td><td>已发生的不符合与整改类</td><td>内审、管理评审与日常监督记录</td><td>按年归档，含不符合项闭环</td><td>缺项列为下季度必办</td><td>严重（ENV-BAS-09）</td></tr><tr><td>5</td><td>方法与能力表类</td><td>方法标准与仪器变更清单</td><td>含变更日期、影响评估、批准记录</td><td>有变更无评估，相关方法暂停对外出报告</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>6</td><td>设备类</td><td>设备证书到期与换证计划</td><td>台账导出 + 未来 6 个月到期清单</td><td>到期前 30 天未启动换证，列入季度简报红色项</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>7</td><td>环境与场所类</td><td>环境监控与设施维护记录</td><td>月度记录汇总</td><td>缺月按缺失区间记录，不做平滑填补</td><td>一般（ENV-BAS-07）</td></tr><tr><td>8</td><td>机构资质类</td><td>证书状态与范围变更事项</td><td>变更申请与批复文件</td><td>范围变更未批复前，不得按新范围出证</td><td>阻断（ENV-2025-023-01）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段三）</h4>
+<p class="hint">订阅期交付物以复用为主，重点是周期性节奏而不是一次性大报告。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T14</td><td>复评与年度监督准备清单</td><td>复评前逐项打勾：体系、人员、设备、方法、记录、质控、报告、追溯</td><td>复评前 30 个工作日</td><td>全严重级汇总</td></tr><tr><td>T04</td><td>设备台账与证书有效期台账（季度版）</td><td>季度复核到期与期间核查状态</td><td>每季度巡检后 3 个工作日</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>T03</td><td>人员持证与授权矩阵（季度版）</td><td>跟踪人员变动、新人上岗与方法授权变化</td><td>每季度巡检后 3 个工作日</td><td>严重（ENV-BAS-01）</td></tr><tr><td>T12</td><td>差距报告模板（复评版）</td><td>复评前再跑一轮差距诊断，与阶段一结论比对</td><td>复评前 30 个工作日</td><td>全严重级汇总</td></tr><tr><td>T11</td><td>评审现场预演问答卡（年度版）</td><td>针对上年度问题与新标准做年度更新演练</td><td>复评前 5 个工作日</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段三）</h4>
+<p class="hint">订阅期的价值之一是把待核口径清零后转成日常巡检项。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E15</td><td>年度内发布的补充要求/评审准则修订</td><td>更新规则版本分段与生效日期</td><td>工具规则集版本切换与 T14 检查项</td></tr><tr><td>E16</td><td>方法标准年度查新结果</td><td>把现行有效性纳入季度巡检</td><td>ENV-EXT-01 与 T04 有效期列判据</td></tr><tr><td>E17</td><td>监管平台上传协议与赋码规则的变更通知</td><td>避免报告出具方式过期</td><td>ENV-EXT-03 与 T12 待核条目</td></tr><tr><td>E18</td><td>各地监督抽查通报中的典型不符合场景</td><td>把真实通报案例补进问答卡</td><td>ENV-CASE 系列与 T11 新增问答组</td></tr></tbody></table>
+</div></div>
+</section>
+<section id="s2"><h2>2. 各阶段三张清单</h2>
+<p class="note">每个阶段固定三张清单：向客户索取什么、我方输出什么、还要向官方或外部索取什么。第三张清单决定哪些结论只能写成「待核验」。</p>
+<h3 id="s1a">阶段一 预检（扩项差距诊断）</h3>
+<h4>A. 向客户索取的资料清单（阶段一）</h4>
+<p class="hint">每条写明索取格式要求，以及客户拿不出时如何降级处理——降级不等于放行，缺口必须记入差距报告。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>机构资质类</td><td>营业执照、资质认定证书及附表、检验检测能力申请表（申报表）</td><td>加盖公章的扫描件 PDF；申报表提供可编辑 xls/xlsx 原件而非图片</td><td>改用客户书面自述 + 现场核验原件，记为「待核验」，在差距报告标注为证据缺失而非视为合格</td><td>阻断 / 严重（ENV-2025-023-01 阻断）</td></tr><tr><td>2</td><td>机构资质类</td><td>申请类别与参数清单（拟申请/现有）</td><td>按「类别-参数-方法-限制范围」四列的表格，另附方法标准编号</td><td>由顾问依客户口述现场代填，标注「客户自述·待书面确认」，并在报告中列入证据待补</td><td>阻断（ENV-2025-023-01）</td></tr><tr><td>3</td><td>人员类</td><td>人员名册、岗位、职称、从业年限、上岗证/职业资格证明</td><td>名册含姓名/岗位/职称/年限四列，各证扫描件单独成文件</td><td>仅核验现场在岗人员与证书照片，姓名与年限标「待核」，人员配置类结论不出具</td><td>严重（ENV-BAS-11、ENV-BAS-12）</td></tr><tr><td>4</td><td>人员类</td><td>授权签字人授权范围与签字样式</td><td>书面授权文件，写明授权覆盖的方法编号与参数</td><td>以「授权范围不清」记录，报告中人员与报告签署类条目直接判为不符合</td><td>严重（ENV-CASE-02）</td></tr><tr><td>5</td><td>设备类</td><td>设备台账（名称/型号/编号/检定或校准证书号/有效期）</td><td>Excel 台账 + 每台设备对应证书扫描件，编号与台账一一对应</td><td>现场清点设备与证书原件并当场拍照，标注「现场核验·未取得证书扫描件」</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>6</td><td>设备类</td><td>方法标准与仪器方法对应关系（设备覆盖哪些参数）</td><td>以能力表参数为行、设备编号为列的覆盖矩阵</td><td>由顾问现场比对，设备与能力表不符项直接判不符合</td><td>严重（ENV-CASE-03）</td></tr><tr><td>7</td><td>方法与能力表类</td><td>现行方法标准清单及其版本年号</td><td>标准编号全称+年号，注明是否为现行有效</td><td>只做「格式与要素完整」检查，输出「现行有效性待外部核验」，不宣称现行有效</td><td>提示（ENV-EXT-01）</td></tr><tr><td>8</td><td>方法与能力表类</td><td>方法验证/确认记录（首次使用前）</td><td>验证报告或记录表，含验证项目、判定标准、原始记录附件</td><td>无记录即判不符合，不接受「计划补做」作为满足条件</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>9</td><td>记录与原始记录类</td><td>近 12 个月原始记录样本（采样、实验室分析、质控）</td><td>按记录类型各 2 份，含纸质件扫描与电子件导出</td><td>无样本时该条追溯类结论不出具，报告统一标注「样本缺失，不做符合性判断」</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>10</td><td>记录与原始记录类</td><td>样品流转与接收记录</td><td>流转单/系统流转记录各 2 份，含交接时间与温度记录</td><td>以现场实物与台账反查，无记录不视为可追溯</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>11</td><td>记录与原始记录类</td><td>报告样本（三级审核与批准痕迹）</td><td>含报告原件、审核记录、原始记录三件套</td><td>仅审核痕迹缺失一项即列为不符合项</td><td>严重（ENV-BAS-09）</td></tr><tr><td>12</td><td>环境与场所类</td><td>实验室功能分区、温湿度与洁净度监控记录</td><td>分区图 + 近 12 个月监控记录</td><td>现场查看监控装置与近 3 个月记录，历史部分标注缺失区间</td><td>一般（ENV-BAS-07）</td></tr><tr><td>13</td><td>已发生的不符合与整改类</td><td>以往评审/监督不符合项及整改闭环证据</td><td>不符合项清单+闭环证据扫描件，按项成对</td><td>无历史不符合清单则按首次评审口径准备，同时提示客户准备整改闭环说明</td><td>提示（工具限制说明）</td></tr><tr><td>14</td><td>已发生的不符合与整改类</td><td>投诉与处理记录、能力验证/比对结果</td><td>各 1 份，含处理结论与评价</td><td>无记录时不出具能力验证覆盖结论，标注「需外部核验」</td><td>一般（ENV-BAS-14）</td></tr><tr><td>15</td><td>已发生的不符合与整改类</td><td>能力验证结果与内审/管理评审记录</td><td>含结论、覆盖参数、不符合项闭环</td><td>缺项列入差距报告严重级条目，并写入整改任务书首月必办项</td><td>严重（ENV-BAS-09）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段一）</h4>
+<p class="hint">模板正文见「模板库」章节，编号 T01–T16 与该章节一一对应。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T01</td><td>客户资料交接清单</td><td>锁定阶段一索取的 15 类资料、交接方式与签收状态，是后续所有结论的证据起点</td><td>启动会后 2 个工作日内发出，资料进场时逐项签收</td><td>提示（ENV-INFO-01）</td></tr><tr><td>T02</td><td>扩项能力表核查表</td><td>逐行核对类别-参数-方法-设备-人员-附录 2 基础项目覆盖情况</td><td>现场走查后 3 个工作日内出初稿</td><td>阻断（ENV-2025-023-01）</td></tr><tr><td>T03</td><td>人员持证与授权矩阵</td><td>把人员台账、方法授权、授权签字人范围连成一张可抽查的矩阵</td><td>与 T02 同批交付</td><td>严重（ENV-BAS-01、ENV-BAS-02、ENV-CASE-02）</td></tr><tr><td>T04</td><td>设备台账与证书有效期台账</td><td>把设备、证书号、有效期、覆盖参数、期间核查状态并到一行</td><td>与 T02 同批交付</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>T12</td><td>差距报告模板</td><td>阶段一主交付物，按严重级分组、逐条给依据与证据要求</td><td>阶段一结束前 2 个工作日</td><td>全严重级汇总</td></tr><tr><td>T11</td><td>评审现场预演问答卡</td><td>提前把高概率抽查路径排成问答，供客户内部演练</td><td>差距报告交付后 1 周内</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段一）</h4>
+<p class="hint">本清单决定哪些结论只能写成「待核验」，不能写成「符合」。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E01</td><td>《检验检测机构资质认定评审指导书》附件 2 全文</td><td>确认扩项基本要求与现场评审范围</td><td>更新 ENV-2025-023-01 的判定口径与 T02 基础项目列</td></tr><tr><td>E02</td><td>RB/T 264-2026 条款正文</td><td>确认适用范围与条款要求</td><td>更新对应严重级条目与 T04/T05 引用字段</td></tr><tr><td>E03</td><td>CNAS-CL01:2023 第 7.11 条原文</td><td>校对工具中 5 条 CNAS 规则（当前标注「依据公开转述整理，待原文校对」）</td><td>ENV-CNAS-711-01 至 ENV-CNAS-711-05 的依据与判定逻辑</td></tr><tr><td>E04</td><td>评审案例集锦四类不符合场景原文</td><td>校对 ENV-CASE-01 至 ENV-CASE-04 的场景描述与严重级</td><td>ENV-CASE-01～04 与 T11 问答卡对应条目</td></tr><tr><td>E05</td><td>监测机构通用基线各条出处</td><td>校对 ENV-BAS-01～14 的依据等级（当前均为「依据公开转述整理，待原文校对」）</td><td>ENV-BAS-01～14 的 basis.source_title 与 evidence_level</td></tr><tr><td>E06</td><td>人员数量≥20、中级及以上≥25%、技术负责人 8 年、授权签字人 6 年口径的条款号</td><td>替换 T03 中「条款号待核」占位</td><td>ENV-BAS-11、ENV-BAS-12 的 clause_no</td></tr><tr><td>E07</td><td>报告赋码编码规则与各地监管平台上传协议</td><td>确定报告出具与上传环节的附加要求</td><td>ENV-EXT-03 与 T12「待外部核验」条目</td></tr><tr><td>E08</td><td>标准现行有效性核验渠道（各参检方法标准）</td><td>把「格式正确」升级为「现行有效」</td><td>ENV-EXT-01 与 T04 有效期列的判据说明</td></tr></tbody></table>
+<h3 id="s1b">阶段二 整改陪跑（条款级整改落地）</h3>
+<h4>A. 向客户索取的资料清单（阶段二）</h4>
+<p class="hint">阶段二索取的已经不是「制度文件」，而是「正在产生的过程证据」。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>记录与原始记录类</td><td>整改后的原始记录（新填、非补填）</td><td>连续 3 批次新记录，含编号连续性检查</td><td>无新记录则该项整改不予核验，状态保持「进行中」</td><td>阻断（ENV-CASE-01、ENV-CASE-04）</td></tr><tr><td>2</td><td>记录与原始记录类</td><td>样品流转与接收记录、留样与销毁记录</td><td>含时间戳、交接双签、留样期限</td><td>无流转记录则样品可追溯性不予核验</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>3</td><td>方法与能力表类</td><td>方法验证原始数据与计算过程</td><td>含标曲、检出限、精密度、回收率原始数据文件</td><td>只提供结论不接受，判定为「验证不充分」</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>4</td><td>人员类</td><td>培训记录、上岗考核记录、授权签字人授权文件</td><td>按人归档，含考核人与日期</td><td>无法定岗或未授权的人员从能力表撤下，缩范围保合规</td><td>严重（ENV-CASE-02）</td></tr><tr><td>5</td><td>设备类</td><td>在检定/校准有效期内的证书、期间核查记录</td><td>证书原件扫描+核查记录</td><td>过期设备对应参数从能力表撤下，不得带病申报</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>6</td><td>环境与场所类</td><td>功能分区调整记录、温湿度与洁净度监控连续记录</td><td>调整前后平面图 + 连续 3 个月记录</td><td>调整未落地的，场所类结论不出具</td><td>一般（ENV-BAS-07）</td></tr><tr><td>7</td><td>已发生的不符合与整改类</td><td>周例会纪要与整改例会纪要</td><td>按周归档，含客户责任人签署</td><td>连续两周无纪要视为陪跑中断节点，触发进度预警</td><td>严重（ENV-BAS-09）</td></tr><tr><td>8</td><td>已发生的不符合与整改类</td><td>内审与管理评审记录（含不符合项闭环）</td><td>含输入输出与结论，不得事后补做</td><td>缺项按严重级列入任务书并延长整改期</td><td>严重（ENV-BAS-09）</td></tr><tr><td>9</td><td>已发生的不符合与整改类</td><td>能力验证/比对结果及评价</td><td>含覆盖参数与评价结论</td><td>无结果时不出具覆盖结论，标注需外部核验</td><td>一般（ENV-BAS-14）</td></tr><tr><td>10</td><td>机构资质类</td><td>申报表最新版本与拟申请范围变更说明</td><td>版本化文件，含变更说明与日期</td><td>范围变更须先冻结能力表再改，避免前后不一致</td><td>阻断（ENV-2025-023-01）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段二）</h4>
+<p class="hint">三件套的实体就是这批模板的组装。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T13</td><td>整改任务书模板</td><td>把差距报告逐条转成有责任人、期限、状态、验收证据的任务书</td><td>整改启动会当天下发</td><td>全严重级汇总</td></tr><tr><td>T05</td><td>方法确认与验证记录表</td><td>支撑方法验证/确认签字，避免套模板</td><td>整改启动会后 2 周内收齐</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>T06</td><td>样品流转与保存记录</td><td>支撑样品接收、交接、保存条件与追溯</td><td>整改启动会后 2 周内收齐</td><td>阻断（ENV-2025-019-05）</td></tr><tr><td>T07</td><td>原始记录模板（完整追溯字段与签名栏）</td><td>统一现场与分析原始记录的字段、留痕与签名方式</td><td>整改启动会后 1 周内发布</td><td>阻断（ENV-CASE-01、ENV-CASE-04）</td></tr><tr><td>T08</td><td>质控计划与质控样台账</td><td>把质控频次、类型与判定线固定下来</td><td>整改启动会后 2 周内收齐</td><td>严重（ENV-2025-020-01）</td></tr><tr><td>T09</td><td>期间核查计划与记录表</td><td>固定期间核查方法、频次与判定</td><td>整改启动会后 2 周内收齐</td><td>一般（ENV-BAS-08）</td></tr><tr><td>T10</td><td>环境设施监控记录表</td><td>固定环境监控项目、限值与处置</td><td>整改启动会后 2 周内收齐</td><td>一般（ENV-BAS-07）</td></tr><tr><td>T15</td><td>评审证据交接台账</td><td>评审前把证据打包、编号、借还登记</td><td>现场评审前 3 个工作日</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>T16</td><td>评审现场问题应答记录单</td><td>记录评审员现场提问、答复与调证结果</td><td>评审当天随人手一份</td><td>提示（ENV-INFO-02）</td></tr><tr><td>T11</td><td>评审现场预演问答卡</td><td>按人员/设备/方法/记录/质控/报告六条线做 24 组演练</td><td>预演前 5 个工作日</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段二）</h4>
+<p class="hint">阶段二的关键是把「待核验」尽量清零，尤其是方法与人员口径。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E09</td><td>受理部门关于扩项范围划分口径的书面答复</td><td>确定「新增类别」是否必须满足附录 2 全部基础项目，直接决定申报范围</td><td>ENV-2025-023-01 判定条件与 T02 必填列</td></tr><tr><td>E10</td><td>各类别方法标准的现行版本与适用范围对照</td><td>防止方法标准名与附录 2 基础项目名不一致导致的漏项</td><td>ENV-2025-023-01 等价映射表与 T02 参数列</td></tr><tr><td>E11</td><td>CNAS-CL01:2023 第 7.11 条原文</td><td>校对信息管理系统相关 5 条规则</td><td>ENV-CNAS-711-01～05 与 T07 留痕字段</td></tr><tr><td>E12</td><td>评审案例集锦四类不符合场景原文</td><td>让 T07/T11 的拦截点与真实案例措辞对齐</td><td>ENV-CASE-01～04 与 T11 对应问答组</td></tr><tr><td>E13</td><td>通用基线各项出处</td><td>让严重级判定有据可依</td><td>ENV-BAS-01～14 的依据字段与 T03/T04 引用列</td></tr><tr><td>E14</td><td>各地监管平台上传与赋码协议</td><td>确定报告与数据上传环节要求</td><td>ENV-EXT-03 与 T12 待核条目</td></tr></tbody></table>
+<h3 id="s1c">阶段三 复评与年度监督订阅</h3>
+<h4>A. 向客户索取的资料清单（阶段三）</h4>
+<p class="hint">订阅期的资料索取以「周期性、可自证」为原则，避免每季度都要客户大搬运。</p>
+<table class="grid"><thead><tr><th>序号</th><th>类别</th><th>资料项</th><th>索取格式要求</th><th>拿不到时的降级处理</th><th>对应规则严重级</th></tr></thead><tbody><tr><td>1</td><td>记录与原始记录类</td><td>本季度新增原始记录与报告样本（按方法轮换抽取）</td><td>每季度每类方法 1 份，含编号连续性</td><td>连续两季缺样本，该方法在下次复评中列为高风险抽样对象</td><td>阻断（ENV-CASE-01）</td></tr><tr><td>2</td><td>已发生的不符合与整改类</td><td>本季度不符合与纠正措施台账</td><td>含发现方式、原因、措施、验证结论</td><td>无台账则不出具体系运行结论</td><td>严重（ENV-BAS-09）</td></tr><tr><td>3</td><td>已发生的不符合与整改类</td><td>能力验证与比对计划及完成情况</td><td>年度计划 + 已完成结果</td><td>计划外结果一律不计入覆盖</td><td>一般（ENV-BAS-14）</td></tr><tr><td>4</td><td>已发生的不符合与整改类</td><td>内审、管理评审与日常监督记录</td><td>按年归档，含不符合项闭环</td><td>缺项列为下季度必办</td><td>严重（ENV-BAS-09）</td></tr><tr><td>5</td><td>方法与能力表类</td><td>方法标准与仪器变更清单</td><td>含变更日期、影响评估、批准记录</td><td>有变更无评估，相关方法暂停对外出报告</td><td>严重（ENV-2025-016-01）</td></tr><tr><td>6</td><td>设备类</td><td>设备证书到期与换证计划</td><td>台账导出 + 未来 6 个月到期清单</td><td>到期前 30 天未启动换证，列入季度简报红色项</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>7</td><td>环境与场所类</td><td>环境监控与设施维护记录</td><td>月度记录汇总</td><td>缺月按缺失区间记录，不做平滑填补</td><td>一般（ENV-BAS-07）</td></tr><tr><td>8</td><td>机构资质类</td><td>证书状态与范围变更事项</td><td>变更申请与批复文件</td><td>范围变更未批复前，不得按新范围出证</td><td>阻断（ENV-2025-023-01）</td></tr></tbody></table>
+<h4>B. 我方输出的文档模板清单（阶段三）</h4>
+<p class="hint">订阅期交付物以复用为主，重点是周期性节奏而不是一次性大报告。</p>
+<table class="grid"><thead><tr><th>模板编号</th><th>模板名称</th><th>用途</th><th>交付时点</th><th>关联规则严重级</th></tr></thead><tbody><tr><td>T14</td><td>复评与年度监督准备清单</td><td>复评前逐项打勾：体系、人员、设备、方法、记录、质控、报告、追溯</td><td>复评前 30 个工作日</td><td>全严重级汇总</td></tr><tr><td>T04</td><td>设备台账与证书有效期台账（季度版）</td><td>季度复核到期与期间核查状态</td><td>每季度巡检后 3 个工作日</td><td>阻断（ENV-BAS-03）</td></tr><tr><td>T03</td><td>人员持证与授权矩阵（季度版）</td><td>跟踪人员变动、新人上岗与方法授权变化</td><td>每季度巡检后 3 个工作日</td><td>严重（ENV-BAS-01）</td></tr><tr><td>T12</td><td>差距报告模板（复评版）</td><td>复评前再跑一轮差距诊断，与阶段一结论比对</td><td>复评前 30 个工作日</td><td>全严重级汇总</td></tr><tr><td>T11</td><td>评审现场预演问答卡（年度版）</td><td>针对上年度问题与新标准做年度更新演练</td><td>复评前 5 个工作日</td><td>全严重级汇总</td></tr></tbody></table>
+<h4>C. 仍需向官方或外部索取的依据与待核口径（阶段三）</h4>
+<p class="hint">订阅期的价值之一是把待核口径清零后转成日常巡检项。</p>
+<table class="grid"><thead><tr><th>编号</th><th>待索取对象/内容</th><th>用途</th><th>拿到后要更新预检工具的哪条规则或哪份模板</th></tr></thead><tbody><tr><td>E15</td><td>年度内发布的补充要求/评审准则修订</td><td>更新规则版本分段与生效日期</td><td>工具规则集版本切换与 T14 检查项</td></tr><tr><td>E16</td><td>方法标准年度查新结果</td><td>把现行有效性纳入季度巡检</td><td>ENV-EXT-01 与 T04 有效期列判据</td></tr><tr><td>E17</td><td>监管平台上传协议与赋码规则的变更通知</td><td>避免报告出具方式过期</td><td>ENV-EXT-03 与 T12 待核条目</td></tr><tr><td>E18</td><td>各地监督抽查通报中的典型不符合场景</td><td>把真实通报案例补进问答卡</td><td>ENV-CASE 系列与 T11 新增问答组</td></tr></tbody></table>
+</section>
+<section id="s3"><h2>3. 模板库：16 份可直接填写并打印的模板</h2>
+<p class="note">每份模板含用途、适用阶段、字段说明、示例填写行与关联规则严重级。点击「复制全文」可把模板正文粘进 Word；浏览器直接打印时每个模板独立成块，不会跨页断裂。示例机构统一为「中原环境检测（示例·虚构数据）」，与已交付的预检工具示例档案一致（评审日期 2026-12-15，河南省）。</p>
+<p class="legend"><span>严重级图例：</span><span class="tag b">阻断</span><span class="tag s">严重</span><span class="tag g">一般</span><span class="tag i">提示</span>（取值与预检工具的严重级一致）</p>
+<div class="card" data-filter data-tpl="T01">
+<div class="hd"><span class="t"><span class="id">T01</span>客户资料交接清单</span><span class="no-print"><button class="btn" data-copy="T01">复制全文</button> <button class="btn ghost" data-print="T01">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>锁定阶段一索取的 15 类资料的接收状态，是后续所有结论的证据起点。清单未签收前，顾问不出具任何符合性结论。</div><div><b>适用阶段：</b>阶段一（贯穿二、三阶段，作为补件基线）</div><div><b>关联规则严重级：</b><span class="sev">提示（ENV-INFO-01）；缺失项落到具体规则时按对应严重级处理</span></div><div><b>填写提示：</b>签收栏由客户对接人签字； consultant 一栏由我方现场接收人签字。资料缺项时在「完整性判定」列写明缺失范围，不接受空白。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">资料编号（客户填写）　｜　资料名称　｜　所属类别（资质/人员/设备/方法/记录/环境/不符合）　｜　份数与格式（原件/扫描件/系统导出）　｜　覆盖参数或岗位范围　｜　客户提供日期　｜　接收人签收　｜　完整性判定（齐备/部分/缺失）　｜　缺失时的降级处理方式</p>
+<h4>客户资料交接清单（示例填写行取自「中原环境检测（示例·虚构数据）」）</h4>
+<table class="grid"><thead><tr><th>资料编号</th><th>资料名称</th><th>所属类别</th><th>份数与格式</th><th>覆盖参数或岗位范围</th><th>客户填写日期</th><th>接收人签收</th><th>完整性判定</th><th>缺失时降级处理</th></tr></thead><tbody><tr><td>Z-01</td><td>营业执照、资质认定证书及附表</td><td>机构资质</td><td>扫描件 PDF 3 份</td><td>全部持证类别</td><td>2026-11-16</td><td>顾问 A</td><td>齐备</td><td>—</td></tr><tr><td>Z-02</td><td>检验检测能力申请表（申报表）</td><td>机构资质</td><td>xlsx 原件 1 份</td><td>水（地表水）、土壤、废气 3 类</td><td>2026-11-16</td><td>顾问 A</td><td>齐备</td><td>—</td></tr><tr><td>Z-03</td><td>人员名册与证书扫描件</td><td>人员</td><td>扫描件 8 份 + 名册 1 份</td><td>8 名在岗人员</td><td>2026-11-18</td><td>顾问 A</td><td>部分</td><td>缺 2 人上岗证，转为现场核验原件并标「待核验」</td></tr><tr><td>Z-04</td><td>设备台账与检定/校准证书</td><td>设备</td><td>台账 xlsx 1 份 + 证书 4 份</td><td>4 台主要仪器</td><td>2026-11-18</td><td>顾问 A</td><td>部分</td><td>缺 SB-002 证书扫描件（已于 2025-06-30 过期），设备对应参数从能力表撤下</td></tr><tr><td>Z-05</td><td>方法标准清单</td><td>方法与能力表</td><td>清单 xlsx 1 份</td><td>3 个方法</td><td>2026-11-18</td><td>顾问 A</td><td>齐备</td><td>—</td></tr><tr><td>Z-06</td><td>近 12 个月原始记录样本</td><td>记录与原始记录</td><td>扫描件 8 份</td><td>采样/实验室/质控/流转各 2 份</td><td>2026-11-20</td><td>顾问 A</td><td>部分</td><td>实验室分析记录缺谱图关联，该方向追溯类结论不出具</td></tr><tr><td>Z-07</td><td>样品流转与接收记录</td><td>记录与原始记录</td><td>系统导出 2 份</td><td>全部分析样品</td><td>2026-11-20</td><td>顾问 A</td><td>齐备</td><td>—</td></tr><tr><td>Z-08</td><td>报告样本（含三级审核痕迹）</td><td>记录与原始记录</td><td>PDF 1 份 + 审核记录 1 份</td><td>报告 1 份</td><td>2026-11-20</td><td>顾问 A</td><td>部分</td><td>审核人签字不全，按缺失出具不符合项</td></tr><tr><td>Z-09</td><td>功能分区图与温湿度/洁净度记录</td><td>环境与场所</td><td>图纸 1 份 + 记录 3 个月</td><td>实验室与样品间</td><td>2026-11-23</td><td>顾问 B</td><td>部分</td><td>历史 12 个月缺，标注缺失区间，不做平滑填补</td></tr><tr><td>Z-10</td><td>以往不符合项与整改闭环证据</td><td>不符合与整改</td><td>扫描件 1 份</td><td>上次监督 2 项</td><td>2026-11-23</td><td>顾问 B</td><td>齐备</td><td>—</td></tr><tr><td>Z-11</td><td>内审与管理评审记录</td><td>不符合与整改</td><td>扫描件 1 份</td><td>2026 年度</td><td>2026-11-23</td><td>顾问 B</td><td>部分</td><td>缺不符合项闭环，按严重级列入任务书</td></tr><tr><td>Z-12</td><td>能力验证/比对结果</td><td>不符合与整改</td><td>扫描件 1 份</td><td>化学需氧量、氨氮</td><td>2026-11-25</td><td>顾问 B</td><td>齐备</td><td>—</td></tr><tr><td>Z-13</td><td>投诉与处理记录</td><td>不符合与整改</td><td>记录表 1 份</td><td>本年度</td><td>2026-11-25</td><td>顾问 B</td><td>缺失</td><td>无记录不出具投诉处理结论，标「需外部核验」</td></tr><tr><td>Z-14</td><td>环境监控与设施维护记录</td><td>环境与场所</td><td>记录 3 个月</td><td>实验室区</td><td>2026-11-25</td><td>顾问 B</td><td>部分</td><td>仅提供近 3 个月，历史缺失区间单列</td></tr><tr><td>Z-15</td><td>信息管理系统说明与操作手册</td><td>方法与能力表</td><td>PDF 1 份</td><td>LIMS 全流程</td><td>2026-11-25</td><td>顾问 B</td><td>缺失</td><td>系统类结论按「仅有纸质与电子表格」判定，不因口头说明给符合</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T01">复制全文</button> <button class="btn ghost" data-print="T01">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T02">
+<div class="hd"><span class="t"><span class="id">T02</span>扩项能力表核查表</span><span class="no-print"><button class="btn" data-copy="T02">复制全文</button> <button class="btn ghost" data-print="T02">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>逐行核对类别-参数-方法-设备-人员-附录 2 基础项目的覆盖关系，是「能不能报」的第一道闸门。基础项目缺项是阻断级问题，与设备人员缺口是两类不同风险。</div><div><b>适用阶段：</b>阶段一（阶段二复查、阶段三年度复核）</div><div><b>关联规则严重级：</b><span class="sev">阻断（ENV-2025-023-01 附录 2 基础项目齐备）；严重（ENV-CASE-03 设备与能力表不符）；提示（ENV-EXT-01 标准现行有效性）</span></div><div><b>填写提示：</b>「附录 2 基础项目覆盖」一列必须逐参数填写，不允许整类别打勾。方法名与基础项目名不一致时，以人工维护的等价映射表判断并注明映射依据。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　申请类别　｜　参数/项目　｜　依据方法（编号+名称+年号）　｜　限制范围　｜　对应设备编号　｜　对应授权人员　｜　附录 2 基础项目覆盖（是/否/部分）　｜　方法现行有效性　｜　结论</p>
+<h4>扩项能力表核查表（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>申请类别</th><th>参数/项目</th><th>依据方法（编号+名称+年号）</th><th>限制范围</th><th>对应设备编号</th><th>对应授权人员</th><th>附录 2 基础项目覆盖</th><th>方法现行有效性</th><th>结论</th></tr></thead><tbody><tr><td>1</td><td>水（地表水）</td><td>化学需氧量</td><td>HJ 505-2009 水质 五日生化需氧量测定法</td><td>—</td><td>SB-001</td><td>张××、李××</td><td>是</td><td>待外部核验</td><td>可报，但须确认方法现行版本</td></tr><tr><td>2</td><td>水（地表水）</td><td>氨氮</td><td>HJ 535-2009 水质 氨氮的测定 纳氏试剂分光光度法</td><td>—</td><td>SB-001</td><td>王××</td><td>是</td><td>待外部核验</td><td>可报</td></tr><tr><td>3</td><td>土壤</td><td>pH 值</td><td>HJ 962-2018 土壤 pH 值的测定 电位法</td><td>—</td><td>SB-004</td><td>孙××</td><td>是</td><td>待外部核验</td><td>可报</td></tr><tr><td>4</td><td>土壤</td><td>铜</td><td>拟采用 ICP-AES 法，方法待定</td><td>拟租借设备，未落实</td><td>无</td><td>周××（未做方法授权）</td><td>部分</td><td>待外部核验</td><td>不满足：设备未落实 + 人员未授权 + 方法未确定，三项同时阻断</td></tr><tr><td>5</td><td>废气</td><td>颗粒物</td><td>GB/T 16157-1996 固定污染源排气中颗粒物测定与气态污染物采样方法</td><td>—</td><td>SB-003（编号与证书待补）</td><td>赵××</td><td>部分</td><td>待外部核验</td><td>不满足：设备无唯一编号与有效证书，设备与能力表不符</td></tr></tbody></table>
+<p class="note">填写口径：一行一个参数，不按方法归并。「对应设备编号」必须是台账中的唯一编号，不写型号代替编号。「对应授权人员」写已获方法授权的人，未授权人员填在备注并给出人员整改要求。附录 2 基础项目覆盖一列只能填是、部分或否；填「部分」必须在备注写明缺哪几个基础项目。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T02">复制全文</button> <button class="btn ghost" data-print="T02">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T03">
+<div class="hd"><span class="t"><span class="id">T03</span>人员持证与授权矩阵</span><span class="no-print"><button class="btn" data-copy="T03">复制全文</button> <button class="btn ghost" data-print="T03">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>把「谁在岗、谁持证、谁被授权做哪个方法、谁能签哪类报告」连成一张可抽查的矩阵。评审现场最容易被抽查的就是这一张。</div><div><b>适用阶段：</b>阶段一、阶段二、阶段三（季度版）</div><div><b>关联规则严重级：</b><span class="sev">严重（ENV-BAS-01 持证上岗与能力授权、ENV-BAS-02 方法至少两人覆盖、ENV-CASE-02 人员持证与实际能力不符、ENV-BAS-11 人员数量与职称结构、ENV-BAS-12 负责人与授权签字人年限）</span></div><div><b>填写提示：</b>依据等级提示：人员数量≥20、中级及以上≥25%、技术负责人 8 年、授权签字人 6 年这几项口径，其条款号在预检工具中标注为「条款号待核」，正式对外结论前需按 E06 核对原文。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　姓名　｜　岗位（技术负责人/授权签字人/检测人员/质量管理）　｜　职称与学历　｜　持证情况（证书编号与发证机构）　｜　授权方法编号　｜　授权签字人签字样是否备案　｜　从业年限　｜　本方法实际操作次数　｜　结论</p>
+<h4>人员持证与授权矩阵（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>姓名</th><th>岗位</th><th>职称与学历</th><th>持证情况（证书编号/发证机构）</th><th>授权方法编号</th><th>授权签字人签字样备案</th><th>从业年限</th><th>本方法实际操作次数</th><th>结论</th></tr></thead><tbody><tr><td>1</td><td>张××</td><td>技术负责人</td><td>副高 / 本科</td><td>持证（示例证号 T-2023-0451）</td><td>HJ 505-2009</td><td>是</td><td>5</td><td>≥30</td><td>年限口径待核（8 年），先列入待核项</td></tr><tr><td>2</td><td>李××</td><td>授权签字人</td><td>中级 / 本科</td><td>持证（示例证号 T-2022-0188）</td><td>HJ 505-2009</td><td>是</td><td>4</td><td>≥20</td><td>年限口径待核（6 年）</td></tr><tr><td>3</td><td>王××</td><td>检测人员</td><td>中级 / 大专</td><td>持证（示例证号 T-2023-0610）</td><td>HJ 535-2009</td><td>否</td><td>6</td><td>≥15</td><td>符合</td></tr><tr><td>4</td><td>赵××</td><td>检测人员</td><td>初级 / 大专</td><td>持证（示例证号 T-2024-0093）</td><td>GB/T 16157-1996</td><td>否</td><td>2</td><td>6</td><td>人员持证与实际能力不符风险：次数偏低，需补监督与考核</td></tr><tr><td>5</td><td>孙××</td><td>检测人员</td><td>初级 / 大专</td><td>持证（示例证号 T-2024-0212）</td><td>HJ 962-2018</td><td>否</td><td>1</td><td>8</td><td>符合，但方法覆盖人数不足 2 人的风险待核</td></tr><tr><td>6</td><td>周××</td><td>检测人员</td><td>中级 / 大专</td><td>持证（示例证号 T-2022-0733）</td><td>无（铜项目未授权）</td><td>否</td><td>3</td><td>—</td><td>持证但未获方法授权：铜项目不得由其承担，授权前从能力表撤下</td></tr><tr><td>7</td><td>吴××</td><td>质量负责人</td><td>中级 / 本科</td><td>不适用</td><td>—</td><td>否</td><td>7</td><td>—</td><td>符合</td></tr><tr><td>8</td><td>郑××</td><td>样品管理员</td><td>初级 / 大专</td><td>不适用</td><td>—</td><td>否</td><td>2</td><td>—</td><td>符合</td></tr></tbody></table>
+<p class="note">矩阵校验要点：一、每个拟申请方法至少 2 名获授权人员（ENV-BAS-02），不足即标红；二、持证项与授权方法必须一一对应，「持证但未授权」单独列为整改项；三、技术负责人与授权签字人的年限口径未核对原文前，结论栏写「口径待核」而不是「不符合」；四、签字样备案栏只填已备案，未备案填否。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T03">复制全文</button> <button class="btn ghost" data-print="T03">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T04">
+<div class="hd"><span class="t"><span class="id">T04</span>设备台账与证书有效期台账</span><span class="no-print"><button class="btn" data-copy="T04">复制全文</button> <button class="btn ghost" data-print="T04">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>把设备、唯一编号、证书号、有效期、覆盖参数、期间核查状态并到一行，用于判断设备支撑能力与溯源有效性。</div><div><b>适用阶段：</b>阶段一、阶段二、阶段三（季度版）</div><div><b>关联规则严重级：</b><span class="sev">阻断（ENV-BAS-03 检定/校准证书在有效期内）；严重（ENV-CASE-03 设备与能力表不符）；一般（ENV-2025-021-01 报告载明仪器名称型号编号）；提示（ENV-2025-021-02 报告载明租借设备、ENV-EXT-01 标准现行有效性）</span></div><div><b>填写提示：</b>示例中的 SB-002 证书已于 2025-06-30 过期、SB-003 无编号无证书，这两项在示例数据中就是阻断与严重级不符合项，本台账要能直接看出差异。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　设备名称与型号　｜　设备编号（唯一）　｜　对应参数/方法　｜　检定或校准证书编号　｜　校准机构与能力范围　｜　有效期至　｜　期间核查方式与周期　｜　溯源方式（直采/非直采）　｜　结论</p>
+<h4>设备台账与证书有效期台账（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>设备名称与型号</th><th>设备编号</th><th>对应参数/方法</th><th>检定或校准证书编号</th><th>校准机构与能力范围</th><th>有效期至</th><th>期间核查方式与周期</th><th>溯源方式</th><th>结论</th></tr></thead><tbody><tr><td>1</td><td>紫外可见分光光度计 UV-1900</td><td>SB-001</td><td>化学需氧量、氨氮</td><td>JY2024-1122</td><td>示例计量院（覆盖分光光度法）</td><td>2026-11-30</td><td>核查标准 + 仪器比对，季度</td><td>非直采（人工录入可追溯）</td><td>有效，但 30 天内到期，须列入换证计划</td></tr><tr><td>2</td><td>电感耦合等离子体发射光谱仪 ICP-7000</td><td>SB-002</td><td>铜</td><td>JY2024-0881</td><td>示例计量院</td><td>2025-06-30</td><td>未开展</td><td>非直采</td><td>已过期：铜项目不得申报，整改前从能力表撤下</td></tr><tr><td>3</td><td>烟尘采样仪 PM-620</td><td>SB-003</td><td>颗粒物</td><td>无</td><td>无</td><td>无</td><td>未开展</td><td>非直采</td><td>无唯一编号、无有效证书：设备与能力表不符，阻断</td></tr><tr><td>4</td><td>酸度计 PHS-3C</td><td>SB-004</td><td>pH 值</td><td>JY2025-0201</td><td>示例计量院</td><td>2027-03-31</td><td>核查标准，年度</td><td>非直采</td><td>有效</td></tr></tbody></table>
+<p class="note">台账纪律：一、一台一号，型号不得代替编号；二、有效期与评审日期比对，过期或临期单列；三、租借设备必须同时写明租期与「报告是否载明租用信息」的处置口径；四、每台设备必须能在 T02 能力表中找到对应行，反之亦然。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T04">复制全文</button> <button class="btn ghost" data-print="T04">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T05">
+<div class="hd"><span class="t"><span class="id">T05</span>方法确认与验证记录表</span><span class="no-print"><button class="btn" data-copy="T05">复制全文</button> <button class="btn ghost" data-print="T05">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>支撑方法首次使用前的验证或方法确认结论，避免用套模板冒充验证。方法验证的结论由机构自己签，顾问只负责格式与证据完整性复核。</div><div><b>适用阶段：</b>阶段二（阶段一仅核查是否有记录）</div><div><b>关联规则严重级：</b><span class="sev">严重（ENV-2025-016-01 首次使用标准方法前完成方法验证）；一般（ENV-2025-016-02 验证附全过程原始记录）</span></div><div><b>填写提示：</b>验证项目、方法与判定标准来自所采用方法标准的规定，顾问不得替客户设定数值结论；表格只做证据链与签署栏。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　方法编号与名称　｜　验证类型（方法验证/方法确认）　｜　验证项目（检出限/精密度/准确度/线性范围）　｜　样品来源与基体　｜　判定标准　｜　实测结果　｜　结论（通过/不通过）　｜　验证人/审核人/批准人及日期　｜　关联原始记录编号</p>
+<h4>方法确认与验证记录表（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>方法编号与名称</th><th>验证类型</th><th>验证项目</th><th>样品来源与基体</th><th>判定标准</th><th>实测结果</th><th>结论</th><th>验证/审核/批准人及日期</th><th>关联原始记录编号</th></tr></thead><tbody><tr><td>1</td><td>HJ 535-2009 水质 氨氮的测定 纳氏试剂分光光度法</td><td>方法验证</td><td>检出限</td><td>纯水 + 低浓度基体（示例：某污水处理厂出水）</td><td>按方法标准规定</td><td>示例值 0.02 mg/L（示例数据）</td><td>通过（示例）</td><td>王××/吴××/张×× 2026-11-28</td><td>YL-2026-1109-03</td></tr><tr><td>2</td><td>HJ 962-2018 土壤 pH 值的测定 电位法</td><td>方法确认</td><td>准确度 + 精密度</td><td>标准物质 + 平行样</td><td>按方法标准规定</td><td>示例值 偏差 1.2%（示例数据）</td><td>通过（示例）</td><td>孙××/吴××/张×× 2026-11-28</td><td>YL-2026-1109-04</td></tr><tr><td>3</td><td>拟采用 ICP-AES 法（铜）</td><td>方法验证</td><td>未开展</td><td>—</td><td>—</td><td>—</td><td>未开展：不满足首次使用前完成验证的要求</td><td>—</td><td>—</td></tr></tbody></table>
+<p class="note">附注：示例行中的实测值与日期均为演示用虚构数据，不得作为任何机构的方法验证结果使用。真实使用时「实测结果」列粘贴原始记录编号即可。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T05">复制全文</button> <button class="btn ghost" data-print="T05">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T06">
+<div class="hd"><span class="t"><span class="id">T06</span>样品流转与保存记录</span><span class="no-print"><button class="btn" data-copy="T06">复制全文</button> <button class="btn ghost" data-print="T06">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>支撑样品从采样到实验室分析的全流程可追溯，包括交接时间、保存条件与留样处置。样品流转断链是评审现场最容易被一票否决的环节。</div><div><b>适用阶段：</b>阶段一（核查）、阶段二（整改落实）</div><div><b>关联规则严重级：</b><span class="sev">阻断（ENV-2025-019-05 标识与流转全程可追溯）；严重（ENV-2025-019-02 保存运输措施与环境条件记录、ENV-2025-019-03 接收三项检查齐全、ENV-BAS-06 样品流转与保存条件记录）；一般（ENV-2025-019-01 样品分区存放并有明显标识、ENV-2025-019-04 拒收与偏离在报告中注明）</span></div><div><b>填写提示：</b>保存温度与时限必须落到具体数值，不能写「按标准保存」；接收三项检查指外观、数量与封装状态与保存条件核对。示例中的采样对象取自试点排污单位「郑州裕中能源有限责任公司」（排口信息来自已核实的排污许可证），但采样记录本身为虚构示例数据。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">样品编号　｜　采样点位与排口　｜　采样时间　｜　样品类别与形态　｜　容器材质　｜　保存条件（温度/时限）　｜　运输方式与时长　｜　交接人/接收人　｜　接收时状态确认　｜　留样期限与销毁记录</p>
+<h4>样品流转与保存记录（示例行）</h4>
+<table class="grid"><thead><tr><th>样品编号</th><th>采样点位与排口</th><th>采样时间</th><th>样品类别与形态</th><th>容器材质</th><th>保存条件</th><th>运输方式与时长</th><th>交接人/接收人</th><th>接收时状态确认</th><th>留样期限与销毁记录</th></tr></thead><tbody><tr><td>YP20261115-01</td><td>郑州裕中能源有限责任公司 废水总排口 DW004</td><td>2026-11-15 09:40</td><td>废水 水样</td><td>500 mL 玻璃瓶</td><td>4 ℃ 冷藏，24 h 内分析</td><td>冷藏箱，2 h</td><td>采样 王××/李×× → 样品管理员 郑××</td><td>外观、数量、封装、温度四项均符合</td><td>留样 30 d，销毁待记录</td></tr><tr><td>YP20261115-02</td><td>郑州裕中能源有限责任公司 DA001 燃煤锅炉烟气</td><td>2026-11-15 10:20</td><td>废气 滤膜</td><td>采样头 + 滤膜</td><td>常温避光，7 d</td><td>常温运输 3 h</td><td>采样 赵××/王×× → 样品管理员 郑××</td><td>封装完好，滤膜无破损</td><td>留样 30 d，销毁待记录</td></tr></tbody></table>
+<p class="note">填写口径：交接人与接收人分别签名，不允许一人代签两栏；接收时间与接收状态必须同栏出现，缺时间即视为流转断点。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T06">复制全文</button> <button class="btn ghost" data-print="T06">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T07">
+<div class="hd"><span class="t"><span class="id">T07</span>原始记录模板（含完整追溯字段与签名栏）</span><span class="no-print"><button class="btn" data-copy="T07">复制全文</button> <button class="btn ghost" data-print="T07">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>统一现场与分析原始记录的字段、留痕方式和签名方式，保证「从报告能反查到采样与实验室环节」，且记录一经形成不可无痕更改。</div><div><b>适用阶段：</b>阶段二（阶段一核查）</div><div><b>关联规则严重级：</b><span class="sev">阻断（ENV-2025-015-01 记录更改全程留痕且不可改、ENV-CASE-01 记录不可追溯、ENV-CASE-04 原始记录与报告不一致）；严重（ENV-2025-015-02 仪器数据与谱图以不可更改电子记录保存、ENV-BAS-04 记录可追溯到采样与实验室环节）；一般（ENV-2025-014-01 电子文件全生命周期受控）</span></div><div><b>填写提示：</b>本模板只规定字段与留痕方式，不规定任何检测数值的填写内容；数值由机构检测人员按方法标准填写。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">记录编号　｜　任务/合同号　｜　样品编号　｜　采样或实验日期时间　｜　地点/排口　｜　方法编号　｜　仪器编号　｜　试剂/标准物质批号　｜　环境条件（温度/湿度）　｜　原始读数与单位　｜　计算过程引用　｜　质控结果　｜　检测人/复核人/审核人签名　｜　更改留痕记录</p>
+<h4>原始记录字段与签名栏（示例填写行）</h4>
+<table class="grid"><thead><tr><th>字段</th><th>填写内容（示例）</th><th>必填</th><th>常见错误</th></tr></thead><tbody><tr><td>记录编号</td><td>YL-2026-1115-01</td><td>是</td><td>编号不连续、跨年重号</td></tr><tr><td>任务/合同号</td><td>HT-2026-1108-03</td><td>是</td><td>缺任务号导致无法反查委托</td></tr><tr><td>样品编号</td><td>YP20261115-01</td><td>是</td><td>与流转单样品号不一致</td></tr><tr><td>采样或实验日期时间</td><td>2026-11-15 09:40 至 15:10</td><td>是</td><td>只写日期不写时刻</td></tr><tr><td>地点/排口</td><td>郑州裕中能源有限责任公司 废水总排口 DW004</td><td>是</td><td>只写「厂区」不写到排口</td></tr><tr><td>方法编号</td><td>HJ 535-2009</td><td>是</td><td>写方法名称不写编号与年号</td></tr><tr><td>仪器编号</td><td>SB-001</td><td>是</td><td>写型号不写唯一编号</td></tr><tr><td>试剂/标准物质批号</td><td>显色剂批号 A20261007；标准物质证书号 RM-2025-118</td><td>是</td><td>缺批号导致有效期无法核</td></tr><tr><td>环境条件</td><td>实验室 23.4 ℃ / 46 %RH</td><td>是</td><td>空白</td></tr><tr><td>原始读数与单位</td><td>吸光度 0.312（示例数据）</td><td>是</td><td>只填计算结果不填原始读数</td></tr><tr><td>计算过程引用</td><td>计算见 YL-2026-1115-01 附页 2</td><td>是</td><td>无法复算</td></tr><tr><td>质控结果</td><td>平行样 RSD 1.8 %，加标回收 96 %（示例数据）</td><td>是</td><td>质控未与样品关联</td></tr><tr><td>检测人/复核人/审核人签名</td><td>王×× / 吴×× / 张××</td><td>是</td><td>缺复核或代签</td></tr><tr><td>更改留痕记录</td><td>原值 0.312 划改并签章注明日期与原因</td><td>有更改时必填</td><td>涂改无痕或撕页重写</td></tr></tbody></table>
+<p class="note">留痕规则：纸质记录错误时单横线划改，保留原值可辨，划改处由本人签名并注明日期与原因；电子记录须保留修改前内容、修改人、时间与原因，不得覆盖。电子仪器数据与谱图以只读方式归档，不得以导出图片方式替代原始数据文件。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T07">复制全文</button> <button class="btn ghost" data-print="T07">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T08">
+<div class="hd"><span class="t"><span class="id">T08</span>质控计划与质控样台账</span><span class="no-print"><button class="btn" data-copy="T08">复制全文</button> <button class="btn ghost" data-print="T08">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>把每种方法的质控类型、频次、控制限来源和失控处置固定下来，避免评审现场被问「这条样品的质控在哪」。</div><div><b>适用阶段：</b>阶段二（阶段一核查）</div><div><b>关联规则严重级：</b><span class="sev">严重（ENV-2025-020-01 质控措施覆盖全流程）；一般（ENV-2025-020-02 按标准或质控数据制定控制限、ENV-BAS-05 质控样与平行样覆盖）</span></div><div><b>填写提示：</b>控制限来源一列必须写清是方法标准规定还是本实验室质控数据统计得出，不得留空。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">质控编号　｜　质控类型（空白/平行/加标/标准曲线/基体加标）　｜　对应方法与批次　｜　质控样编号　｜　加标量/浓度　｜　控制限来源　｜　回收率或相对偏差　｜　判定（合格/可疑/失控）　｜　失控处置与影响评估　｜　关联样品编号</p>
+<h4>质控计划与质控样台账（示例行）</h4>
+<table class="grid"><thead><tr><th>质控编号</th><th>质控类型</th><th>对应方法与批次</th><th>质控样编号</th><th>加标量/浓度</th><th>控制限来源</th><th>回收率或相对偏差</th><th>判定</th><th>失控处置与影响评估</th><th>关联样品编号</th></tr></thead><tbody><tr><td>QC-2026-1115-01</td><td>方法空白</td><td>HJ 535-2009 / B20261115</td><td>空白 KB-1115</td><td>—</td><td>方法标准规定</td><td>吸光度 0.004（示例数据）</td><td>合格</td><td>—</td><td>YP20261115-01</td></tr><tr><td>QC-2026-1115-02</td><td>平行样</td><td>HJ 535-2009 / B20261115</td><td>平行 PY-1115</td><td>—</td><td>实验室质控数据（近 12 个月均值 ±3s）</td><td>RSD 1.8 %（示例数据）</td><td>合格</td><td>—</td><td>YP20261115-01</td></tr><tr><td>QC-2026-1115-03</td><td>基体加标</td><td>HJ 535-2009 / B20261115</td><td>加标 JF-1115</td><td>0.50 mg/L</td><td>方法标准规定</td><td>回收率 96 %（示例数据）</td><td>合格</td><td>—</td><td>YP20261115-01</td></tr><tr><td>QC-2026-1115-04</td><td>空白</td><td>颗粒物 / B20261115</td><td>空白 KB-1116</td><td>—</td><td>方法标准规定</td><td>未做</td><td>缺失</td><td>该批次颗粒物结果须复测或标注待定，不得直接出报告</td><td>YP20261115-02</td></tr></tbody></table>
+<p class="note">失控处置规则：判定可疑或失控时，须写明受影响样品范围、是否作废、复测结果与批准人；处置结论由机构质量负责人签，顾问仅核对处置链是否闭合。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T08">复制全文</button> <button class="btn ghost" data-print="T08">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T09">
+<div class="hd"><span class="t"><span class="id">T09</span>期间核查计划与记录表</span><span class="no-print"><button class="btn" data-copy="T09">复制全文</button> <button class="btn ghost" data-print="T09">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>固定期间核查的方法、周期与触发条件，证明设备在两次检定/校准之间的状态受控。</div><div><b>适用阶段：</b>阶段二</div><div><b>关联规则严重级：</b><span class="sev">一般（ENV-BAS-08 期间核查记录）；与 ENV-BAS-03（设备证书有效期内，阻断）联动判断</span></div><div><b>填写提示：</b>核查方式须与设备量值特性匹配：天平以核查砝码为主，光谱类可用核查标准物质比对，采样仪可用流量或时间核查。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　设备名称与编号　｜　核查方式（核查标准/仪器比对/加标回收/留样复测）　｜　核查周期与触发条件　｜　计划实施日期　｜　实际核查结果　｜　偏差与处置　｜　核查人/复核人　｜　关联记录编号</p>
+<h4>期间核查计划与记录表（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>设备名称与编号</th><th>核查方式</th><th>核查周期与触发条件</th><th>计划实施日期</th><th>实际核查结果</th><th>偏差与处置</th><th>核查人/复核人</th><th>关联记录编号</th></tr></thead><tbody><tr><td>1</td><td>紫外可见分光光度计 SB-001</td><td>核查标准物质比对</td><td>季度；或大批量分析、超出校准周期使用前</td><td>2026-11-12</td><td>示值偏差 0.6 %（示例数据）</td><td>在允许范围内，无处置</td><td>王×× / 吴××</td><td>JC-2026-1112-01</td></tr><tr><td>2</td><td>酸度计 SB-004</td><td>标准缓冲液核查</td><td>季度</td><td>2026-11-12</td><td>pH 偏差 0.03（示例数据）</td><td>在允许范围内，无处置</td><td>孙×× / 吴××</td><td>JC-2026-1112-02</td></tr><tr><td>3</td><td>电感耦合等离子体发射光谱仪 SB-002</td><td>—</td><td>证书已过期，暂不适用</td><td>—</td><td>—</td><td>先完成检定/校准再纳入期间核查计划</td><td>—</td><td>—</td></tr><tr><td>4</td><td>烟尘采样仪 SB-003</td><td>流量核查</td><td>季度</td><td>2026-11-12</td><td>未执行</td><td>无编号无证书，先补台账与证书</td><td>—</td><td>—</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T09">复制全文</button> <button class="btn ghost" data-print="T09">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T10">
+<div class="hd"><span class="t"><span class="id">T10</span>环境设施监控记录表</span><span class="no-print"><button class="btn" data-copy="T10">复制全文</button> <button class="btn ghost" data-print="T10">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>证明实验室功能分区、样品储存与关键区域的环境条件受控并有连续记录，是场所类评价的证据。</div><div><b>适用阶段：</b>阶段一（核查）、阶段二（整改）、阶段三（季度复核）</div><div><b>关联规则严重级：</b><span class="sev">一般（ENV-BAS-07 环境设施监控、ENV-2025-019-02 保存运输措施与环境条件记录）</span></div><div><b>填写提示：</b>限值来源写清来自方法标准、场所规范还是内部控制文件；无自动记录设施时，说明人工记录频次与责任人。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　监控区域（实验室/仪器室/样品间/天平室）　｜　监控参数（温度/湿度/洁净度/压差）　｜　限值来源　｜　监控方式（自动记录/人工记录）　｜　监测值　｜　超限处置　｜　责任人</p>
+<h4>环境设施监控记录表（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>监控区域</th><th>监控参数</th><th>限值来源</th><th>监控方式</th><th>监测值</th><th>超限处置</th><th>责任人</th></tr></thead><tbody><tr><td>1</td><td>仪器室</td><td>温度</td><td>内部控制文件（示例：18–26 ℃）</td><td>自动记录</td><td>23.4 ℃（示例数据）</td><td>无</td><td>郑××</td></tr><tr><td>2</td><td>仪器室</td><td>湿度</td><td>内部控制文件（示例：≤60 %RH）</td><td>自动记录</td><td>46 %RH（示例数据）</td><td>无</td><td>郑××</td></tr><tr><td>3</td><td>天平室</td><td>温度波动</td><td>内部控制文件（示例：≤±2 ℃/h）</td><td>自动记录</td><td>±0.6 ℃/h（示例数据）</td><td>无</td><td>郑××</td></tr><tr><td>4</td><td>样品间</td><td>洁净度/洁净区状态</td><td>内部控制文件（示例：定期清洁并留痕）</td><td>人工记录</td><td>清洁记录缺失</td><td>补做并列入季度必办</td><td>郑××</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T10">复制全文</button> <button class="btn ghost" data-print="T10">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T11">
+<div class="hd"><span class="t"><span class="id">T11</span>评审现场预演问答卡（按评审员抽查路径编排）</span><span class="no-print"><button class="btn" data-copy="T11">复制全文</button> <button class="btn ghost" data-print="T11">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>把评审员的抽查路径编排成问答脚本，让客户在被问到的那一刻能当场调出对应证据。这是阶段三件套之一。</div><div><b>适用阶段：</b>阶段二（交付）、阶段三（年度更新）</div><div><b>关联规则严重级：</b><span class="sev">全严重级汇总：阻断（ENV-CASE-01、ENV-2025-019-05、ENV-BAS-03、ENV-2025-023-01、ENV-CASE-04、ENV-2025-015-01、ENV-CNAS-711-03）、严重（ENV-CASE-02、ENV-CASE-03、ENV-2025-016-01、ENV-2025-020-01、ENV-BAS-01、ENV-BAS-02、ENV-BAS-04、ENV-BAS-06、ENV-BAS-09、ENV-2025-021-03、ENV-2025-022-01）</span></div><div><b>填写提示：</b>完整 24 组问答见本文件「评审现场预演问答脚本」章节，本模板是空白框架，用于机构自行补写机构专属答案与证据位置。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">抽查路径编号　｜　评审员可能的提问　｜　我方应对口径　｜　必须当场调出的证据　｜　证据位置（系统模块/纸质柜/文件夹编号）　｜　责任人　｜　备用证据</p>
+<h4>评审现场预演问答卡（空白框架，示例两行）</h4>
+<table class="grid"><thead><tr><th>抽查路径编号</th><th>评审员可能的提问</th><th>我方应对口径</th><th>必须当场调出的证据</th><th>证据位置</th><th>责任人</th><th>备用证据</th></tr></thead><tbody><tr><td>P-01 记录追溯</td><td>请提供这份报告对应的采样原始记录与实验室分析原始记录。</td><td>先说明本机构原始记录与报告的对应关系，再按记录编号逐级调取。</td><td>报告原件 + 采样原始记录 + 分析原始记录 + 谱图文件</td><td>电子记录系统：任务号 → 样品号 → 记录号；纸质：记录柜 A-3</td><td>档案管理员（示例：郑××）</td><td>同批次第二份样本的三件套，用于证明不是孤例</td></tr><tr><td>P-02 人员能力</td><td>氨氮由谁检测？是否持有相应方法授权？</td><td>当场出示人员授权矩阵对应行与上岗证。</td><td>人员持证与授权矩阵 + 证书扫描件 + 签字样备案</td><td>人员档案盒 B-1</td><td>技术负责人（示例：张××）</td><td>同方法第二名授权人员（满足至少两人覆盖）</td></tr></tbody></table>
+<p class="note">使用方式：每组问答由客户内部角色（技术负责人、质量负责人、档案管理员、检测人员）分别扮演提问方与应答方各演练一次；应答必须在 3 分钟内调出证据，超时即记为该路径未通过，需重新演练。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T11">复制全文</button> <button class="btn ghost" data-print="T11">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T12">
+<div class="hd"><span class="t"><span class="id">T12</span>差距报告模板</span><span class="no-print"><button class="btn" data-copy="T12">复制全文</button> <button class="btn ghost" data-print="T12">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>阶段一主交付物，也是阶段三复评前再用的诊断表。按严重级分组，逐条给出依据条款号、不符合判定与需要补齐的证据。</div><div><b>适用阶段：</b>阶段一、阶段二（过程跟踪）、阶段三（复评版）</div><div><b>关联规则严重级：</b><span class="sev">全严重级汇总</span></div><div><b>填写提示：</b>依据等级必须原样带出：已取得原文的补充要求条款标注「原文已核（生态环境部官网公开 PDF）」，CNAS 与案例集锦、通用基线标注「依据公开转述整理，待原文校对」，未取得原文的条款只写占位说明。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">编号　｜　严重级（阻断/严重/一般/提示）　｜　依据条款号与来源　｜　不符合判定　｜　需要补齐的证据　｜　责任角色　｜　建议期限　｜　状态</p>
+<h4>差距报告条目（示例行，与预检工具示例档案结果一致）</h4>
+<table class="grid"><thead><tr><th>编号</th><th>严重级</th><th>依据条款号与来源</th><th>不符合判定</th><th>需要补齐的证据</th><th>责任角色</th><th>建议期限</th><th>状态</th></tr></thead><tbody><tr><td>GAP-01</td><td>阻断</td><td>第十九条（补充要求 2025，原文已核）</td><td>样品标识与流转未做到全程可追溯，接收与保存条件记录不完整</td><td>全链条流转单（采样—交接—接收—留样—销毁）+ 保存温度记录</td><td>样品管理员</td><td>10 个工作日</td><td>未开始</td></tr><tr><td>GAP-02</td><td>阻断</td><td>第二十三条及附录 2（补充要求 2025，原文已核）</td><td>拟申请类别的附录 2 基础项目未齐备</td><td>标准名与基础项目名的等价映射表 + 缺项补齐方案</td><td>技术负责人</td><td>5 个工作日</td><td>未开始</td></tr><tr><td>GAP-03</td><td>阻断</td><td>CNAS-CL01 第 7.11 条（7.11.3，依据公开转述整理，待原文校对）</td><td>数据备份缺少异地副本与恢复演练记录</td><td>备份策略文件 + 异地副本清单 + 恢复演练记录</td><td>质量负责人</td><td>15 个工作日</td><td>未开始</td></tr><tr><td>GAP-04</td><td>阻断</td><td>场景：原始记录与报告不一致（案例集锦，依据公开转述整理，待原文校对）</td><td>实验室分析记录与报告数值不一致，谱图未与报告编号关联</td><td>受影响报告清单 + 逐份复核与更正记录</td><td>质量负责人</td><td>10 个工作日</td><td>未开始</td></tr><tr><td>GAP-05</td><td>阻断</td><td>通用基线：设备检定/校准有效期（依据公开转述整理，待原文校对）</td><td>在用设备证书已过期（SB-002 有效期至 2025-06-30）</td><td>重新检定/校准证书；未取得前该参数从能力表撤下</td><td>设备管理员</td><td>20 个工作日</td><td>未开始</td></tr><tr><td>GAP-06</td><td>严重</td><td>第十八条（补充要求 2025，原文已核）</td><td>采样记录未使用具备定位与授时功能的设备记录点位与时间</td><td>采样记录改版 + 定位授时设备使用说明 + 首批新记录</td><td>检测人员</td><td>15 个工作日</td><td>未开始</td></tr><tr><td>GAP-07</td><td>提示</td><td>工具限制说明：标准现行有效性核验</td><td>方法标准现行有效性未核验，报告不能声明现行有效</td><td>官方标准查新记录或渠道截图（外部核验）</td><td>技术负责人</td><td>评审前</td><td>未开始</td></tr></tbody></table>
+<p class="note">分级口径：阻断＝影响申报资格或直接导致评审否决（附录 2 基础项目缺项、样品追溯断链、证书过期、原始记录与报告不一致、备份缺失）；严重＝明显不符合但可通过整改在期限内消除；一般＝影响体系运行质量；提示＝需外部核验或仅为工具边界说明。四类数量在本示例中为阻断 5、严重 1、一般 0、提示 1，其余条目见预检工具输出。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T12">复制全文</button> <button class="btn ghost" data-print="T12">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T13">
+<div class="hd"><span class="t"><span class="id">T13</span>整改任务书模板</span><span class="no-print"><button class="btn" data-copy="T13">复制全文</button> <button class="btn ghost" data-print="T13">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>把差距报告逐条转成可派工、可验收的任务书：三件套中的第一件，也是客户内部执行的主线文档。</div><div><b>适用阶段：</b>阶段二（交付）、阶段三（残余项延续）</div><div><b>关联规则严重级：</b><span class="sev">全严重级汇总，按每条对应的严重级继承</span></div><div><b>填写提示：</b>整改期限建议按评审整改 30 个工作日倒排；每个任务必须写清「做到什么程度」与「怎么验收」，否则验收时必然扯皮。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">任务编号　｜　对应差距编号　｜　条款号与依据　｜　严重级　｜　整改动作（做什么/谁做/做到什么程度）　｜　责任角色　｜　期限　｜　验证方式　｜　状态（未开始/进行中/待验证/已关闭）　｜　验证人签字</p>
+<h4>整改任务书（示例行）</h4>
+<table class="grid"><thead><tr><th>任务编号</th><th>对应差距编号</th><th>条款号与依据</th><th>严重级</th><th>整改动作</th><th>责任角色</th><th>期限</th><th>验证方式</th><th>状态</th><th>验证人签字</th></tr></thead><tbody><tr><td>R-01</td><td>GAP-01</td><td>第十九条（补充要求 2025，原文已核）</td><td>阻断</td><td>改造样品接收与流转登记：增加接收时间、状态四项确认、留样期限与销毁登记三栏；先在单一方法上试运行 3 批次</td><td>样品管理员 郑××</td><td>2026-12-05</td><td>抽取 3 批次新记录逐字段核对，链路不闭环即退回</td><td>未开始</td><td>—</td></tr><tr><td>R-02</td><td>GAP-04</td><td>场景：原始记录与报告不一致（依据公开转述整理，待原文校对）</td><td>阻断</td><td>对近 12 个月报告做一次全量比对（工具导出 + 人工抽查），出具影响评估与更正记录；谱图与报告编号建立强制关联</td><td>质量负责人 吴××</td><td>2026-12-01</td><td>全量比对表 + 抽样复核 20 份，零差异方关闭</td><td>未开始</td><td>—</td></tr><tr><td>R-03</td><td>GAP-05</td><td>通用基线：设备检定/校准有效期（依据公开转述整理，待原文校对）</td><td>阻断</td><td>SB-002 送检并取得有效证书；证书到位前铜项目从能力表撤下</td><td>设备管理员</td><td>2026-12-10</td><td>证书原件核验 + 能力表版本比对</td><td>未开始</td><td>—</td></tr><tr><td>R-04</td><td>GAP-06</td><td>第十八条（补充要求 2025，原文已核）</td><td>严重</td><td>采样记录模板增加定位与授时字段，明确以具备定位、授时功能的设备记录</td><td>检测人员 王××</td><td>2026-11-30</td><td>首批新记录 5 份，字段完整且与设备日志一致</td><td>未开始</td><td>—</td></tr></tbody></table>
+<p class="note">状态流转：未开始 → 进行中 → 待验证 → 已关闭。只有我方核验证据齐备并签字后才可置为已关闭；客户口头说「改好了」不构成关闭依据。阻断项未全部关闭时，阶段二不予结项。</p>
+<div class="btnrow no-print"><button class="btn" data-copy="T13">复制全文</button> <button class="btn ghost" data-print="T13">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T14">
+<div class="hd"><span class="t"><span class="id">T14</span>复评与年度监督准备清单</span><span class="no-print"><button class="btn" data-copy="T14">复制全文</button> <button class="btn ghost" data-print="T14">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>复评或年度监督前逐项打勾的自查表，覆盖体系、人员、设备、方法、记录、质控、报告、追溯八条线。</div><div><b>适用阶段：</b>阶段三（阶段二结束时可先跑一遍预演）</div><div><b>关联规则严重级：</b><span class="sev">全严重级汇总</span></div><div><b>填写提示：</b>每一项都要能指向一份可现场出示的证据，「有」不是证据，「某柜某格某编号的记录」才是证据。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　检查项　｜　对应规则/条款　｜　证据要求　｜　责任人　｜　计划完成　｜　状态　｜　备注</p>
+<h4>复评与年度监督准备清单（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>检查项</th><th>对应规则/条款</th><th>证据要求</th><th>责任人</th><th>计划完成</th><th>状态</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>能力表与证书范围一致，无超范围出具报告</td><td>ENV-2025-023-01（阻断）</td><td>申报表、证书附表、报告台账三方比对表</td><td>技术负责人</td><td>复评前 25 个工作日</td><td>待办</td><td>—</td></tr><tr><td>2</td><td>每个方法至少 2 名授权人员</td><td>ENV-BAS-02（严重）</td><td>人员持证与授权矩阵</td><td>技术负责人</td><td>复评前 25 个工作日</td><td>待办</td><td>—</td></tr><tr><td>3</td><td>在用设备证书全部在有效期内</td><td>ENV-BAS-03（阻断）</td><td>设备台账与证书有效期台账 + 证书原件</td><td>设备管理员</td><td>复评前 25 个工作日</td><td>待办</td><td>—</td></tr><tr><td>4</td><td>方法首次使用前已完成验证/确认</td><td>ENV-2025-016-01（严重）</td><td>方法验证记录 + 关联原始记录</td><td>检测人员</td><td>复评前 20 个工作日</td><td>待办</td><td>—</td></tr><tr><td>5</td><td>样品全链条可追溯</td><td>ENV-2025-019-05（阻断）</td><td>连续 3 个月流转单与接收记录</td><td>样品管理员</td><td>复评前 20 个工作日</td><td>待办</td><td>—</td></tr><tr><td>6</td><td>原始记录更改留痕可查</td><td>ENV-2025-015-01（阻断）</td><td>含更改的记录样本 5 份</td><td>质量负责人</td><td>复评前 15 个工作日</td><td>待办</td><td>—</td></tr><tr><td>7</td><td>报告三级审核与批准完整</td><td>ENV-BAS-09（严重）</td><td>报告样本 10 份 + 审核记录</td><td>质量负责人</td><td>复评前 15 个工作日</td><td>待办</td><td>—</td></tr><tr><td>8</td><td>质控覆盖全流程并有失控处置</td><td>ENV-2025-020-01（严重）</td><td>质控台账 + 处置记录</td><td>检测人员</td><td>复评前 15 个工作日</td><td>待办</td><td>—</td></tr><tr><td>9</td><td>能力验证覆盖情况可说明</td><td>ENV-BAS-14（一般）</td><td>年度能力验证计划与结果</td><td>质量负责人</td><td>复评前 10 个工作日</td><td>待办</td><td>—</td></tr><tr><td>10</td><td>信息管理系统覆盖全流程并可演示</td><td>ENV-2025-017-01（阻断）</td><td>系统演示脚本 + 备份与恢复演练记录</td><td>质量负责人</td><td>复评前 10 个工作日</td><td>待办</td><td>—</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T14">复制全文</button> <button class="btn ghost" data-print="T14">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T15">
+<div class="hd"><span class="t"><span class="id">T15</span>评审证据交接台账</span><span class="no-print"><button class="btn" data-copy="T15">复制全文</button> <button class="btn ghost" data-print="T15">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>评审前把证据打包、编号、借还登记，避免现场翻箱倒柜导致「找不到=没有」，也避免证据被临时替换。</div><div><b>适用阶段：</b>阶段二（现场评审前）、阶段三（复评前）</div><div><b>关联规则严重级：</b><span class="sev">阻断（ENV-CASE-01 记录不可追溯）</span></div><div><b>填写提示：</b>证据包按评审员抽查路径组织，而不是按部门组织。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">证据包编号　｜　证据名称　｜　对应条款/规则编号　｜　份数与格式　｜　装箱位置　｜　借出时间　｜　借用人　｜　归还时间　｜　完整性确认</p>
+<h4>评审证据交接台账（示例行）</h4>
+<table class="grid"><thead><tr><th>证据包编号</th><th>证据名称</th><th>对应条款/规则编号</th><th>份数与格式</th><th>装箱位置</th><th>借出时间</th><th>借用人</th><th>归还时间</th><th>完整性确认</th></tr></thead><tbody><tr><td>EB-P01-01</td><td>报告—采样记录—分析记录—谱图三件套</td><td>ENV-CASE-01、ENV-CASE-04</td><td>PDF 4 份 + 谱图 2 个</td><td>A 箱 1 层 3 格</td><td>2026-12-15 09:00</td><td>评审组 A</td><td>2026-12-15 11:30</td><td>页码连续，无缺页</td></tr><tr><td>EB-P04-01</td><td>设备台账与检定/校准证书</td><td>ENV-BAS-03（阻断）</td><td>证书扫描 4 份 + 台账 1 份</td><td>A 箱 2 层 1 格</td><td>2026-12-15 09:05</td><td>评审组 A</td><td>2026-12-15 11:30</td><td>与实物一致</td></tr><tr><td>EB-P06-01</td><td>人员持证与授权矩阵 + 证书</td><td>ENV-BAS-01、ENV-BAS-02</td><td>矩阵 1 份 + 证书 8 份</td><td>B 箱 1 层 2 格</td><td>2026-12-15 09:10</td><td>评审组 B</td><td>2026-12-15 12:00</td><td>签字样备案齐全</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T15">复制全文</button> <button class="btn ghost" data-print="T15">打印本模板</button></div>
+</div></div>
+<div class="card" data-filter data-tpl="T16">
+<div class="hd"><span class="t"><span class="id">T16</span>评审现场问题应答记录单</span><span class="no-print"><button class="btn" data-copy="T16">复制全文</button> <button class="btn ghost" data-print="T16">打印本模板</button></span></div>
+<div class="bd">
+<div class="tplmeta"><div><b>用途：</b>记录评审员现场提问、答复要点、调取证据与后续动作，既是现场留痕也是会后整改的输入。</div><div><b>适用阶段：</b>阶段二（评审当天）、阶段三（复评与监督当天）</div><div><b>关联规则严重级：</b><span class="sev">提示（ENV-INFO-02 工具能力边界提示）；现场确认的不符合项按对应规则严重级即时转入 T13</span></div><div><b>填写提示：</b>应答只说能拿证据支撑的话。现场不能调出证据时，如实说明并当场记录，不要口头承诺补齐。</div></div>
+<h4>字段说明（填写口径）</h4>
+<p class="hint">序号　｜　提问时间　｜　评审员提问原文　｜　涉及条款/规则编号　｜　答复要点　｜　调取证据　｜　答复人　｜　评审员反馈　｜　后续动作</p>
+<h4>评审现场问题应答记录单（示例行）</h4>
+<table class="grid"><thead><tr><th>序号</th><th>提问时间</th><th>评审员提问原文</th><th>涉及条款/规则编号</th><th>答复要点</th><th>调取证据</th><th>答复人</th><th>评审员反馈</th><th>后续动作</th></tr></thead><tbody><tr><td>1</td><td>09:20</td><td>请调出 11 月 15 日批次的样品流转记录与接收检查。</td><td>ENV-2025-019-03、ENV-2025-019-05</td><td>按样品编号 YP20261115-01 逐环节调取，接收四项确认齐全</td><td>EB-P01-01</td><td>郑××</td><td>接受</td><td>转入证据包归档，纳入季度巡检抽检对象</td></tr><tr><td>2</td><td>10:05</td><td>ICP 那台仪器的校准证书有效期是多久？</td><td>ENV-BAS-03（阻断）</td><td>证书已于 2025-06-30 过期，铜参数已从能力表撤下并列入整改</td><td>EB-P04-01 + 整改任务 R-03</td><td>张××</td><td>要求出具整改闭环材料</td><td>按 R-03 推进，评审后 5 个工作日内提交闭环证据</td></tr></tbody></table>
+<div class="btnrow no-print"><button class="btn" data-copy="T16">复制全文</button> <button class="btn ghost" data-print="T16">打印本模板</button></div>
+</div></div>
+</section>
+<section id="s4"><h2>4. 评审现场预演问答脚本（24 组）</h2>
+<p class="note">按评审员可能的抽查路径编排，六条线覆盖人员、设备、方法、记录、质控、报告。每组三列：可能提问 / 我方应对 / 必须当场调出的证据。应答口径遵循三条纪律：不承诺评审结果、不代替客户签署结论、拿不出证据就说拿不出。</p>
+<div class="qa" data-filter><div class="qh"><span class="dir">人员</span><span class="no">Q01</span><span>人员方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>贵机构从事该参数检测的人员有多少？是否都与能力表匹配？</td><td>按人员持证与授权矩阵当场报出在岗人数与授权方法覆盖，承认覆盖率不足的方法当场记为待整改，不含糊。</td><td class="ev">人员持证与授权矩阵（T03）、人员名册、上岗证扫描件</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">人员</span><span class="no">Q02</span><span>人员方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>技术负责人和授权签字人的从业年限分别是多少？依据哪一条？</td><td>报出年限，并说明该口径在工具中标注为「条款号待核」，承诺在评审前以原文核对后补充书面说明。</td><td class="ev">职称证书与履历证明、授权签字人授权书（条款号待核项说明）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">人员</span><span class="no">Q03</span><span>人员方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>做氨氮的只有王××一个人吗？有没有备份人员？</td><td>承认当前该方法仅 1 人授权，属 ENV-BAS-02 至少两人覆盖的缺口，当场给出补充授权与考核的时间安排。</td><td class="ev">人员持证与授权矩阵（T03）中该方法行、补充授权计划</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">人员</span><span class="no">Q04</span><span>人员方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>现场在岗人员与名册一致吗？有借人吗？</td><td>说明在岗核对方式与结果；借用人员不计入授权人员，说明依据。</td><td class="ev">签到记录与在岗自查记录（可用内部考勤）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">设备</span><span class="no">Q05</span><span>设备方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>这台 ICP 的校准证书有效期到什么时候？</td><td>如实报出已过期（2025-06-30），说明铜参数已从能力表撤下，整改任务 R-03 已下达。</td><td class="ev">设备台账与证书有效期台账（T04）、整改任务书 R-03</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">设备</span><span class="no">Q06</span><span>设备方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>烟尘采样仪有编号吗？检定证书在哪？</td><td>承认无唯一编号与证书，属设备与能力表不符项，说明整改方案与期限。</td><td class="ev">设备台账（T04）第 3 行、设备实物照片与铭牌</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">设备</span><span class="no">Q07</span><span>设备方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>租借设备怎么保证评审期间可用？</td><td>说明租期覆盖评审期的证明方式与报告载明租用信息的处置口径。</td><td class="ev">租借协议（租期条款）、设备可用性承诺、报告载明租用信息的样例</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">设备</span><span class="no">Q08</span><span>设备方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>期间核查怎么做？多久一次？有没有记录？</td><td>按设备类型分别说明核查方式与周期，调出最近一次核查记录；未开展的设备当场记为待办。</td><td class="ev">期间核查计划与记录表（T09）、最近一次核查记录</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">方法</span><span class="no">Q09</span><span>方法方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>用什么方法？标准号和年号是什么？标准现行有效吗？</td><td>报出方法编号与名称；现行有效性如实回答「格式已核，现行性待官方渠道查新」，不作超范围承诺。</td><td class="ev">方法标准清单、查新记录或渠道截图（ENV-EXT-01 待外部核验）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">方法</span><span class="no">Q10</span><span>方法方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>这个方法什么时候开始用的？验证做过吗？</td><td>报出首次使用时间与验证结论，调出验证记录与关联原始记录；未做的直接列为不符合。</td><td class="ev">方法确认与验证记录表（T05）、关联原始记录编号</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">方法</span><span class="no">Q11</span><span>方法方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>方法验证的检出限、回收率怎么算的？</td><td>说明原始数据与计算过程在原始记录中可复算，调出对应记录页；不背结论只指证据。</td><td class="ev">方法验证原始数据与计算过程文件、原始记录编号</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">方法</span><span class="no">Q12</span><span>方法方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>你们的能力表参数和基础项目名对不上，怎么处理？</td><td>出示人工维护的标准名与基础项目名等价映射表，说明该表需人工确认、不能自动判定等价。</td><td class="ev">等价映射表、映射依据说明（工具提示 ENV-INFO-03）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">记录</span><span class="no">Q13</span><span>记录方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>这份报告对应的采样原始记录在哪？</td><td>按报告号→任务号→样品号→记录号逐级调取，说明系统与纸质的对应关系。</td><td class="ev">报告—采样记录—分析记录—谱图三件套（证据包 EB-P01-01）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">记录</span><span class="no">Q14</span><span>记录方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>这条记录有涂改，怎么证明没改数？</td><td>说明纸质单横线划改保留原值可辨并签名注明的规则，演示一条留痕样本，说明电子记录保留修改前内容与原因。</td><td class="ev">含更改的原始记录样本 5 份、电子记录修改日志</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">记录</span><span class="no">Q15</span><span>记录方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>仪器数据文件在哪？能不能给我原始文件？</td><td>提供只读归档的仪器原始数据与谱图文件，说明不以导出图片替代原始文件。</td><td class="ev">仪器原始数据文件、谱图文件（ENV-2025-015-02）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">记录</span><span class="no">Q16</span><span>记录方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>样品从采样到分析交接了几次？有时间戳吗？</td><td>按样品编号出示流转单，逐环节给出交接人与时刻，说明缺时间即视为断点。</td><td class="ev">样品流转与保存记录（T06）、流转单正本</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">记录</span><span class="no">Q17</span><span>记录方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>留样留多久？怎么销毁？</td><td>报出留样期限与销毁登记方式，调出最近一次销毁记录。</td><td class="ev">留样台账与销毁记录</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">质控</span><span class="no">Q18</span><span>质控方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>这批样品的质控做了哪几种？</td><td>按质控台账列出类型、编号与结果，指出缺失的那一项及其对结果的影响。</td><td class="ev">质控计划与质控样台账（T08）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">质控</span><span class="no">Q19</span><span>质控方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>控制限是怎么来的？</td><td>说明控制限来自方法标准规定还是本实验室质控数据统计，调出统计来源文件。</td><td class="ev">控制限来源文件、质控数据统计表</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">质控</span><span class="no">Q20</span><span>质控方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>有一次质控失控你们怎么处理的？</td><td>调出失控处置记录，说明受影响样品范围、是否作废与复测结果，由质量负责人签。</td><td class="ev">失控处置记录、复测记录、批准签字</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">报告</span><span class="no">Q21</span><span>报告方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>报告谁审核谁批准？三级审核在哪看？</td><td>调出报告样本与审核记录，说明三级审核的岗位与留痕方式。</td><td class="ev">报告样本 10 份、审核记录（ENV-BAS-09）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">报告</span><span class="no">Q22</span><span>报告方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>符合性声明谁签的？他有判定能力吗？</td><td>说明授权签字人的授权范围与判定能力依据，调出授权文件与签字样备案。</td><td class="ev">授权签字人授权书、签字样备案、资格证明</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">报告</span><span class="no">Q23</span><span>报告方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>报告里写清楚用的哪台仪器了吗？</td><td>调出报告样本，核对仪器名称、型号、编号；租借设备同时说明载明情况。</td><td class="ev">报告样本、报告审核记录（ENV-2025-021-01、ENV-2025-021-02）</td></tr></table></div>
+<div class="qa" data-filter><div class="qh"><span class="dir">报告</span><span class="no">Q24</span><span>报告方向</span></div><table><tr><td>评审员可能的提问</td><td>我方应对口径</td><td class="ev">必须当场调出的证据</td></tr><tr><td>记录保存多久？电子记录怎么备份？</td><td>报出保存期限，说明备份频率、异地副本与恢复演练；如演练未做如实说明并列入整改。</td><td class="ev">记录保存期限规定、备份策略与恢复演练记录（ENV-CNAS-711-03）</td></tr></table></div>
+</section>
+<section id="s5"><h2>5. 30/60/90 天落地节奏</h2>
+<p class="note">按周给出动作、产出文档与判据。日期为相对周次，实际排期以客户评审时间轴倒排；评审整改按 30 个工作日计。</p>
+<table class="grid"><thead><tr><th>阶段</th><th>周次</th><th>动作</th><th>产出文档</th><th>判据</th></tr></thead><tbody><tr><td>阶段一 预检</td><td>第 1 周</td><td>启动会：确认申报类别与评审时间轴；下发 T01 客户资料交接清单；锁定方法与设备范围</td><td>T01 交接清单、客户回执</td><td>客户书面确认启动单并指定对接人</td></tr><tr><td>阶段一 预检</td><td>第 2 周</td><td>资料接收与降级判定；现场走查（功能分区、样品间、仪器室）；核对人员与设备实物</td><td>T01 签收版、T03 人员矩阵初稿、T04 设备台账初稿</td><td>资料齐备度达到可判断水平，缺失项全部标注降级方式</td></tr><tr><td>阶段一 预检</td><td>第 3 周</td><td>能力表逐行核查（T02）；在预检工具中跑出差距诊断；比对工具结论与人工判断</td><td>T02 核查表、工具差距报告导出</td><td>每条阻断项有明确依据条款号与证据要求</td></tr><tr><td>阶段一 预检</td><td>第 3 周末</td><td>差距报告与报价建议书定稿；预检结论会</td><td>T12 差距报告、报价建议书</td><td>客户书面确认接收并回复差距清单，进入整改或终止决策</td></tr><tr><td>阶段二 整改陪跑</td><td>第 4 周</td><td>整改启动会：差距逐条转任务（T13）；发布统一原始记录与流转模板</td><td>T13 整改任务书、T07 原始记录模板、T06 流转记录</td><td>每条任务有责任角色、期限与验收方式，客户签字</td></tr><tr><td>阶段二 整改陪跑</td><td>第 5–6 周</td><td>阻断项攻坚：样品流转改造、原始记录留痕、设备检定/校准送检、附录 2 基础项目补齐</td><td>T06、T07、证书、T02 修订版</td><td>全部阻断项状态推进到「待验证」或已关闭</td></tr><tr><td>阶段二 整改陪跑</td><td>第 7 周</td><td>方法验证与质控、期间核查、环境监控落地</td><td>T05、T08、T09、T10</td><td>每种方法有验证记录，质控覆盖全流程，核查有记录</td></tr><tr><td>阶段二 整改陪跑</td><td>第 8 周</td><td>证据打包与借还登记（T15）；现场预演 24 组问答第一轮（T11）</td><td>T15 台账、预演记录</td><td>24 组问答中调证超时不超过 2 组</td></tr><tr><td>阶段二 整改陪跑</td><td>第 9 周</td><td>预演第二轮与复盘；补齐残余严重项；结项报告</td><td>T12 修订版、结项报告</td><td>阻断与严重项全部关闭且证据齐备率 100%</td></tr><tr><td>阶段三 复评订阅</td><td>第 10–12 周（年度第 1 季度）</td><td>年度准备清单启动（T14）；季度巡检 1；人员与设备台账季度复核</td><td>T14 准备清单、季度巡检简报、T03/T04 季度版</td><td>清单完成率与问题闭环率 100%</td></tr><tr><td>阶段三 复评订阅</td><td>第 13–24 周（年度第 2–4 季度）</td><td>每季度巡检一次；能力验证结果跟踪；方法与标准变更影响评估；记录样本轮换抽取</td><td>季度巡检简报（4 份）、方法变更影响评估</td><td>季度简报按时发出，逾期项有升级处理</td></tr><tr><td>阶段三 复评订阅</td><td>复评前 30 个工作日</td><td>复评专项：再跑一轮差距诊断（T12 复评版）；年度版问答卡更新与演练</td><td>T12 复评版、T11 年度版、预演记录</td><td>复评差距报告中阻断项为 0，一般项有处置计划</td></tr><tr><td>阶段三 复评订阅</td><td>复评后 2 周内</td><td>复盘与改进建议；更新下年度订阅范围与报价</td><td>复盘报告、改进建议、下一年度方案</td><td>双方确认下年度服务范围与续订意向</td></tr></tbody></table>
+</section>
+<section id="s6"><h2>6. 与预检工具的衔接</h2>
+<p class="note">已交付的预检工具为单文件离线页面，内嵌 57 条受控规则：阻断 8、严重 24、一般 18、提示 7；依据等级分布为原文已核 28（补充要求 2025 第十四条至十六条、第十七条至二十三条）、依据公开转述整理待原文校对 23（CNAS-CL01 7.11 五条 + 案例集锦四类场景 + 通用基线十四条）、工具限制与需外部核验提示 6。本资料包的严重级取值与工具完全一致。</p>
+<h3>6.1 模板与工具规则的对应关系</h3>
+<table class="grid"><thead><tr><th>本资料包模板</th><th>对应工具规则编号</th><th>严重级口径</th><th>工具中的录入位置</th></tr></thead><tbody><tr><td>T01 客户资料交接清单</td><td>全部规则的证据入口</td><td>缺失项按对应规则严重级回填，不单独定级</td><td>T01 签收后导出缺项清单，逐条映射到工具规则编号</td></tr><tr><td>T02 扩项能力表核查表</td><td>ENV-2025-023-01（阻断）、ENV-CASE-03（严重）、ENV-EXT-01（提示）</td><td>附录 2 基础项目缺项=阻断；设备与能力表不符=严重</td><td>能力表逐行录入工具 scope，工具自动输出基础项目与设备缺口</td></tr><tr><td>T03 人员持证与授权矩阵</td><td>ENV-BAS-01、ENV-BAS-02、ENV-CASE-02、ENV-BAS-11、ENV-BAS-12（严重）</td><td>持证与实际能力不符、方法仅 1 人覆盖均为严重</td><td>staff 表录入后由工具判定授权与覆盖情况</td></tr><tr><td>T04 设备台账与证书有效期台账</td><td>ENV-BAS-03（阻断）、ENV-CASE-03（严重）、ENV-2025-021-01/02</td><td>证书过期=阻断；设备与能力表不符=严重</td><td>equip 表录入证书有效期，工具按评审日期比对</td></tr><tr><td>T05 方法确认与验证记录表</td><td>ENV-2025-016-01（严重）、ENV-2025-016-02（一般）</td><td>首次使用前未验证=严重</td><td>methodVal 字段直接对应工具判定</td></tr><tr><td>T06 样品流转与保存记录</td><td>ENV-2025-019-01～05（其中 019-05 阻断）、ENV-BAS-06（严重）</td><td>流转断链=阻断；保存条件无记录=严重</td><td>records 表的 trace 字段与 recordsCtrl 对应</td></tr><tr><td>T07 原始记录模板</td><td>ENV-2025-015-01（阻断）、ENV-CASE-01（阻断）、ENV-CASE-04（阻断）、ENV-2025-015-02、ENV-BAS-04</td><td>记录不可追溯、原始记录与报告不一致、无痕更改均为阻断</td><td>records 表 raw/trace/consistent 三列逐项判定</td></tr><tr><td>T08 质控计划与质控样台账</td><td>ENV-2025-020-01（严重）、ENV-2025-020-02、ENV-BAS-05（一般）</td><td>质控未覆盖全流程=严重</td><td>qc 字段对应工具的空白、平行、加标、控制限判定</td></tr><tr><td>T09 期间核查计划与记录表</td><td>ENV-BAS-08（一般），与 ENV-BAS-03（阻断）联动</td><td>设备证书有效性优先于期间核查</td><td>equip 表 midterm 字段对应</td></tr><tr><td>T10 环境设施监控记录表</td><td>ENV-BAS-07（一般）、ENV-2025-019-02</td><td>环境监控缺失=一般；保存运输条件无记录=严重</td><td>facility 字段对应工具判定</td></tr><tr><td>T11 评审现场预演问答卡</td><td>全 57 条规则的现场抽查口径</td><td>按严重级优先演练阻断项</td><td>由工具输出的差距条目反向生成问答卡路径</td></tr><tr><td>T12 差距报告模板</td><td>工具差距报告的结构化落表</td><td>严重级取值与工具完全一致</td><td>工具差距报告可直接映射为 T12 行</td></tr><tr><td>T13 整改任务书模板</td><td>工具差距报告的下一环节</td><td>严重级继承，不降级</td><td>T12 每行对应 T13 一条任务</td></tr><tr><td>T14 复评与年度监督准备清单</td><td>全规则 + 监督期特有项</td><td>阻断项为 0 才能进入复评</td><td>复评版重跑工具，比对与上次结论的差异</td></tr><tr><td>T15 评审证据交接台账</td><td>ENV-CASE-01（阻断）</td><td>证据调不出=阻断</td><td>证据包按工具的 evidence_required 字段组织</td></tr><tr><td>T16 评审现场问题应答记录单</td><td>全规则现场确认口径</td><td>现场确认的不符合项当场按对应严重级转入 T13</td><td>现场问题与规则编号一一对应</td></tr></tbody></table>
+<h3>6.2 预检工具 57 条规则 × 本资料包模板 索引</h3>
+<p class="note">下表逐条列出预检工具内嵌的 57 条受控规则、严重级、依据条款与对应模板，可用于核对本资料包与工具的一致性。严重级分布：阻断 8、严重 24、一般 18、提示 7。依据等级分布：原文已核 28、依据公开转述整理待原文校对 23、工具限制与需外部核验提示 6。</p>
+<table class="grid"><thead><tr><th>规则编号</th><th>规则名称</th><th>严重级</th><th>依据条款号</th><th>依据等级</th><th>本资料包对应模板</th></tr></thead><tbody><tr><td>ENV-2025-017-01</td><td>以信息管理系统覆盖监测全流程</td><td>阻断</td><td>第十七条</td><td>原文已核</td><td>T07 原始记录模板、T12 差距报告</td></tr><tr><td>ENV-2025-017-02</td><td>直接采集优先，无法直采时须可追溯</td><td>严重</td><td>第十七条</td><td>原文已核</td><td>T07 原始记录模板、T04 设备台账</td></tr><tr><td>ENV-2025-017-03</td><td>定期数据备份（含异地副本）</td><td>严重</td><td>第十七条</td><td>原文已核</td><td>T12 差距报告、T13 整改任务书</td></tr><tr><td>ENV-2025-017-04</td><td>变更先批准再实施并留痕</td><td>严重</td><td>第十七条</td><td>原文已核</td><td>T13 整改任务书、T12 差距报告</td></tr><tr><td>ENV-2025-017-05</td><td>操作手册与电子表格受控</td><td>一般</td><td>第十七条</td><td>原文已核</td><td>T07 原始记录模板</td></tr><tr><td>ENV-2025-017-06</td><td>外部运维须监督评价</td><td>一般</td><td>第十七条</td><td>原文已核</td><td>T12 差距报告、T14 复评准备清单</td></tr><tr><td>ENV-2025-018-01</td><td>监测方案/采样计划字段完整</td><td>严重</td><td>第十八条</td><td>原文已核</td><td>T02 能力表核查表、T07 原始记录模板</td></tr><tr><td>ENV-2025-018-02</td><td>点位与时间由具备定位、授时的设备记录</td><td>一般</td><td>第十八条</td><td>原文已核</td><td>T07 原始记录模板、T06 样品流转记录</td></tr><tr><td>ENV-2025-018-03</td><td>采样至少 2 名监测人员在场</td><td>严重</td><td>第十八条</td><td>原文已核</td><td>T06 样品流转与保存记录</td></tr><tr><td>ENV-2025-019-01</td><td>样品分区存放并有明显标识</td><td>一般</td><td>第十九条</td><td>原文已核</td><td>T06 样品流转与保存记录</td></tr><tr><td>ENV-2025-019-02</td><td>样品保存运输措施与环境条件记录</td><td>严重</td><td>第十九条</td><td>原文已核</td><td>T06 样品流转与保存记录、T10 环境设施监控记录</td></tr><tr><td>ENV-2025-019-03</td><td>样品接收三项检查齐全</td><td>严重</td><td>第十九条</td><td>原文已核</td><td>T06 样品流转与保存记录</td></tr><tr><td>ENV-2025-019-04</td><td>拒收与偏离在报告中注明</td><td>一般</td><td>第十九条</td><td>原文已核</td><td>T06 样品流转与保存记录、T12 差距报告</td></tr><tr><td>ENV-2025-019-05</td><td>标识与流转全程可追溯</td><td>阻断</td><td>第十九条</td><td>原文已核</td><td>T06 样品流转与保存记录、T15 评审证据交接台账</td></tr><tr><td>ENV-2025-020-01</td><td>质控措施覆盖全流程</td><td>严重</td><td>第二十条</td><td>原文已核</td><td>T08 质控计划与质控样台账</td></tr><tr><td>ENV-2025-020-02</td><td>按标准或质控数据制定控制限</td><td>一般</td><td>第二十条</td><td>原文已核</td><td>T08 质控计划与质控样台账</td></tr><tr><td>ENV-2025-021-01</td><td>报告含主要仪器设备名称、型号、编号</td><td>一般</td><td>第二十一条</td><td>原文已核</td><td>T04 设备台账与证书有效期台账、T12 差距报告</td></tr><tr><td>ENV-2025-021-02</td><td>报告载明租用/借用设备信息</td><td>提示</td><td>第二十一条</td><td>原文已核</td><td>T04 设备台账与证书有效期台账</td></tr><tr><td>ENV-2025-021-03</td><td>符合性声明签字人具备判定能力</td><td>严重</td><td>第二十一条</td><td>原文已核</td><td>T03 人员持证与授权矩阵、T12 差距报告</td></tr><tr><td>ENV-2025-022-01</td><td>归档包完整</td><td>严重</td><td>第二十二条</td><td>原文已核</td><td>T15 评审证据交接台账、T14 复评准备清单</td></tr><tr><td>ENV-2025-022-02</td><td>电子介质替代纸质且保证可读</td><td>一般</td><td>第二十二条</td><td>原文已核</td><td>T15 评审证据交接台账</td></tr><tr><td>ENV-2025-015-01</td><td>记录更改全程留痕且不可改</td><td>阻断</td><td>第十五条</td><td>原文已核</td><td>T07 原始记录模板</td></tr><tr><td>ENV-2025-015-02</td><td>仪器数据与谱图以不可更改电子记录保存</td><td>严重</td><td>第十五条</td><td>原文已核</td><td>T07 原始记录模板、T04 设备台账</td></tr><tr><td>ENV-2025-014-01</td><td>电子文件全生命周期受控</td><td>一般</td><td>第十四条</td><td>原文已核</td><td>T07 原始记录模板、T15 评审证据交接台账</td></tr><tr><td>ENV-2025-014-02</td><td>外来文件受控登记与换版管理</td><td>一般</td><td>第十四条</td><td>原文已核</td><td>T02 能力表核查表、T12 差距报告</td></tr><tr><td>ENV-2025-016-01</td><td>首次使用标准方法前完成方法验证</td><td>严重</td><td>第十六条</td><td>原文已核</td><td>T05 方法确认与验证记录表</td></tr><tr><td>ENV-2025-016-02</td><td>方法验证附全过程原始记录</td><td>一般</td><td>第十六条</td><td>原文已核</td><td>T05 方法确认与验证记录表</td></tr><tr><td>ENV-2025-023-01</td><td>申请类别的附录 2 基础项目齐备</td><td>阻断</td><td>第二十三条及附录 2</td><td>原文已核</td><td>T02 扩项能力表核查表、T14 复评准备清单</td></tr><tr><td>ENV-CNAS-711-01</td><td>功能确认与变更批准文件化</td><td>严重</td><td>7.11.2</td><td>依据公开转述，待原文校对</td><td>T12 差距报告、T13 整改任务书</td></tr><tr><td>ENV-CNAS-711-02</td><td>访问控制与分级授权</td><td>严重</td><td>7.11.2</td><td>依据公开转述，待原文校对</td><td>T03 人员持证与授权矩阵、T12 差距报告</td></tr><tr><td>ENV-CNAS-711-03</td><td>定期与异地备份</td><td>阻断</td><td>7.11.3</td><td>依据公开转述，待原文校对</td><td>T13 整改任务书、T12 差距报告</td></tr><tr><td>ENV-CNAS-711-04</td><td>防篡改、防丢失与完整性应急</td><td>严重</td><td>7.11.3</td><td>依据公开转述，待原文校对</td><td>T12 差距报告、T14 复评准备清单</td></tr><tr><td>ENV-CNAS-711-05</td><td>员工可获取 LIMS 说明书</td><td>一般</td><td>7.11.5</td><td>依据公开转述，待原文校对</td><td>T07 原始记录模板</td></tr><tr><td>ENV-CASE-01</td><td>记录不可追溯场景</td><td>阻断</td><td>场景：记录不可追溯</td><td>依据公开转述，待原文校对</td><td>T07 原始记录模板、T15 评审证据交接台账</td></tr><tr><td>ENV-CASE-02</td><td>人员持证与实际能力不符场景</td><td>严重</td><td>场景：人员持证与实际能力不符</td><td>依据公开转述，待原文校对</td><td>T03 人员持证与授权矩阵</td></tr><tr><td>ENV-CASE-03</td><td>设备与能力表不符场景</td><td>严重</td><td>场景：设备与能力表不符</td><td>依据公开转述，待原文校对</td><td>T02 能力表核查表、T04 设备台账</td></tr><tr><td>ENV-CASE-04</td><td>原始记录与报告不一致场景</td><td>阻断</td><td>场景：原始记录与报告不一致</td><td>依据公开转述，待原文校对</td><td>T07 原始记录模板、T12 差距报告</td></tr><tr><td>ENV-BAS-01</td><td>人员持证上岗与能力授权</td><td>严重</td><td>通用基线：人员持证上岗与能力授权</td><td>通用基线，待原文校对</td><td>T03 人员持证与授权矩阵</td></tr><tr><td>ENV-BAS-02</td><td>每个方法至少 2 人覆盖</td><td>严重</td><td>通用基线：方法人员覆盖</td><td>通用基线，待原文校对</td><td>T03 人员持证与授权矩阵</td></tr><tr><td>ENV-BAS-03</td><td>设备校准/检定证书在有效期内</td><td>阻断</td><td>通用基线：设备检定/校准有效期</td><td>通用基线，待原文校对</td><td>T04 设备台账与证书有效期台账</td></tr><tr><td>ENV-BAS-04</td><td>原始记录可追溯到采样与实验室环节</td><td>严重</td><td>通用基线：记录追溯范围</td><td>通用基线，待原文校对</td><td>T07 原始记录模板</td></tr><tr><td>ENV-BAS-05</td><td>质控样与平行样覆盖</td><td>一般</td><td>通用基线：质控覆盖</td><td>通用基线，待原文校对</td><td>T08 质控计划与质控样台账</td></tr><tr><td>ENV-BAS-06</td><td>样品流转与保存条件记录</td><td>严重</td><td>通用基线：样品流转</td><td>通用基线，待原文校对</td><td>T06 样品流转与保存记录</td></tr><tr><td>ENV-BAS-07</td><td>环境设施监控</td><td>一般</td><td>通用基线：环境设施监控</td><td>通用基线，待原文校对</td><td>T10 环境设施监控记录表</td></tr><tr><td>ENV-BAS-08</td><td>期间核查记录</td><td>一般</td><td>通用基线：期间核查</td><td>通用基线，待原文校对</td><td>T09 期间核查计划与记录表</td></tr><tr><td>ENV-BAS-09</td><td>报告三级审核与批准</td><td>严重</td><td>通用基线：报告审核</td><td>通用基线，待原文校对</td><td>T12 差距报告、T14 复评准备清单</td></tr><tr><td>ENV-BAS-10</td><td>记录保存期限</td><td>一般</td><td>通用基线：记录保存期限</td><td>通用基线，待原文校对</td><td>T14 复评与年度监督准备清单</td></tr><tr><td>ENV-BAS-11</td><td>人员数量与职称结构</td><td>严重</td><td>补充要求（2025）人员配置条款（条款号待核）</td><td>依据公开转述，待原文校对</td><td>T03 人员持证与授权矩阵</td></tr><tr><td>ENV-BAS-12</td><td>技术负责人与授权签字人年限</td><td>严重</td><td>补充要求（2025）技术负责人/授权签字人条款（条款号待核）</td><td>依据公开转述，待原文校对</td><td>T03 人员持证与授权矩阵</td></tr><tr><td>ENV-BAS-13</td><td>租借与委外管理</td><td>一般</td><td>通用基线：租借与委外</td><td>通用基线，待原文校对</td><td>T04 设备台账与证书有效期台账</td></tr><tr><td>ENV-BAS-14</td><td>能力验证覆盖</td><td>一般</td><td>通用基线：能力验证</td><td>通用基线，待原文校对</td><td>T14 复评与年度监督准备清单</td></tr><tr><td>ENV-INFO-01</td><td>人员信息录入完整性提示</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T01 客户资料交接清单</td></tr><tr><td>ENV-INFO-02</td><td>工具能力边界提示</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T16 评审现场问题应答记录单</td></tr><tr><td>ENV-INFO-03</td><td>基础项目映射需人工维护提示</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T02 扩项能力表核查表</td></tr><tr><td>ENV-EXT-01</td><td>标准现行有效性核验（需外部核验）</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T02 扩项能力表核查表、T04 设备台账</td></tr><tr><td>ENV-EXT-02</td><td>省市评审口径差异核验（需外部核验）</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T12 差距报告、T14 复评准备清单</td></tr><tr><td>ENV-EXT-03</td><td>报告赋码与监管平台上传要求（需外部核验）</td><td>提示</td><td>—</td><td>工具限制说明</td><td>T12 差距报告</td></tr></tbody></table>
+<h3>6.3 从工具输出到整改任务书：七步</h3>
+<table class="grid"><thead><tr><th>步骤</th><th>动作</th><th>操作要点</th></tr></thead><tbody><tr><td>1</td><td>用预检工具载入机构档案</td><td>在工具的机构档案页填人员、设备、方法、能力表与记录样本，或点「载入示例机构数据」先跑通流程</td></tr><tr><td>2</td><td>选择规则集版本</td><td>按评审日期选择口径：2026-01-01 及以后用 2025 版补充要求，之前自动切 2018 口径，30 条补充要求规则退出判定</td></tr><tr><td>3</td><td>跑出差距诊断</td><td>工具输出按严重级分组的差距报告；示例档案跑出 37 条不符合，其中阻断 5 条</td></tr><tr><td>4</td><td>把差距报告转成 T12</td><td>T12 的列与工具输出字段一一对应：编号=规则编号、严重级=工具严重级、依据条款号=工具 basis.clause_no、需要补齐的证据=工具 evidence_required、责任角色与建议期限由顾问补填</td></tr><tr><td>5</td><td>T12 转成 T13 任务书</td><td>每条差距生成一条任务，继承严重级；阻断项未关闭不结项</td></tr><tr><td>6</td><td>在工具里增补规则</td><td>规则以 JSON 内嵌存储，可增删改启停、导入导出，不改代码；新增规则时至少补齐 rule_id、severity、basis（含 source_title / clause_no / evidence_level）、logic.expression 与 evidence_required，表达式使用工具受限 DSL，禁止 eval</td></tr><tr><td>7</td><td>规则依据校对待回写</td><td>工具中标「依据公开转述整理，待原文校对」的 23 条（CNAS 5 条 + 案例集锦 4 条 + 通用基线 14 条），以及人员数量、职称比例、负责人年限口径的条款号，取得原文后逐条回写 basis 并复核严重级</td></tr></tbody></table>
+<div class="warn"><b>规则增补与依据回写</b><br>工具规则以 JSON 内嵌存储，可增删改启停、导入导出，不改代码即可扩充。新增规则时至少补齐 rule_id、severity、basis（source_title / clause_no / standard_version / effective_from / evidence_level）、logic.expression 与 evidence_required；表达式使用工具自带的受限 DSL，禁止 eval，以保证确定性与可重放。工具中标「依据公开转述整理，待原文校对」的 23 条规则，以及人员数量、职称比例、负责人年限口径的条款号，在取得原文后需逐条回写 basis 字段并复核严重级，同步更新本资料包附录 C。</div>
+</section>
+<section id="s7"><h2>7. 附录 A：对外报价与合同要点清单</h2>
+<p class="note">只写条款清单与风险提示。金额仅作为待验证区间出现，不写死价。</p>
+<table class="grid"><thead><tr><th>条款项</th><th>要点与风险提示</th></tr></thead><tbody><tr><td>报价结构</td><td>按阶段分别报价，不打包；阶段间价格不自动沿用，续订另议</td></tr><tr><td>报价组成</td><td>顾问人日 + 差旅与食宿（实际发生据实结算，预估上限单列）+ 第三方检测或校准费用（客户承担，不含在服务费内）</td></tr><tr><td>付款节点</td><td>阶段启动预付 40 %，中期交付付 40 %，结项付 20 %；阶段二可按月分段</td></tr><tr><td>报价有效期</td><td>自报价单出具日起 30 日；超期需重新核价</td></tr><tr><td>交付范围</td><td>以本资料包列明的交付物清单为准；清单外新增产物按人日另计</td></tr><tr><td>客户配合义务</td><td>指定对接人、按期提供资料、安排现场、授权查阅与抽样；因客户配合不到位造成的延期不计入服务周期</td></tr><tr><td>验收方式</td><td>以交付判据（差距报告确认、任务书关闭率、证据齐备率）为验收依据；客户 5 个工作日内未提出书面异议视为确认</td></tr><tr><td>知识产权</td><td>模板与方法的著作权归服务方，客户获准在自身机构范围内使用与修改；不得对外转售或作为第三方产品分发</td></tr><tr><td>保密</td><td>客户资料仅用于本次服务，保密义务在服务结束后继续有效；资料处理与销毁按客户要求执行</td></tr><tr><td>评审结果责任</td><td>评审结论由资质认定部门与评审组作出，服务方不对评审结果作出承诺或保证</td></tr><tr><td>服务边界</td><td>不代替客户作出方法验证、能力验证评价、内审与管理评审结论；这些结论由客户相应岗位人员签署</td></tr><tr><td>有效期与变更</td><td>阶段三订阅按年计，标准更新带来的规则维护含在订阅内；新增类别或新增方法另计</td></tr><tr><td>终止</td><td>任一方可提前 10 个工作日书面终止，已完成部分按人日结算，未开始部分不予退款</td></tr><tr><td>违约与责任上限</td><td>服务方责任上限为该阶段已收服务费总额；因客户提供的记录不实导致的结论偏差不属服务方责任</td></tr></tbody></table>
+</section>
+<section id="s7b"><h2>8. 附录 B：风险红线</h2>
+<p class="note">以下十条为不可越过的边界，写进服务协议并在每次交付物上自检。</p>
+<table class="grid"><thead><tr><th>红线</th><th>具体要求</th></tr></thead><tbody><tr><td>不得宣称完全符合</td><td>任何阶段交付物不得写「完全符合准则」「保证通过评审」「无不符合项」。结论一律写成「依据某条款，本项证据链完整/存在缺口」，并标注依据等级与核对状态。</td></tr><tr><td>不得伪造记录与数据</td><td>严禁事后补造原始记录、倒填时间、编造质控数据、修改已签发记录不留痕。这既是合规红线，也是刑事风险，服务方在证据复核时发现此类情况应立即停止服务并书面告知客户。</td></tr><tr><td>评审结果责任切分</td><td>服务方只对服务范围内的过程与交付物质量负责；评审结论由评审机构作出。合同中写明这一点，避免客户把「整改陪跑通过」理解为「评审必然通过」。</td></tr><tr><td>依据等级不得混用</td><td>已取得官方原文的条款（补充要求 2025 第十四条至十六条、第十七条至二十三条）标注「原文已核（生态环境部官网公开 PDF）」；CNAS-CL01 7.11、评审案例集锦四类场景、通用基线标注「依据公开转述整理，待原文校对」；未取得原文的条款（评审指导书附件 2 全文、RB/T 264-2026 条款正文、赋码编码规则、各地监管上传协议）只写占位说明，不得编造条款号与条文内容。</td></tr><tr><td>不得代客户签署结论</td><td>方法验证结论、能力验证评价、内审与管理评审结论由客户相应岗位签署；服务方提供格式与复核意见，不代签、不代做。</td></tr><tr><td>不得承诺可核验外部信息</td><td>工具对标准现行有效性只能输出「格式正确、待核验」；不得在交付物中写「现行有效」除非有官方查新证据。</td></tr><tr><td>示例数据须标明为虚构</td><td>本资料包中「中原环境检测（示例·虚构数据）」为演示机构，其人员、设备、证书号、检测数值均为虚构；对外提供资料包时不得删去示例行的虚构标注。</td></tr><tr><td>价格区间为假设</td><td>3–8 万 / 8–20 万 / 3–6 万每年为内部定价假设区间，未经市场验证，不得作为对外报价或承诺；对外一律以书面报价单为准。</td></tr><tr><td>客户记录倒填的识别</td><td>凡发现记录时间早于实际执行时间、笔迹或打印特征异常、批量整改痕迹明显，应书面提示客户并建议暂停相关业务，不得协助补齐。</td></tr><tr><td>数据不外流</td><td>客户档案与证据材料在本地处理，不上传外部服务；资料包与预检工具均为离线单文件，无网络调用。</td></tr></tbody></table>
+</section>
+<section id="s7c"><h2>9. 附录 C：待取得依据与占位清单</h2>
+<p class="note">以下资料尚未取得原文。在取得之前，相关结论一律写成「待核验」或占位说明，不得编造条款号与条文内容。</p>
+<table class="grid"><thead><tr><th>待取得资料</th><th>当前状态</th><th>对应索取编号</th><th>影响的模板或规则</th></tr></thead><tbody><tr><td>《检验检测机构资质认定评审指导书》附件 2 全文</td><td>未取得</td><td>E01</td><td>T02 基础项目覆盖列、T14 第 1 项</td></tr><tr><td>RB/T 264-2026 条款正文</td><td>未取得</td><td>E02</td><td>相关严重级条目的引用</td></tr><tr><td>CNAS-CL01:2023 第 7.11 条原文</td><td>未取得原文（现为公开转述）</td><td>E03</td><td>ENV-CNAS-711-01～05、T07 留痕字段</td></tr><tr><td>评审案例集锦四类不符合场景原文</td><td>未取得原文（现为公开转述）</td><td>E04</td><td>ENV-CASE-01～04、T11 对应问答</td></tr><tr><td>监测机构通用基线各项出处</td><td>未取得原文（现为公开转述）</td><td>E05</td><td>ENV-BAS-01～14、T03/T04 引用列</td></tr><tr><td>人员数量≥20、中级及以上≥25% 的条款号</td><td>口径已知，条款号待核</td><td>E06</td><td>T03、T14 第 2 项</td></tr><tr><td>技术负责人 8 年、授权签字人 6 年 的条款号</td><td>口径已知，条款号待核</td><td>E06</td><td>T03、T14 第 2 项</td></tr><tr><td>报告赋码编码规则与各地监管平台上传协议</td><td>未取得</td><td>E07 / E14</td><td>T12 提示项、ENV-EXT-03</td></tr><tr><td>受理部门关于扩项范围划分（是否须满足附录 2 全部基础项目）的书面答复</td><td>未取得</td><td>E09</td><td>T02 与 ENV-2025-023-01 判定条件</td></tr><tr><td>方法标准现行有效性查新渠道</td><td>未取得</td><td>E08</td><td>T04、T12 提示项、ENV-EXT-01</td></tr></tbody></table>
+<div class="warn"><b>本资料包的使用边界</b><br>本资料包是陪跑服务的作业底稿与交付模板，不构成合规结论，也不构成对评审结果的承诺。所有涉及外部信息（标准现行有效性、赋码与上传协议、地方监管口径）的条目均需外部核验后才能定稿。</div>
+</section>
+<footer class="bot">环境检测机构扩项评审陪跑阶段文档资料包　v1.0　编制日期 2026-11-07<br><span class="copy">单文件离线页面，不联网、无外链、无外部字体；所有数据仅在本机浏览器内处理。</span></footer>
+</div>
+<script>
+
+(function(){
+  var kw=document.getElementById('kw'),cnt=document.getElementById('cnt'),clear=document.getElementById('clear');
+  function apply(){
+    var q=(kw.value||'').trim().toLowerCase();
+    var cards=document.querySelectorAll('[data-filter]');
+    var shown=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(!q){c.classList.remove('hidden');shown++;continue;}
+      var t=(c.textContent||'').toLowerCase();
+      if(t.indexOf(q)>=0){c.classList.remove('hidden');shown++;}else{c.classList.add('hidden');}
+    }
+    cnt.textContent=q?('匹配 '+shown+' / '+cards.length+' 个区块（'+(kw.value||'').trim()+'）'):'共 '+cards.length+' 个区块';
+  }
+  if(kw){kw.addEventListener('input',apply);apply();}
+  if(clear){clear.addEventListener('click',function(){kw.value='';apply();kw.focus();});}
+  function txt(el){ return el?(el.textContent||'').replace(/\s+/g,' ').trim():''; }
+  function cardText(id){
+    var el=document.querySelector('[data-tpl="'+id+'"]');
+    if(!el)return '';
+    var parts=[];
+    var hd=el.querySelector('.hd .t');
+    var head=txt(hd).replace(/^T\d+/,'').trim();
+    parts.push('模板编号 '+id+'　'+head);
+    var meta=el.querySelector('.tplmeta');
+    if(meta)parts.push(txt(meta));
+    var hs=el.querySelectorAll('.bd h4');
+    for(var i=0;i<hs.length;i++)parts.push(txt(hs[i]));
+    var tbls=el.querySelectorAll('table.grid');
+    for(var j=0;j<tbls.length;j++){
+      var rows=tbls[j].querySelectorAll('tr');
+      for(var k=0;k<rows.length;k++){
+        var cells=rows[k].querySelectorAll('th,td');
+        var vals=[];
+        for(var m=0;m<cells.length;m++)vals.push(txt(cells[m]));
+        parts.push(vals.join(' | '));
+      }
+    }
+    var notes=el.querySelectorAll('.bd .note');
+    for(var n=0;n<notes.length;n++)parts.push(txt(notes[n]));
+    return parts.filter(function(x){return x;}).join('\n');
+  }
+  function copyText(txt,btn){
+    var ok=function(){var o=btn.getAttribute('data-old')||'复制全文';btn.textContent='已复制';btn.setAttribute('data-old',o);setTimeout(function(){btn.textContent=o;},1500);};
+    var fail=function(){btn.textContent='复制失败，请手动选中';setTimeout(function(){btn.textContent='复制全文';},2000);};
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(ok).catch(function(){legacy();});
+    }else{legacy();}
+    function legacy(){
+      try{
+        var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';
+        document.body.appendChild(ta);ta.select();
+        var done=document.execCommand('copy');document.body.removeChild(ta);
+        done?ok():fail();
+      }catch(e){fail();}
+    }
+  }
+  var btns=document.querySelectorAll('[data-copy]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(ev){
+      var b=ev.currentTarget;var id=b.getAttribute('data-copy');copyText(cardText(id),b);
+    });
+  }
+  var pbtns=document.querySelectorAll('[data-print]');
+  for(var j=0;j<pbtns.length;j++){
+    pbtns[j].addEventListener('click',function(ev){
+      var id=ev.currentTarget.getAttribute('data-print');
+      var target=document.querySelector('[data-tpl="'+id+'"]');
+      if(!target)return;
+      var all=document.querySelectorAll('[data-tpl]');
+      for(var k=0;k<all.length;k++){
+        if(all[k]===target){all[k].classList.remove('hidden');all[k].style.display='block';}
+        else{all[k].style.display='none';}
+      }
+      var secs=document.querySelectorAll('section');
+      for(var s=0;s<secs.length;s++)secs[s].style.display='none';
+      var sec=target.closest?target.closest('section'):null;
+      if(sec)sec.style.display='block';
+      window.print();
+      setTimeout(function(){
+        for(var k=0;k<all.length;k++)all[k].style.display='';
+        for(var s=0;s<secs.length;s++)secs[s].style.display='';
+      },300);
+    });
+  }
+})();
+
+</script><style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+@media print{.env-contact-card{margin-top:16px;padding:9px 0 0;background:none;border-top:1px solid #999;font-size:10px}.env-contact-card a{color:#000;border:0}}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body></html>

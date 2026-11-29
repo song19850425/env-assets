@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="环境检测项目分类、采样场景、记录合规校验、因子对照与作业资料的一体化工作台。">
+  <meta name="theme-color" content="#0e5c63">
+  <title>环境检测工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5c63'/%3E%3Cpath d='M18 17h28v6H18zm0 12h28v6H18zm0 12h18v6H18z' fill='%23fbfaf7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="返回环境检测工作台首页">
+      <span class="brand-mark" aria-hidden="true">环</span>
+      <span>
+        <strong>环境检测工作台</strong>
+        <small>FIELDWORK DESK</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button class="current-project-button" id="current-project-button" type="button" data-route="project" hidden></button>
+      <span class="local-status"><i aria-hidden="true"></i>三十一个本地模块</span>
+      <button class="button button-secondary button-compact" id="export-pdf-button" type="button">导出 PDF</button>
+      <button class="button button-primary button-compact" type="button" data-route="wizard">开始项目向导</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <nav class="main-nav">
+        <button class="nav-item is-active" type="button" data-route="dashboard">
+          <span class="nav-index">00</span><span>工作台首页</span>
+        </button>
+        <button class="nav-item" type="button" data-route="wizard">
+          <span class="nav-index">＋</span><span>开始项目向导</span>
+        </button>
+        <div class="nav-label">现场监测</div>
+        <button class="nav-item" type="button" data-module="taxonomy">
+          <span class="nav-index">01</span><span>项目全分类</span>
+        </button>
+        <button class="nav-item" type="button" data-module="scenes">
+          <span class="nav-index">02</span><span>采样场景分类</span>
+        </button>
+        <button class="nav-item" type="button" data-module="validator">
+          <span class="nav-index">03</span><span>记录合规校验</span>
+        </button>
+        <button class="nav-item" type="button" data-module="factors">
+          <span class="nav-index">04</span><span>因子对照</span>
+        </button>
+        <button class="nav-item" type="button" data-module="resources">
+          <span class="nav-index">05</span><span>作业资料库</span>
+        </button>
+        <button class="nav-item" type="button" data-module="containers">
+          <span class="nav-index">06</span><span>采样容器与工具</span>
+        </button>
+        <button class="nav-item" type="button" data-module="soilguide">
+          <span class="nav-index">07</span><span>土壤监测图解</span>
+        </button>
+        <button class="nav-item" type="button" data-module="water">
+          <span class="nav-index">08</span><span>水质自行监测</span>
+        </button>
+        <div class="nav-label">技术规范图解</div>
+        <button class="nav-item" type="button" data-module="specindex">
+          <span class="nav-index">09</span><span>五大规范索引</span>
+        </button>
+        <button class="nav-item" type="button" data-module="hj91">
+          <span class="nav-index">10</span><span>污水 HJ 91.1</span>
+        </button>
+        <button class="nav-item" type="button" data-module="hj164">
+          <span class="nav-index">11</span><span>地下水 HJ 164</span>
+        </button>
+        <button class="nav-item" type="button" data-module="hj194">
+          <span class="nav-index">12</span><span>空气手工监测 HJ 194</span>
+        </button>
+        <button class="nav-item" type="button" data-module="hj1405">
+          <span class="nav-index">13</span><span>排放口点位 HJ 1405</span>
+        </button>
+        <div class="nav-label">表单与交付</div>
+        <button class="nav-item" type="button" data-module="aiworkflow">
+          <span class="nav-index">14</span><span>AI 全流程示意</span>
+        </button>
+        <button class="nav-item" type="button" data-module="plansheet">
+          <span class="nav-index">15</span><span>现场采样计划表</span>
+        </button>
+        <button class="nav-item" type="button" data-module="recordsheet">
+          <span class="nav-index">16</span><span>现场采样记录表</span>
+        </button>
+        <button class="nav-item" type="button" data-module="tasksheet">
+          <span class="nav-index">17</span><span>分组任务单</span>
+        </button>
+        <button class="nav-item" type="button" data-module="handover">
+          <span class="nav-index">18</span><span>实验室交互方案</span>
+        </button>
+        <div class="nav-label">实验室建设</div>
+        <button class="nav-item" type="button" data-module="organization">
+          <span class="nav-index">19</span><span>人员架构与流程</span>
+        </button>
+        <button class="nav-item" type="button" data-module="instruments">
+          <span class="nav-index">20</span><span>仪器设备配置</span>
+        </button>
+        <button class="nav-item" type="button" data-module="layout">
+          <span class="nav-index">21</span><span>实验室完整平面图</span>
+        </button>
+        <button class="nav-item" type="button" data-module="rooms">
+          <span class="nav-index">22</span><span>各房间平面布置</span>
+        </button>
+        <button class="nav-item" type="button" data-module="utilities">
+          <span class="nav-index">23</span><span>气路水路电路</span>
+        </button>
+        <div class="nav-label">体系与评审</div>
+        <button class="nav-item" type="button" data-module="cma">
+          <span class="nav-index">24</span><span>CMA 体系文件</span>
+        </button>
+        <button class="nav-item" type="button" data-module="review">
+          <span class="nav-index">25</span><span>评审补充要求</span>
+        </button>
+        <button class="nav-item" type="button" data-module="expansion">
+          <span class="nav-index">26</span><span>扩项评审资料包</span>
+        </button>
+        <div class="nav-label">数字化与 LIMS</div>
+        <button class="nav-item" type="button" data-module="limscompare">
+          <span class="nav-index">27</span><span>LIMS 横向对比</span>
+        </button>
+        <button class="nav-item" type="button" data-module="limsroadmap">
+          <span class="nav-index">28</span><span>自研 LIMS 路线图</span>
+        </button>
+        <button class="nav-item" type="button" data-module="onecode">
+          <span class="nav-index">29</span><span>采样一码到底</span>
+        </button>
+        <div class="nav-label">培训与教学</div>
+        <button class="nav-item" type="button" data-module="fivegas">
+          <span class="nav-index">30</span><span>五气分析仪教学</span>
+        </button>
+        <button class="nav-item" type="button" data-module="cod">
+          <span class="nav-index">31</span><span>COD 检测实验</span>
+        </button>
+        <div class="nav-label">扩展资源</div>
+        <a class="nav-item nav-item-link" href="/env-assets/index.html" target="_blank" rel="noopener">
+          <span class="nav-index">↗</span><span>数字资产库（105 件）</span>
+        </a>
+        <p class="nav-hint">新窗口打开 · 虚拟实验 / 仪器培训 / 标准速查</p>
+      </nav>
+      <div class="sidebar-note">
+        <span>使用提示</span>
+        <p>正式方案须以现行标准、排污许可证、环评批复及属地要求为准。</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="view dashboard-view" id="dashboard-view" aria-labelledby="dashboard-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">ENVIRONMENTAL MONITORING</p>
+            <h1 id="dashboard-title">环境检测工作台</h1>
+            <p class="heading-description">从项目判别、现场采样到表单交付、实验室规划、体系评审与数字化选型，统一查找、统一使用。</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-secondary" type="button" data-module="taxonomy">浏览项目分类</button>
+            <button class="button button-primary" type="button" data-route="wizard">开始项目向导<span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <dl class="scope-strip" aria-label="内容概览">
+          <div><dt>项目分类</dt><dd>6<small>大板块</small></dd></div>
+          <div><dt>采样场景</dt><dd>23<small>个场景包</small></dd></div>
+          <div><dt>向导因子</dt><dd>72<small>项对照</small></dd></div>
+          <div><dt>本地工作模块</dt><dd>31<small>个单页应用</small></dd></div>
+        </dl>
+
+        <section class="module-index" aria-labelledby="module-index-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">FIELDWORK &amp; PROJECT</p>
+              <h2 id="module-index-title">现场监测与项目执行</h2>
+            </div>
+            <p>模块在工作区内打开，也可切换为独立页面。</p>
+          </div>
+
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="taxonomy">
+              <span class="module-number">0101
+              <span class="module-copy"><strong>环境检测项目全分类</strong><small>先分清环境质量、污染源与介质，再核对方法标准和判定标准。</small></span>
+              <span class="module-meta">六大板块 · 标准编号索引</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="scenes">
+              <span class="module-number">0202
+              <span class="module-copy"><strong>采样场景分类</strong><small>按监测目的与要素筛选场景包，查看因子、频次、工况和执行口径。</small></span>
+              <span class="module-meta">23 个场景包 · 目的 × 要素</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="validator">
+              <span class="module-number">0303
+              <span class="module-copy"><strong>采样记录合规校验器</strong><small>逐瓶录入样品信息，实时检查缺项与风险，导出标签和采样记录单。</small></span>
+              <span class="module-meta">离线使用 · 规则校验</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="factors">
+              <span class="module-number">0404
+              <span class="module-copy"><strong>采样向导 × 一单一库</strong><small>核对向导因子与标准方法库的覆盖关系，识别未收录与待复核条目。</small></span>
+              <span class="module-meta">72 项因子 · 覆盖对照</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="resources">
+              <span class="module-number">0505
+              <span class="module-copy"><strong>环保检测作业资料库</strong><small>汇总水、气、土壤、地下水、验收及自动监测比对的作业长文档。</small></span>
+              <span class="module-meta">7 套指南 · 记录表与清单</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="containers">
+              <span class="module-number">0606
+              <span class="module-copy"><strong>采样容器与工具图鉴</strong><small>查询采样容器、固定保存方式、现场工具与操作注意事项。</small></span>
+              <span class="module-meta">离线图鉴 · 容器与工具</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="soilguide">
+              <span class="module-number">0707
+              <span class="module-copy"><strong>HJ/T 166 土壤监测图解</strong><small>图解土壤布点、采样、制样、保存与质量控制的技术要求。</small></span>
+              <span class="module-meta">技术规范 · 全流程图解</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="module-row" type="button" data-module="water">
+              <span class="module-number">0808
+              <span class="module-copy"><strong>基础水质自行监测</strong><small>从采样、质控到报告的整套水质自行监测作业资料。</small></span>
+              <span class="module-meta">采样到报告 · 全套资料</span>
+              <span class="module-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="spec-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">TECHNICAL SPECIFICATIONS</p><h2 id="spec-index-title">技术规范图解</h2></div>
+            <p>五套核心监测规范的图解版，按介质与场景对照查阅。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="specindex"><span class="module-number">0909<span class="module-copy"><strong>五大技术规范图解索引</strong><small>污水、地下水、环境空气、排放口点位与土壤五套规范的统一入口。</small></span><span class="module-meta">规范索引 · 适用对照</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="hj91"><span class="module-number">1010<span class="module-copy"><strong>污水监测 HJ 91.1</strong><small>图解污水监测的点位布设、采样频次、容器选择与样品保存要求。</small></span><span class="module-meta">技术规范 · 污水</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="hj164"><span class="module-number">1111<span class="module-copy"><strong>地下水监测 HJ 164</strong><small>图解监测井布设、洗井、采样操作与地下水样品保存运输。</small></span><span class="module-meta">技术规范 · 地下水</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="hj194"><span class="module-number">1212<span class="module-copy"><strong>环境空气手工监测 HJ 194</strong><small>图解手工监测的点位布设、采样、运输保存与质量保证。</small></span><span class="module-meta">技术规范 · 环境空气</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="hj1405"><span class="module-number">1313<span class="module-copy"><strong>排放口点位 HJ 1405</strong><small>图解排污单位排放口监测点位、采样平台与采样孔的设置要求。</small></span><span class="module-meta">技术规范 · 排放口</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="delivery-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">FORMS &amp; DELIVERABLES</p><h2 id="delivery-index-title">表单与交付</h2></div>
+            <p>从方案到现场表单，按任务流转顺序取用，可直接打印。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="aiworkflow"><span class="module-number">1409<span class="module-copy"><strong>AI 全流程示意图</strong><small>从一份方案文档生成采样记录、计划、实验方案、任务单与讲稿。</small></span><span class="module-meta">交付流程 · 效率对比</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="plansheet"><span class="module-number">1510<span class="module-copy"><strong>现场采样计划表</strong><small>按任务号编排点位、时段、人员与分工的采样计划模板。</small></span><span class="module-meta">A4 模板 · 可打印</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="recordsheet"><span class="module-number">1611<span class="module-copy"><strong>现场采样记录表</strong><small>现场逐瓶记录样品、容器、固定剂、体积与工况的原始记录表。</small></span><span class="module-meta">原始记录 · A4 模板</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="tasksheet"><span class="module-number">1712<span class="module-copy"><strong>实验分组任务单</strong><small>按组划分检测任务、责任人与完成要求的下发单。</small></span><span class="module-meta">分组下发 · 可撕分</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="handover"><span class="module-number">1813<span class="module-copy"><strong>实验室交互方案</strong><small>明确现场与实验室之间的样品交接、时限与异常处理约定。</small></span><span class="module-meta">交接方案 · 时限约定</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="lab-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">LABORATORY PLANNING</p><h2 id="lab-index-title">实验室建设</h2></div>
+            <p>从人员、仪器到功能间与工程条件，按建设决策顺序查阅。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="organization"><span class="module-number">1914<span class="module-copy"><strong>实验室人员架构与流程</strong><small>20 人最低配置参考，梳理岗位职责、授权关系与样品流程。</small></span><span class="module-meta">人员配置 · 岗位流程</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="instruments"><span class="module-number">2015<span class="module-copy"><strong>仪器设备配置助手</strong><small>按检测因子匹配仪器、耗材和预算，支持导出与打印。</small></span><span class="module-meta">因子匹配 · 配置预算</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="layout"><span class="module-number">2116<span class="module-copy"><strong>实验室完整平面图</strong><small>查看整体布局、功能间相邻关系与洁污流转；原始截图联网加载。</small></span><span class="module-meta">总体布局 · 洁污流转</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="rooms"><span class="module-number">2217<span class="module-copy"><strong>各房间平面布置</strong><small>查看各功能间内部的操作台、设备、安全设施与布置要点。</small></span><span class="module-meta">功能间 · 内部布置</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="utilities"><span class="module-number">2318<span class="module-copy"><strong>实验室气路水路电路</strong><small>集中查看气路、水路、电路、通风与用电安全的设计要点。</small></span><span class="module-meta">工程条件 · 安全示意</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="system-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">QUALITY SYSTEM</p><h2 id="system-index-title">体系与评审</h2></div>
+            <p>用于体系文件准备、进度管理与评审要求自查。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="cma"><span class="module-number">2419<span class="module-copy"><strong>CMA 体系文件助手</strong><small>管理体系文件清单、勾选进度、记录表单与导出打印。</small></span><span class="module-meta">本地保存 · 文件管理</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="review"><span class="module-number">2520<span class="module-copy"><strong>评审补充要求图解</strong><small>以 12 条条文和 16 张图解读评审补充要求并辅助自查。</small></span><span class="module-meta">条文解读 · 评审自查</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="expansion"><span class="module-number">2621<span class="module-copy"><strong>扩项评审陪跑资料包</strong><small>按阶段整理扩项评审所需的文档资料、清单与提交顺序。</small></span><span class="module-meta">阶段资料 · 陪跑清单</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="digital-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">DIGITAL &amp; LIMS</p><h2 id="digital-index-title">数字化与 LIMS</h2></div>
+            <p>选型对比与自研路线，供信息化决策参考。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="limscompare"><span class="module-number">2722<span class="module-copy"><strong>国内 LIMS 横向对比</strong><small>按环境检测场景对比厂商分型、功能矩阵、合规支撑与中标价格。</small></span><span class="module-meta">选型参考 · 功能矩阵</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="limsroadmap"><span class="module-number">2823<span class="module-copy"><strong>自研 LIMS 技术路线图</strong><small>从数据模型到上线节奏的自研 LIMS 分阶段技术路线。</small></span><span class="module-meta">自研规划 · 阶段路线</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="onecode"><span class="module-number">2924<span class="module-copy"><strong>采样一码到底</strong><small>只解决瓶签、记录、交接这一小段：一个样品一个码，全程不换码、不手抄。</small></span><span class="module-meta">小工具方案 · 边界清晰</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="module-index module-section-secondary" aria-labelledby="training-index-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">TRAINING</p><h2 id="training-index-title">培训与教学</h2></div>
+            <p>用于新人带教与操作实训，按实验流程讲解。</p>
+          </div>
+          <div class="module-list">
+            <button class="module-row" type="button" data-module="fivegas"><span class="module-number">3025<span class="module-copy"><strong>五气分析仪教学</strong><small>以叙事方式讲解汽车尾气五气分析仪的检测原理与操作。</small></span><span class="module-meta">操作教学 · 原理讲解</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+            <button class="module-row" type="button" data-module="cod"><span class="module-number">3126<span class="module-copy"><strong>COD 检测实验</strong><small>从水样前处理、消解滴定到结果计算与报告的完整实验讲解。</small></span><span class="module-meta">实验教学 · 全流程</span><span class="module-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <p>内容整合自所提供的三十一个单页应用。标准换版、修订与适用范围请在正式使用前逐条复核。</p>
+          <span>ENV / MONITORING / 2026</span>
+        </footer>
+      </section>
+
+      <section class="view wizard-view" id="wizard-view" aria-labelledby="wizard-title" hidden>
+        <div class="wizard-top">
+          <div>
+            <p class="eyebrow">PROJECT BUILDER</p>
+            <h1 id="wizard-title">开始一个检测项目</h1>
+            <p>按检测目的、监测介质和具体场景逐步选择，生成可编辑、可带向下游模块的项目清单。</p>
+          </div>
+          <button class="button button-secondary button-compact" type="button" data-route="dashboard">返回工作台</button>
+        </div>
+
+        <div id="wizard-flow">
+          <ol class="wizard-progress" aria-label="项目向导进度">
+            <li class="is-active" data-step-indicator="1"><span>1</span><div><strong>检测目的</strong><small>为什么测</small></div></li>
+            <li data-step-indicator="2"><span>2</span><div><strong>监测介质</strong><small>测什么对象</small></div></li>
+            <li data-step-indicator="3"><span>3</span><div><strong>具体场景</strong><small>按什么口径执行</small></div></li>
+          </ol>
+
+          <div class="wizard-panel">
+            <fieldset class="wizard-step" data-wizard-step="1">
+              <legend>本次检测任务属于哪一类？</legend>
+              <p class="step-description">检测目的决定标准适用、频次、工况与质控口径。</p>
+              <div class="choice-grid" id="purpose-options"></div>
+            </fieldset>
+            <fieldset class="wizard-step" data-wizard-step="2" hidden>
+              <legend>本次主要监测什么介质？</legend>
+              <p class="step-description">组合任务可先选择组合场景，后续再按水、气、噪声等要素拆分执行。</p>
+              <div class="choice-grid" id="category-options"></div>
+            </fieldset>
+            <fieldset class="wizard-step" data-wizard-step="3" hidden>
+              <legend>选择最接近的执行场景</legend>
+              <p class="step-description">这里提供常用起点，最终因子与频次仍需按委托要求和现行标准增删。</p>
+              <div class="scene-options" id="scene-options"></div>
+            </fieldset>
+            <div class="wizard-actions">
+              <button class="button button-secondary" id="wizard-back" type="button" data-wizard-action="back" disabled>上一步</button>
+              <span id="wizard-selection-summary" aria-live="polite">请选择检测目的</span>
+              <button class="button button-primary" id="wizard-next" type="button" data-wizard-action="next" disabled>下一步</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-result" id="project-result" hidden>
+          <div class="result-heading">
+            <div><p class="section-kicker">PROJECT BRIEF</p><h2>项目清单已生成</h2><p>补充任务信息并确认因子，再按右侧顺序进入各模块。</p></div>
+            <button class="button button-secondary button-compact" type="button" data-route="wizard">重新选择场景</button>
+          </div>
+
+          <div class="result-layout">
+            <div class="result-main">
+              <section class="result-section" aria-labelledby="task-info-title">
+                <div class="result-section-heading"><h3 id="task-info-title">任务信息</h3><span>自动保存在当前浏览器</span></div>
+                <div class="project-fields">
+                  <label class="field-wide">任务名称<input id="project-name" data-project-field="projectName" autocomplete="off"></label>
+                  <label>任务号 / 委托单号<input id="project-task-no" data-project-field="taskNo" autocomplete="off"></label>
+                  <label>计划采样日期<input id="project-date" data-project-field="date" type="date"></label>
+                  <label class="field-wide">点位名称<input id="project-point" data-project-field="point" placeholder="例如：废水总排口、厂界东"></label>
+                  <label class="field-wide">天气 / 工况备注<input id="project-env" data-project-field="env" placeholder="例如：晴 18℃ / 满负荷；可留空后在记录中填写"></label>
+                </div>
+              </section>
+
+              <section class="result-section" aria-labelledby="factor-list-title">
+                <div class="result-section-heading">
+                  <h3 id="factor-list-title">拟测因子 <span id="selected-factor-count"></span></h3>
+                  <div class="text-actions"><button type="button" data-factor-action="all">全选</button><button type="button" data-factor-action="none">清空</button></div>
+                </div>
+                <p class="section-help">取消勾选即可从当前项目中移除，不会修改原始场景库。</p>
+                <div class="factor-selector" id="factor-checks"></div>
+              </section>
+
+              <section class="result-section" aria-labelledby="basis-title">
+                <h3 id="basis-title">依据与执行提醒</h3>
+                <dl class="project-summary">
+                  <div><dt>检测目的</dt><dd id="result-purpose"></dd></div>
+                  <div><dt>监测介质</dt><dd id="result-category"></dd></div>
+                  <div><dt>执行场景</dt><dd id="result-scene"></dd></div>
+                </dl>
+                <p class="project-reference" id="result-reference"></p>
+                <p class="project-note" id="result-note"></p>
+              </section>
+            </div>
+
+            <aside class="workflow-panel" aria-labelledby="workflow-title">
+              <p class="section-kicker">NEXT STEPS</p>
+              <h3 id="workflow-title">按顺序完成项目</h3>
+              <ol class="workflow-list">
+                <li><button type="button" data-module="scenes"><span>01</span><div><strong>核对采样场景</strong><small>自动定位当前场景，复核频次、工况和原始因子</small></div><b aria-hidden="true">→</b></button></li>
+                <li><button type="button" data-module="factors"><span>02</span><div><strong>逐项核对因子</strong><small>在项目因子间切换，检查方法标准和库内覆盖</small></div><b aria-hidden="true">→</b></button></li>
+                <li><button type="button" data-module="validator"><span>03</span><div><strong>带入记录校验器</strong><small>带入任务号、日期、点位、工况和项目因子清单</small></div><b aria-hidden="true">→</b></button></li>
+                <li><button type="button" data-module="resources"><span>04</span><div><strong>查阅作业资料</strong><small>获取对应介质的技术指南、记录表和检查清单</small></div><b aria-hidden="true">→</b></button></li>
+              </ol>
+              <button class="button button-primary export-project" type="button" data-project-action="export">导出项目清单（Markdown）</button>
+              <p class="workflow-disclaimer">项目清单用于方案准备与规则预检，不替代正式审核。容器、固定剂、保存时限及判定标准须逐项复核。</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="view module-view" id="module-view" aria-label="工作模块" hidden>
+        <div class="module-toolbar">
+          <div class="module-toolbar-title">
+            <button class="back-button" type="button" data-route="dashboard" aria-label="返回工作台">←</button>
+            <div><small>当前模块</small><h1 id="active-module-title">工作模块</h1></div>
+          </div>
+          <div class="module-toolbar-actions">
+            <button class="button button-secondary button-compact" id="toolbar-project-button" type="button" data-route="project" hidden>项目清单</button>
+            <a class="button button-secondary button-compact" id="standalone-link" href="#" target="_blank" rel="noopener">独立打开<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="frame-container">
+          <div class="frame-loading" id="frame-loading" role="status"><span></span>正在加载模块</div>
+          <iframe id="module-frame" title="环境检测工作模块" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
+
+      <footer class="site-contact" role="contentinfo">
+        <div class="site-contact-inner">
+          <div class="site-contact-main">
+            <strong>宋经理（宋工）</strong>
+            <span class="site-contact-line">
+              电话 / 微信 <a href="tel:15538889258">155 3888 9258</a>
+              <i aria-hidden="true">·</i>
+              邮箱 <a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>
+              <i aria-hidden="true">·</i>
+              河南郑州
+            </span>
+            <span class="site-contact-service">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span>
+          </div>
+          <a class="site-contact-call" href="tel:15538889258">立即联系</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="site-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+  <div class="site-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+  <script src="project-data.js"></script>
+  <script src="project-wizard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

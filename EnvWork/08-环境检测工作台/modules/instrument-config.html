@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仪器设备配置助手 · 检测因子自动匹配设备与预算</title>
+<style>
+:root{
+  --paper:#F6F4EF; --card:#FFFFFF; --ink:#15181A; --ink2:#3E464B; --ink3:#7C848A;
+  --rule:#CFCCC1; --seal:#B7342C; --deep:#1C3B44; --green:#2F6B45;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header{border-bottom:2px solid var(--ink);margin-top:34px;padding-bottom:12px}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--seal)}
+h1{font-family:var(--serif);font-size:32px;margin:8px 0 4px;line-height:1.3}
+.sub{font-size:12.8px;color:var(--ink3);max-width:860px}
+
+h2{font-family:var(--serif);font-size:18px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+h2 b{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:#fff;background:var(--ink);padding:2px 7px;font-weight:400}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--rule);background:#fff;padding:6px 14px;font-size:12.5px;cursor:pointer;color:var(--ink2);user-select:none}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.qbtn{border:1px dashed var(--rule);background:transparent;padding:5px 12px;font-size:12px;color:var(--ink2);cursor:pointer}
+.qbtn:hover{border-style:solid;border-color:var(--ink)}
+
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.grp{background:#fff;border:1px solid var(--rule);padding:10px 12px}
+.grp h4{font-family:var(--serif);font-size:13.5px;margin:0 0 8px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.grp h4 span{font-family:var(--sans);font-size:10.5px;color:var(--ink3);font-weight:400}
+.f{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dotted #E7E4DA;cursor:pointer}
+.f:last-child{border-bottom:0}
+.f input{margin-top:4px;accent-color:#B7342C;flex:none}
+.f .nm{font-size:12.6px;color:var(--ink)}
+.f .st{display:block;font-size:10.5px;color:var(--ink3);line-height:1.5}
+.base{display:flex;gap:9px;align-items:center;margin:14px 0 0;background:#fff;border:1px solid var(--rule);padding:11px 14px;font-size:12.6px;cursor:pointer}
+.base input{accent-color:#B7342C}
+.base em{font-style:normal;color:var(--ink3);font-size:11px}
+
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);background:#fff;margin-top:12px}
+.sum div{padding:14px 16px;border-right:1px solid var(--rule)}
+.sum div:last-child{border-right:0}
+.sum span{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+.sum b{display:block;font-family:var(--serif);font-size:22px;line-height:1.3;margin-top:2px}
+.sum b small{font-family:var(--sans);font-size:11px;color:var(--ink3);margin-left:2px}
+.tiers{display:flex;gap:0;border:1px solid var(--rule);border-top:0;background:#fff;font-size:12px}
+.tiers div{flex:1;padding:9px 16px;border-right:1px solid var(--rule);color:var(--ink2)}
+.tiers div:last-child{border-right:0}
+.tiers b{color:var(--info,var(--ink));font-family:var(--serif);font-size:15px}
+.tiers .t1 b{color:var(--green)}
+.tiers .t3 b{color:var(--seal)}
+
+.bar{display:flex;gap:10px;align-items:center;margin:16px 0 8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:7px 16px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:hover{opacity:.88}
+.hint{font-size:11.5px;color:var(--ink3)}
+
+.sec{background:#fff;border:1px solid var(--rule);margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.3px;min-width:640px}
+th,td{border-bottom:1px solid #E7E4DA;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#EFECE4;font-size:10.8px;letter-spacing:.06em;font-weight:600;position:sticky;top:0}
+tr.grp-row td{background:#F6F4EF;font-family:var(--serif);font-size:12.5px;color:var(--ink);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.nm{font-weight:600}
+td.use{color:var(--ink3);font-size:11px}
+.total-row td{font-weight:600;background:#FBFAF6}
+
+.empty{padding:26px;text-align:center;color:var(--ink3);font-size:12.5px;background:#fff;border:1px dashed var(--rule);margin-top:14px}
+
+.qr-card{margin:34px 0 0;border:1px solid var(--ink);background:#fff;display:flex;gap:20px;align-items:center;padding:16px 20px;page-break-inside:avoid}
+.qr-card img{width:132px;height:132px;border:1px solid var(--rule);display:block;flex:none}
+.qr-card .qt{flex:1;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.qr-card .qt b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink);margin-bottom:5px}
+.qr-card .qt u{text-decoration:none;color:var(--ink3);font-size:11px;letter-spacing:.02em}
+@media (max-width:860px){.qr-card{flex-direction:column;align-items:flex-start;gap:12px}}
+
+footer{margin:34px 0 54px;border-top:1px dashed var(--rule);padding-top:12px;font-size:11px;color:var(--ink3);display:flex;gap:18px;flex-wrap:wrap}
+footer span:last-child{margin-left:auto}
+
+@media (max-width:860px){
+  h1{font-size:26px}
+  .groups{grid-template-columns:1fr}
+  .sum{grid-template-columns:1fr 1fr}
+  .sum div{border-bottom:1px solid var(--rule)}
+  .tiers{flex-direction:column}
+  .tiers div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  header{margin-top:0}
+  .chips,.quick,.groups,.base,.bar{display:none!important}
+  .sec{overflow:visible}
+  table{min-width:0}
+  footer{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">检测因子 · 设备 · 耗材 · 预算</div>
+  <h1>仪器设备配置助手</h1>
+  <p class="sub">勾检测因子，自动算出要买哪些设备、配哪些耗材、大概多少钱。价格区间为 2026 年国内市场参考价（国产经济配置—进口高配），用于立项估算与采购参数，不替代正式询价。</p>
+</header>
+
+<h2><b>01</b>选类别与因子</h2>
+<div class="chips" id="chips"></div>
+<div class="quick" id="quick"></div>
+<div class="groups" id="groups"></div>
+
+<label class="base"><input type="checkbox" id="base" checked> 加上实验室基础配置 <em>（纯水、天平、通风柜、冷藏、离心、超声、气瓶柜等，任何检测都要）</em></label>
+
+<h2><b>02</b>配置结果</h2>
+<div id="resWrap">
+  <div class="empty" id="empty">还没有勾选检测因子。先在上面点一个套餐，或单独勾因子。</div>
+  <div id="results" style="display:none">
+    <div class="sum" id="sum"></div>
+    <div class="tiers" id="tiers"></div>
+    <div class="bar">
+      <button class="btn" onclick="exportCsv()">导出清单 CSV</button>
+      <button class="btn ghost" onclick="window.print()">打印 / 存 PDF</button>
+      <span class="hint" id="modeHint"></span>
+    </div>
+
+    <h2 style="margin-top:6px"><b>03</b>设备清单 <span class="hint" id="devCount"></span></h2>
+    <div class="sec"><table id="devTable"></table></div>
+
+    <h2><b>04</b>耗材与试剂 <span class="hint" id="consCount"></span></h2>
+    <div class="sec"><table id="consTable"></table></div>
+    <p class="hint" style="margin-top:10px">耗材按年用量估算；标准溶液、色谱柱、载气、滤膜与吸附管是长期消耗，别只算首年设备钱。方法标准为本页常用示例，正式申报以现行有效版本为准。</p>
+  </div>
+</div>
+
+<div class="qr-card">
+  <div class="qt">
+    <b>宋经理（宋工）· 微信扫码</b>
+    155 3888 9258 ｜ jinghao.song@gmail.com ｜ 河南郑州<br>
+    <u>实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</u>
+  </div>
+  <img src="data:image/png;base64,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" alt="宋经理微信二维码">
+</div>
+
+<footer>
+  <span>价格为参考区间，按品牌、配置、售后与是否含安装培训浮动；政府采购与招采须另行询价并写入技术参数</span>
+  <span>宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</span>
+</footer>
+</div>
+
+<script>
+const DEVS = {
+  ph:{n:"pH 计",s:"台式/便携，自动温补",lo:3000,hi:8000,c:"anal"},
+  cond:{n:"电导率仪",s:"台式，0.01 μS/cm 起",lo:3000,hi:10000,c:"anal"},
+  do_:{n:"溶解氧测定仪",s:"膜法/荧光法",lo:6000,hi:18000,c:"anal"},
+  multi:{n:"便携多参数水质仪",s:"pH/DO/电导/浊度合一",lo:25000,hi:80000,c:"sample"},
+  bal4:{n:"电子天平（万分之一）",s:"0.1 mg，内校优先",lo:6000,hi:20000,c:"aux"},
+  bal5:{n:"电子天平（十万分之一）",s:"0.01 mg，滤膜称量用",lo:25000,hi:60000,c:"aux"},
+  uv:{n:"紫外可见分光光度计",s:"190–1100 nm，双光束优先",lo:15000,hi:60000,c:"anal"},
+  cod:{n:"COD 消解仪",s:"16/25 孔，165℃ 恒温",lo:6000,hi:18000,c:"prep"},
+  bod:{n:"BOD 培养箱",s:"20℃±1℃，带搅拌",lo:20000,hi:60000,c:"aux"},
+  auto:{n:"高压灭菌锅",s:"50–100 L，立式",lo:20000,hi:70000,c:"aux"},
+  filt:{n:"抽滤装置",s:"真空泵 + 砂芯漏斗",lo:2000,hi:8000,c:"prep"},
+  dist:{n:"蒸馏装置",s:"氨氮/氰/酚/硫化物专用",lo:8000,hi:25000,c:"prep"},
+  oil:{n:"红外测油仪",s:"HJ 637 专用，四氯化碳/正己烷",lo:50000,hi:150000,c:"anal"},
+  ic:{n:"离子色谱",s:"阴/阳离子双系统",lo:150000,hi:450000,c:"anal"},
+  aas:{n:"原子吸收（火焰/石墨炉）",s:"单/双石墨炉",lo:150000,hi:400000,c:"anal"},
+  icpoes:{n:"ICP-OES",s:"全谱直读，轴向观测",lo:400000,hi:900000,c:"anal"},
+  icpms:{n:"ICP-MS",s:"碰撞反应池，痕量金属",lo:900000,hi:2000000,c:"anal"},
+  afs:{n:"原子荧光光度计",s:"As/Hg/Se/Sb 专用",lo:80000,hi:200000,c:"anal"},
+  micro:{n:"微波消解仪",s:"40 罐，高压高通量",lo:100000,hi:300000,c:"prep"},
+  graph:{n:"石墨消解仪",s:"36 孔，程序控温",lo:50000,hi:150000,c:"prep"},
+  muf:{n:"马弗炉",s:"1200℃，程序控温",lo:20000,hi:60000,c:"aux"},
+  water:{n:"超纯水机",s:"18.2 MΩ·cm，带取水臂",lo:30000,hi:100000,c:"aux"},
+  hood:{n:"通风柜",s:"1.5 m 宽，变风量可选",lo:10000,hi:30000,c:"aux",qty:2},
+  cent:{n:"离心机",s:"台式高速，50 mL 转子",lo:10000,hi:40000,c:"aux"},
+  ultra:{n:"超声波清洗器",s:"10–30 L，加热",lo:5000,hi:20000,c:"aux"},
+  n2:{n:"氮吹仪",s:"12/24 位，水浴",lo:6000,hi:20000,c:"prep"},
+  rotav:{n:"旋转蒸发仪",s:"50–2000 mL，真空控制",lo:15000,hi:40000,c:"prep"},
+  spe:{n:"固相萃取装置",s:"12/24 位，真空歧管",lo:20000,hi:80000,c:"prep"},
+  gc:{n:"气相色谱仪",s:"FID/ECD，液体进样",lo:200000,hi:500000,c:"anal"},
+  gcms:{n:"GC-MS",s:"四极杆，EI/CI",lo:500000,hi:1200000,c:"anal"},
+  hplc:{n:"液相色谱仪",s:"二元高压，DAD",lo:200000,hi:500000,c:"anal"},
+  lcms:{n:"LC-MS/MS",s:"三重四极杆",lo:1200000,hi:2500000,c:"anal"},
+  purge:{n:"吹扫捕集",s:"25/40 mL，带捕集阱",lo:150000,hi:400000,c:"prep"},
+  td:{n:"热脱附仪",s:"二次热脱附，吸附管",lo:120000,hi:300000,c:"prep"},
+  hs:{n:"顶空进样器",s:"20/40 位，静态顶空",lo:80000,hi:200000,c:"prep"},
+  air:{n:"大气采样器（恒流）",s:"0.1–1.0 L/min，多路",lo:10000,hi:40000,c:"sample",qty:2},
+  pm:{n:"颗粒物采样器",s:"TSP/PM10/PM2.5 切割器",lo:15000,hi:60000,c:"sample"},
+  smoke:{n:"烟尘采样器",s:"等速采样，含皮托管",lo:50000,hi:150000,c:"sample"},
+  flue:{n:"烟气分析仪",s:"SO₂/NOx/CO/O₂ 电化学",lo:80000,hi:300000,c:"anal"},
+  slam:{n:"声级计",s:"1 级/2 级，积分统计",lo:5000,hi:20000,c:"anal"},
+  cal:{n:"声校准器",s:"94.0/114.0 dB",lo:3000,hi:8000,c:"aux"},
+  thc:{n:"恒温恒湿箱",s:"滤膜平衡 20±1℃",lo:30000,hi:100000,c:"aux"},
+  mill:{n:"土壤研磨仪",s:"玛瑙/碳化钨罐",lo:30000,hi:100000,c:"prep"},
+  drill:{n:"土壤采样钻",s:"不锈钢，分层取样",lo:5000,hi:30000,c:"sample"},
+  cold:{n:"样品冷藏柜",s:"4℃±2，带温度记录",lo:8000,hi:30000,c:"aux"},
+  bottle:{n:"气瓶柜与减压系统",s:"双瓶自动切换，泄漏报警",lo:5000,hi:20000,c:"aux"},
+  calflow:{n:"流量校准器",s:"皂膜/电子，0–5 L/min",lo:10000,hi:30000,c:"aux"},
+  osc:{n:"水平振荡器",s:"翻转/往复，浸出用",lo:10000,hi:30000,c:"prep"},
+  oven:{n:"电热鼓风干燥箱",s:"室温–250℃，均匀度 ±2℃",lo:8000,hi:30000,c:"aux"},
+};
+
+const FACTORS = [
+  // —— 水与废水
+  {id:"w_ph",cat:"水",n:"pH",std:"GB/T 6920",d:[["ph","pH 测定"]],c:[["pH 标准缓冲液","4.00/6.86/9.18","套",120,1],["电极保护液","3 mol/L KCl","瓶",60,4]]},
+  {id:"w_cod",cat:"水",n:"化学需氧量 COD",std:"HJ 828（重铬酸盐法）",d:[["cod","消解"],["bal4","称量试剂"]],c:[["重铬酸钾标准液","0.25 mol/L","瓶",90,4],["硫酸银-硫酸","分析纯","瓶",160,6],["COD 管/回流装置","16 孔配套","套",400,1]]},
+  {id:"w_nh",cat:"水",n:"氨氮",std:"HJ 535（纳氏试剂）",d:[["uv","比色"],["dist","蒸馏"]],c:[["纳氏试剂","无汞型","瓶",260,6],["酒石酸钾钠","分析纯","瓶",80,4]]},
+  {id:"w_tp",cat:"水",n:"总磷 / 总氮",std:"GB 11893 / HJ 636",d:[["uv","比色"],["auto","消解"],["bal4","称量"]],c:[["过硫酸钾","分析纯","瓶",120,6],["钼酸铵/抗坏血酸","分析纯","瓶",90,6]]},
+  {id:"w_ss",cat:"水",n:"悬浮物 SS",std:"GB/T 11901",d:[["filt","抽滤"],["bal4","恒重称量"],["oven","烘干"]],c:[["玻璃纤维滤膜","0.45 μm","盒",180,10]]},
+  {id:"w_metal",cat:"水",n:"重金属（Cu/Pb/Cd/Cr/Ni/Zn）",std:"HJ 700（ICP-MS）",d:[["icpms","痕量金属"],["micro","消解"],["water","超纯水"]],c:[["多元素标准溶液","混标","瓶",600,2],["消解罐","PTFE","套",1200,2],["高纯硝酸","MOS 级","瓶",300,8]]},
+  {id:"w_ashg",cat:"水",n:"砷 / 汞",std:"HJ 694（原子荧光）",d:[["afs","As/Hg"],["micro","消解"]],c:[["砷/汞标准液","有证","瓶",400,2],["硼氢化钾","分析纯","瓶",150,4]]},
+  {id:"w_cr6",cat:"水",n:"六价铬",std:"GB/T 7467",d:[["uv","比色"]],c:[["二苯碳酰二肼","分析纯","瓶",180,2]]},
+  {id:"w_cns",cat:"水",n:"氰化物 / 硫化物 / 挥发酚",std:"HJ 484 / GB 16489 / HJ 503",d:[["dist","蒸馏"],["uv","比色"]],c:[["氰化物标准液","有证","瓶",380,2],["4-氨基安替比林","分析纯","瓶",220,2]]},
+  {id:"w_oil",cat:"水",n:"石油类（红外法）",std:"HJ 637",d:[["oil","测油"],["spe","萃取净化"]],c:[["正己烷/四氯化碳","红外级","瓶",260,10],["硅酸镁吸附柱","净化","盒",300,4]]},
+  {id:"w_voc",cat:"水",n:"水中 VOCs",std:"HJ 639（吹扫捕集/GC-MS）",d:[["purge","富集"],["gcms","检测"]],c:[["VOC 混标","有证","瓶",900,1],["吹扫瓶","40 mL","盒",600,2],["高纯氦","99.999%","瓶",600,8]]},
+
+  // —— 空气与废气
+  {id:"a_pm",cat:"气",n:"TSP / PM10 / PM2.5",std:"GB/T 15432 / HJ 618",d:[["pm","采样"],["thc","滤膜平衡"],["bal5","滤膜称量"]],c:[["石英/玻璃纤维滤膜","Φ90 mm","盒",260,12],["切割器耗材","PM2.5/PM10","套",800,2]]},
+  {id:"a_gas",cat:"气",n:"SO₂ / NOx / O₃ / CO",std:"HJ 482 / HJ 479 / HJ 590 / HJ 965",d:[["air","采样"],["uv","比色"],["calflow","流量校准"]],c:[["吸收液","专用","瓶",120,12],["氧化管/吸收瓶","多孔玻板","套",180,4]]},
+  {id:"a_bt",cat:"气",n:"苯系物",std:"HJ 584（活性炭/CS₂）",d:[["air","采样"],["gc","检测"]],c:[["活性炭采样管","100/50 mg","盒",700,6],["二硫化碳","色谱级","瓶",200,6]]},
+  {id:"a_voc",cat:"气",n:"废气 VOCs",std:"HJ 644（吸附管/热脱附）",d:[["air","采样"],["td","热脱附"],["gcms","检测"]],c:[["Tenax 吸附管","组合填料","盒",1200,6],["VOC 混标","有证","瓶",900,2]]},
+  {id:"a_nh",cat:"气",n:"氨 / 硫化氢",std:"HJ 533 / GB/T 11742",d:[["air","采样"],["uv","比色"]],c:[["稀硫酸吸收液","0.005 mol/L","瓶",90,10],["硫化氢吸收管","多孔玻板","套",160,2]]},
+  {id:"a_flue",cat:"气",n:"烟尘 / 烟气（SO₂/NOx/颗粒物）",std:"HJ 836 / HJ 57 / HJ 693",d:[["smoke","等速采样"],["flue","烟气分析"]],c:[["烟尘采样滤筒","玻璃纤维","盒",400,6],["采样管/硅胶管","耐温","套",900,2]]},
+
+  // —— 土壤与固废
+  {id:"s_metal",cat:"土固",n:"土壤重金属（8–12 种）",std:"HJ 803（王水/ICP-MS）",d:[["icpms","痕量金属"],["micro","消解"],["mill","研磨"],["bal4","称量"]],c:[["土壤标准物质","GBW 系列","瓶",800,2],["玛瑙/PTFE 罐","消解","套",1200,2],["筛网","100 目","个",120,2]]},
+  {id:"s_voc",cat:"土固",n:"土壤 VOCs",std:"HJ 680（顶空/GC-MS）",d:[["hs","顶空"],["gcms","检测"],["drill","采样"],["cold","冷藏"]],c:[["顶空瓶","20 mL","盒",500,2],["甲醇（农残级）","低空白","瓶",260,4],["VOC 混标","有证","瓶",900,1]]},
+  {id:"s_svoc",cat:"土固",n:"土壤 SVOCs / 石油烃",std:"HJ 834（GC-MS）",d:[["gcms","检测"],["spe","萃取净化"],["rotav","浓缩"],["n2","定容"]],c:[["硅胶/弗罗里硅土柱","净化","盒",600,4],["二氯甲烷（农残级）","低空白","瓶",300,10]]},
+  {id:"s_ph",cat:"土固",n:"土壤 pH / 含水率",std:"HJ 962 / HJ 613",d:[["ph","pH"],["bal4","称量"],["oven","烘干"]],c:[["无 CO₂ 水","现制","瓶",40,4],["pH 缓冲液","4.00/6.86/9.18","套",120,1]]},
+  {id:"s_leach",cat:"土固",n:"固废浸出毒性",std:"HJ 557（水平振荡）+ HJ 766",d:[["osc","浸出"],["icpms","金属"],["filt","过滤"]],c:[["浸出瓶","2 L 广口","个",80,6],["浸出液滤膜","0.45 μm","盒",180,8]]},
+  {id:"s_corr",cat:"土固",n:"固废腐蚀性 / 含水率",std:"GB 5085.1 / HJ 613",d:[["ph","pH"],["bal4","称量"],["oven","烘干"]],c:[["pH 缓冲液","三点校准","套",120,1]]},
+
+  // —— 噪声
+  {id:"n_env",cat:"噪声",n:"环境噪声（昼/夜）",std:"GB 3096",d:[["slam","测量"],["cal","校准"]],c:[["风罩","防风","个",120,1],["电池组","备用","套",200,1]]},
+  {id:"n_bd",cat:"噪声",n:"厂界噪声",std:"GB 12348",d:[["slam","测量"],["cal","校准"]],c:[["三脚架","固定","个",180,1]]},
+];
+
+const BASELINE = [["water","超纯水"],["bal4","称量"],["hood","前处理"],["cold","样品保存"],["cent","离心"],["ultra","清洗"],["bottle","气瓶"]];
+const CAT_LABEL = {水:"水与废水",气:"环境空气与废气",土固:"土壤与固废",噪声:"噪声"};
+const CAT_ORDER = ["水","气","土固","噪声"];
+const DEV_ORDER = {sample:"采样与前处理",prep:"前处理",anal:"分析仪器",aux:"实验室通用与辅助"};
+
+let filterCat = "全部";
+const state = {sel:new Set(), base:true, tier:1};
+
+const $ = s => document.querySelector(s);
+const money = v => v >= 10000 ? (v/10000).toFixed(1).replace(".0","") + " 万" : v.toLocaleString("zh-CN") + " 元";
+const yuan = v => v.toLocaleString("zh-CN");
+const wan = v => v >= 10000 ? (v/10000).toFixed(1) + " 万" : yuan(v);
+const pv = (lo, hi) => hi >= 10000 ? `${(lo/10000).toFixed(1)} 万–${(hi/10000).toFixed(1)} 万` : `${yuan(lo)}–${yuan(hi)}`;
+const useList = arr => { const u=[...new Set(arr)]; return u.length>3 ? u.slice(0,3).join("；") + " 等 " + u.length + " 项" : u.join("；"); };
+
+/* 类别筛选 */
+const chips = ["全部", ...CAT_ORDER];
+$("#chips").innerHTML = chips.map(c =>
+  `<div class="chip${c==="全部"?" on":""}" data-c="${c}">${c==="全部"?"全部因子":CAT_LABEL[c]}</div>`).join("");
+$("#chips").onclick = e => {
+  const el = e.target.closest(".chip"); if(!el) return;
+  filterCat = el.dataset.c;
+  [...$("#chips").children].forEach(c => c.classList.toggle("on", c.dataset.c === filterCat));
+  renderFactors();
+};
+
+/* 套餐 */
+const QUICK = {
+  water8:{label:"常规水质 8 项",ids:["w_ph","w_cod","w_nh","w_tp","w_ss","w_metal","w_cr6","w_oil"]},
+  gas4:{label:"废气常规",ids:["a_pm","a_gas","a_bt","a_nh"]},
+  soil3:{label:"土壤重金属线",ids:["s_metal","s_ph","s_voc"]},
+  all:{label:"水+气全项",ids:FACTORS.filter(f=>f.cat==="水"||f.cat==="气").map(f=>f.id)},
+  none:{label:"清空",ids:[]}
+};
+$("#quick").innerHTML = Object.values(QUICK).map(q=>`<button class="qbtn" data-k="${q.label}">${q.label}</button>`).join("");
+$("#quick").onclick = e => {
+  const b = e.target.closest(".qbtn"); if(!b) return;
+  const key = Object.keys(QUICK).find(k=>QUICK[k].label===b.dataset.k);
+  state.sel = new Set(QUICK[key].ids);
+  renderFactors(); calc();
+};
+
+/* 因子列表 */
+function renderFactors(){
+  const cats = filterCat === "全部" ? CAT_ORDER : [filterCat];
+  $("#groups").innerHTML = cats.map(cat => {
+    const items = FACTORS.filter(f=>f.cat===cat);
+    const on = items.filter(f=>state.sel.has(f.id)).length;
+    return `<div class="grp"><h4>${CAT_LABEL[cat]}<span>${on}/${items.length}</span></h4>
+      ${items.map(f=>`<label class="f"><input type="checkbox" data-id="${f.id}" ${state.sel.has(f.id)?"checked":""}>
+        <span><span class="nm">${f.n}</span><span class="st">${f.std}</span></span></label>`).join("")}
+    </div>`;
+  }).join("");
+  $("#groups").onchange = e => {
+    const cb = e.target; if(!cb.dataset.id) return;
+    cb.checked ? state.sel.add(cb.dataset.id) : state.sel.delete(cb.dataset.id);
+    const grp = cb.closest(".grp"); const h = grp.querySelector("h4 span");
+    const items = [...grp.querySelectorAll("input")];
+    h.textContent = `${items.filter(i=>i.checked).length}/${items.length}`;
+    calc();
+  };
+}
+
+/* 计算 */
+function collect(){
+  const devs = new Map(), cons = new Map();
+  const addDev = (id, use) => {
+    const d = DEVS[id];
+    const cur = devs.get(id) || {d, qty:d.qty||1, use:[]};
+    if(use) cur.use.push(use);
+    devs.set(id, cur);
+  };
+  let consTotal = 0;
+  FACTORS.filter(f=>state.sel.has(f.id)).forEach(f=>{
+    f.d.forEach(([id,use])=>addDev(id, use + "（" + f.n + "）"));
+    (f.c||[]).forEach(([n,s,u,p,q])=>{
+      const key = n + "|" + s;
+      const cur = cons.get(key) || {n,s,u,p,q:0,why:[]};
+      cur.why.push(f.n);
+      cur.q += q;
+      cons.set(key, cur);
+    });
+  });
+  cons.forEach(v=>{ consTotal += v.p * v.q; });
+  if(state.base) BASELINE.forEach(([id,use])=>addDev(id, use + "（基础配置）"));
+  return {devs, cons, consTotal};
+}
+
+function calc(){
+  const {devs, cons, consTotal} = collect();
+  const nf = state.sel.size;
+  if(nf === 0){
+    $("#empty").style.display = "block"; $("#results").style.display = "none";
+    localStorage.setItem("cfgState", JSON.stringify({sel:[], base:state.base}));
+    return;
+  }
+  $("#empty").style.display = "none"; $("#results").style.display = "block";
+
+  let lo = 0, hi = 0;
+  devs.forEach(v => { lo += v.d.lo * v.qty; hi += v.d.hi * v.qty; });
+  const sumLo = lo + consTotal, sumHi = hi + consTotal;
+  const mid = (lo + hi) / 2 + consTotal;
+
+  $("#sum").innerHTML = `
+    <div><span>已选因子</span><b>${nf}<small>项</small></b></div>
+    <div><span>设备台套</span><b>${[...devs.values()].reduce((a,v)=>a+v.qty,0)}<small>台</small></b></div>
+    <div><span>耗材项目</span><b>${cons.size}<small>项</small></b></div>
+    <div><span>设备投入</span><b>${money(lo)}–${money(hi)}</b></div>
+    <div><span>设备 + 首年耗材</span><b>${money(sumLo)}–${money(sumHi)}</b></div>`;
+
+  $("#tiers").innerHTML = `
+    <div class="t1">经济配置（国产为主）<b>${money(sumLo)}</b></div>
+    <div class="t2">标准配置（主流品牌）<b>${money(mid)}</b></div>
+    <div class="t3">完备配置（进口/备份）<b>${money(sumHi)}</b></div>`;
+  $("#modeHint").textContent = `年耗材约 ${money(consTotal)}；区间下限取国产经济机型，上限取进口高配或双机备份`;
+
+  /* 设备表 */
+  const groups = {};
+  devs.forEach((v,id)=>{ (groups[v.d.c] ||= []).push([id,v]); });
+  let rows = `<tr><th style="width:170px">设备</th><th style="width:210px">配置要点</th><th>用于</th><th class="num" style="width:52px">数量</th><th class="num" style="width:130px">单价区间</th><th class="num" style="width:140px">小计</th></tr>`;
+  let totLo = 0, totHi = 0;
+  Object.keys(DEV_ORDER).forEach(c=>{
+    if(!groups[c]) return;
+    rows += `<tr class="grp-row"><td colspan="6">${DEV_ORDER[c]}</td></tr>`;
+    groups[c].sort((a,b)=>b[1].d.hi-a[1].d.hi).forEach(([id,v])=>{
+      const l = v.d.lo*v.qty, h = v.d.hi*v.qty; totLo+=l; totHi+=h;
+      rows += `<tr><td class="nm">${v.d.n}</td><td>${v.d.s}</td>
+        <td class="use">${useList(v.use)}</td>
+        <td class="num">${v.qty}</td>
+        <td class="num">${pv(v.d.lo, v.d.hi)}</td>
+        <td class="num">${pv(l, h)}</td></tr>`;
+    });
+  });
+  rows += `<tr class="total-row"><td colspan="5">设备合计</td><td class="num">${pv(totLo, totHi)}</td></tr>`;
+  $("#devTable").innerHTML = rows;
+  $("#devCount").textContent = `共 ${[...devs.values()].length} 类、${[...devs.values()].reduce((a,v)=>a+v.qty,0)} 台套`;
+
+  /* 耗材表 */
+  let cr = `<tr><th style="width:220px">耗材 / 试剂</th><th style="width:180px">规格</th><th style="width:60px">单位</th><th class="num" style="width:90px">单价</th><th class="num" style="width:80px">年用量</th><th class="num" style="width:120px">年金额</th><th>关联因子</th></tr>`;
+  [...cons.values()].sort((a,b)=>b.p-a.p).forEach(v=>{
+    // 用量按出现因子数合并：取各因子用量的最大值
+    cr += `<tr><td class="nm">${v.n}</td><td>${v.s}</td><td>${v.u}</td>
+      <td class="num">${wan(v.p)}</td><td class="num">${v.q}</td>
+      <td class="num">${wan(v.p*v.q)}</td>
+      <td class="use">${[...new Set(v.why)].join("、")}</td></tr>`;
+  });
+  cr += `<tr class="total-row"><td colspan="5">耗材首年合计</td><td class="num">${wan(consTotal)}</td><td></td></tr>`;
+  $("#consTable").innerHTML = cr;
+  $("#consCount").textContent = `共 ${cons.size} 项`;
+
+  localStorage.setItem("cfgState", JSON.stringify({sel:[...state.sel], base:state.base}));
+}
+
+/* 基础配置 */
+$("#base").onchange = e => { state.base = e.target.checked; calc(); };
+
+/* 导出 CSV */
+function exportCsv(){
+  const {devs, cons, consTotal} = collect();
+  let out = ["仪器设备配置清单", "生成时间," + new Date().toLocaleString("zh-CN")];
+  out.push("", "设备名称,配置要点,用于,数量,单价下限,单价上限,小计下限,小计上限");
+  let lo=0, hi=0;
+  devs.forEach(v=>{
+    const l=v.d.lo*v.qty, h=v.d.hi*v.qty; lo+=l; hi+=h;
+    out.push([v.d.n, v.d.s, [...new Set(v.use)].join("；"), v.qty, v.d.lo, v.d.hi, l, h]
+      .map(x=>String(x).replace(/,/g,"，")).join(","));
+  });
+  out.push(["设备合计","","", "", "", "", lo, hi].join(","));
+  out.push("", "耗材/试剂,规格,单位,单价,年用量,年金额");
+  cons.forEach(v=>out.push([v.n, v.s, v.u, v.p, v.q, v.p*v.q].join(",")));
+  out.push(["耗材合计", "", "", "", "", consTotal].join(","));
+  out.push("", "汇总,设备下限,设备上限,耗材年额", lo, hi, consTotal);
+  const blob = new Blob(["\ufeff" + out.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "仪器设备配置清单_" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* 恢复上次选择 */
+(function boot(){
+  try{
+    const s = JSON.parse(localStorage.getItem("cfgState") || "{}");
+    if(s.sel) state.sel = new Set(s.sel);
+    if(typeof s.base === "boolean"){ state.base = s.base; $("#base").checked = s.base; }
+    const qk = (location.hash.match(/q=([a-z0-9]+)/i)||[])[1];
+    if(qk && QUICK[qk]) state.sel = new Set(QUICK[qk].ids);
+  }catch(e){}
+  renderFactors();
+  calc();
+})();
+</script>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->

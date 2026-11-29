@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土壤环境监测技术规范 HJ/T 166-2004 图解</title>
+<meta name="description" content="用图解讲清 HJ/T 166-2004《土壤环境监测技术规范》：布点方法、采样单元与网格、采样深度与剖面、样品流转与制备缩分、监测频次、质量控制、数据与报告，附原文条款出处与原文内部不一致处的标注。">
+<style>
+:root{
+  --paper:#f5f2ea;
+  --card:#fffdf7;
+  --ink:#22291f;
+  --ink-2:#4a5347;
+  --ink-3:#77806f;
+  --line:#ddd6c4;
+  --green:#2f6f4f;
+  --green-2:#4f9a72;
+  --green-pale:#e4efe6;
+  --earth:#a5703a;
+  --earth-pale:#f2e6d4;
+  --warn:#b4472f;
+  --warn-pale:#f8e3dc;
+  --gold:#c8992f;
+  --blue:#3a6a8c;
+  --blue-pale:#e1ecf3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,242,234,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1060px;margin:0 auto;padding:8px 20px;
+  display:flex;align-items:center;gap:14px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.topbar-in::-webkit-scrollbar{display:none}
+.brand{font-size:12px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap;font-weight:600}
+.topbar nav{display:flex;gap:2px;white-space:nowrap}
+.topbar nav a{
+  font-size:13px;color:var(--ink-2);padding:4px 9px;border-radius:6px;
+}
+.topbar nav a:hover{background:var(--green-pale);color:var(--green);text-decoration:none}
+
+/* ===== 封面 ===== */
+.hero{
+  padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-size:11px;letter-spacing:.28em;color:var(--earth);font-weight:700;
+  margin:0 0 18px;
+}
+.hero h1{
+  font-size:clamp(30px,5.4vw,50px);line-height:1.16;margin:0 0 6px;
+  letter-spacing:-.01em;font-weight:800;
+}
+.hero h1 .num{color:var(--green);display:inline-block}
+.hero .sub{font-size:clamp(14px,2vw,17px);color:var(--ink-2);margin:14px 0 0;max-width:44em}
+.hero .sub b{color:var(--ink)}
+.meta{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;
+  padding-top:22px;border-top:1px dashed var(--line);
+}
+.meta div{font-size:13px;color:var(--ink-3)}
+.meta div b{display:block;font-size:14px;color:var(--ink);font-weight:600;letter-spacing:.01em}
+.hero-note{
+  margin-top:26px;font-size:13px;color:var(--ink-3);
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 8px 8px 0;
+}
+
+/* ===== 章节 ===== */
+section{scroll-margin-top:64px;margin-bottom:64px}
+h2{
+  font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0 0 6px;font-weight:800;
+  letter-spacing:-.01em;
+}
+h2 .idx{
+  display:inline-block;min-width:1.9em;font-size:.62em;font-weight:800;
+  color:#fff;background:var(--green);border-radius:6px;
+  padding:3px 8px;margin-right:12px;vertical-align:.18em;letter-spacing:.04em;
+}
+h3{
+  font-size:17px;margin:34px 0 10px;font-weight:700;
+  padding-left:12px;border-left:3px solid var(--green-2);line-height:1.5;
+}
+h3 small{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:8px}
+p{margin:0 0 14px}
+.lead{font-size:17px;color:var(--ink-2);margin-bottom:22px}
+.lead b{color:var(--ink)}
+
+/* 条款出处标签 */
+.src{
+  display:inline-block;font-size:11.5px;line-height:1.5;letter-spacing:.02em;
+  color:var(--earth);background:var(--earth-pale);
+  border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:.12em;
+  font-weight:600;white-space:nowrap;
+}
+.quote{
+  margin:16px 0;padding:12px 16px 12px 15px;
+  background:#fbf8f0;border-left:3px solid var(--earth);
+  font-size:14.5px;color:var(--ink-2);border-radius:0 6px 6px 0;
+}
+.quote::before{content:"原文";display:block;font-size:10.5px;letter-spacing:.2em;color:var(--earth);font-weight:700;margin-bottom:3px}
+
+/* 卡片 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin:20px 0;
+}
+.card.tight{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* 图 */
+figure{
+  margin:24px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:18px 18px 12px;overflow:hidden;
+}
+figure svg{display:block;width:100%;height:auto}
+figcaption{
+  font-size:13px;color:var(--ink-3);margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--line);line-height:1.7;
+}
+figcaption b{color:var(--ink-2);font-weight:600}
+
+/* SVG 通用 */
+svg text{font-family:inherit;fill:var(--ink)}
+.s10{font-size:10px}.s11{font-size:11px}.s12{font-size:12px}.s13{font-size:13px}.s14{font-size:14px}
+.b{font-weight:700}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.axis{stroke:#c9c2b0;stroke-width:1}
+.grid-l{stroke:#e7e1d2;stroke-width:1;fill:none}
+.frame{fill:#fdfbf5;stroke:#d8d1be;stroke-width:1.2}
+.dot{fill:var(--green)}
+.dot-alt{fill:var(--earth)}
+.dim{stroke:var(--ink-3);stroke-width:1}
+.dim-t{font-size:10.5px;fill:var(--ink-2)}
+.arrow-h{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+
+/* 列表 */
+ul.plain,ol.plain{margin:0 0 14px;padding-left:1.3em}
+ul.plain li,ol.plain li{margin-bottom:7px}
+ul.plain li::marker{color:var(--green-2)}
+ol.plain li::marker{color:var(--green);font-weight:700}
+
+/* 要点条 */
+.key{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--green-pale);border-radius:10px;padding:14px 18px;margin:18px 0;
+  font-size:15px;
+}
+.key .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--green);border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:3px}
+.key p{margin:0}
+.key p b{color:var(--green)}
+
+/* 提示 / 争议 */
+.note{
+  background:#fdf8e8;border:1px solid #e8d9a8;border-radius:10px;
+  padding:14px 18px;margin:18px 0;font-size:14.5px;color:#5a4a1e;
+}
+.note strong{color:#7a5c12}
+.dispute{
+  background:var(--warn-pale);border:1px solid #e6b6a6;border-radius:10px;
+  padding:14px 18px;margin:14px 0;font-size:14.5px;color:#6d2a19;
+}
+.dispute .tag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  background:var(--warn);color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;
+}
+
+/* 表格 */
+.tblwrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid #ece7da;vertical-align:top}
+th{background:#f0ece0;font-weight:700;font-size:13px;color:var(--ink-2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--green)}
+
+/* 时间线（HTML 版） */
+.tl{list-style:none;margin:22px 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green-2),var(--earth))}
+.tl li{position:relative;padding:0 0 18px 34px}
+.tl li::before{
+  content:"";position:absolute;left:3px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:3px solid var(--green);
+}
+.tl li b{display:block;font-size:15px}
+.tl li span{font-size:14px;color:var(--ink-2)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding-top:26px;margin-top:70px;font-size:13px;color:var(--ink-3);line-height:1.9}
+footer b{color:var(--ink-2)}
+.toc{columns:2;column-gap:34px}
+@media(max-width:620px){.toc{columns:1}}
+.toc a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink-2);border-bottom:1px dotted #e2dccc}
+.toc a:hover{color:var(--green);text-decoration:none}
+.toc a span{color:var(--ink-3);font-size:12px;margin-right:8px;font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <span class="brand">HJ/T 166-2004 图解</span>
+  <nav>
+    <a href="#flow">总览</a>
+    <a href="#point">布点</a>
+    <a href="#unit">单元与网格</a>
+    <a href="#depth">深度与剖面</a>
+    <a href="#flow-s">流转</a>
+    <a href="#prep">制备缩分</a>
+    <a href="#keep">保存</a>
+    <a href="#freq">频次</a>
+    <a href="#qc">质控</a>
+    <a href="#report">数据与报告</a>
+    <a href="#doubt">存疑处</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">中华人民共和国环境保护行业标准 · 图解版</p>
+  <h1>土壤环境监测技术规范<br><span class="num">HJ/T 166-2004</span></h1>
+  <p class="sub">The Technical Specification for soil Environmental monitoring<br>
+  一整套“从一块地里挖出一勺可信的土”的规矩：<b>怎么布点、怎么挖、怎么装、怎么磨、怎么分、怎么留、怎么判</b>。本页只做翻译和画图，数字与条款全部照原文，不增不减。</p>
+  <div class="meta">
+    <div><b>2004-12-09</b>发布</div>
+    <div><b>2004-12-09</b>实施</div>
+    <div><b>国家环境保护总局</b>发布</div>
+    <div><b>中国环境监测总站、南京市环境监测中心站</b>起草</div>
+    <div><b>14 章 + 附录 A～D</b>（附录均为资料性附录）</div>
+  </div>
+  <div class="hero-note">阅读方式：绿色标签是原文条款号，点开可对回 PDF；每个图下面的小字写了这张图依据哪一条画。凡原文没写清、或原文自身前后不一致的地方，集中放在最后的“存疑与原文不一致处”，本页不替它补数字。</div>
+</header>
+
+<section id="flow">
+  <h2><span class="idx">总览</span>一条土样要走完的九道关</h2>
+  <p class="lead">这份规范讲的其实是一条流水线：<b>先在纸上把点布好，再到地里把土挖出来，装袋、运输、交接，回实验室风干、磨细、缩分、留样，最后测定、算数、出报告</b>。规范第 1 章把范围写得很清楚，管的就是这条线上的每一环。</p>
+  <div class="quote">本规范规定了土壤环境监测的布点采样、样品制备、分析方法、结果表征、资料统计和质量评价等技术内容。本规范适用于全国区域土壤背景、农田土壤环境、建设项目土壤环境评价、土壤污染事故等类型的监测。<span class="src">1 范围</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="土壤环境监测九个环节的流程总览">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/>
+        </marker>
+      </defs>
+      <!-- 上排 -->
+      <g>
+        <rect x="10" y="26" width="180" height="62" rx="9" class="frame"/>
+        <text x="26" y="52" class="s11" fill="#77806f">第 4、5 章</text>
+        <text x="26" y="73" class="s14 b">布点与样品数</text>
+        <path d="M190,57 L232,57" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="234" y="26" width="180" height="62" rx="9" class="frame"/>
+        <text x="250" y="52" class="s11" fill="#77806f">第 6 章</text>
+        <text x="250" y="73" class="s14 b">样品采集</text>
+        <path d="M414,57 L456,57" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="458" y="26" width="180" height="62" rx="9" class="frame"/>
+        <text x="474" y="52" class="s11" fill="#77806f">第 7 章</text>
+        <text x="474" y="73" class="s14 b">样品流转</text>
+        <path d="M638,57 L680,57" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="682" y="26" width="180" height="62" rx="9" class="frame"/>
+        <text x="698" y="52" class="s11" fill="#77806f">第 8 章</text>
+        <text x="698" y="73" class="s14 b">样品制备</text>
+        <path d="M862,57 L904,57" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="906" y="26" width="86" height="62" rx="9" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="920" y="52" class="s11" fill="#4a7a5e">第 9 章</text>
+        <text x="920" y="73" class="s14 b">保存</text>
+      </g>
+      <!-- 折返箭头 -->
+      <path d="M949,88 L949,124 L52,124 L52,150" fill="none" stroke="#c9c2b0" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <!-- 下排（从右往左） -->
+      <g>
+        <rect x="906" y="152" width="86" height="62" rx="9" class="frame"/>
+        <text x="918" y="178" class="s11" fill="#77806f">第 10 章</text>
+        <text x="918" y="199" class="s13 b">分析测定</text>
+        <path d="M904,183 L864,183" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="682" y="152" width="180" height="62" rx="9" class="frame"/>
+        <text x="698" y="178" class="s11" fill="#77806f">第 11 章</text>
+        <text x="698" y="199" class="s14 b">记录与报告</text>
+        <path d="M680,183 L640,183" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="458" y="152" width="180" height="62" rx="9" class="frame"/>
+        <text x="474" y="178" class="s11" fill="#77806f">第 12 章</text>
+        <text x="474" y="199" class="s14 b">环境质量评价</text>
+        <path d="M456,183 L416,183" class="arrow-h" marker-end="url(#ar)"/>
+
+        <rect x="152" y="152" width="262" height="62" rx="9" fill="#f2e6d4" stroke="#d3b48b"/>
+        <text x="168" y="178" class="s11" fill="#8a5f2c">第 13 章 · 贯穿全程</text>
+        <text x="168" y="199" class="s14 b">质量保证与质量控制（QA / QC）</text>
+      </g>
+      <text x="10" y="240" class="s11" fill="#9c9482">虚线表示：质量控制不是最后一道工序，而是压在整条线上的</text>
+    </svg>
+    <figcaption><b>图 1 全流程总览。</b>章号与规范目录一一对应：第 4～5 章布点、第 6 章采样、第 7 章流转、第 8 章制备、第 9 章保存、第 10 章测定、第 11 章记录报告、第 12 章评价、第 13 章质控。<span class="src">目录</span></figcaption>
+  </figure>
+
+  <h3>先分清四种监测类型<small>3.9 监测类型</small></h3>
+  <p>规范把监测目的分成四类，<b>类型不同，布点和采样方法就不同</b>——这是后面所有章节的“分岔口”，先记住这张对照表，后面每一章都能对号入座。</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>监测类型</th><th>管什么</th><th>对应条款</th><th>关键动作</th></tr></thead>
+      <tbody>
+        <tr><td>区域土壤环境背景监测</td><td>基本没被人动过的地方，摸清“本底”</td><td>6.1</td><td>按土类/成土母质划采样单元，网格布点，避开人为干扰</td></tr>
+        <tr><td>农田土壤环境质量监测</td><td>种粮食、蔬菜、果林的地</td><td>6.2</td><td>采耕作层混合样，四分法取 1kg</td></tr>
+        <tr><td>建设项目土壤环境评价监测</td><td>工程占地，看项目有没有污染土壤</td><td>6.3</td><td>按占地设点＋柱状样，<b>不采混合样</b></td></tr>
+        <tr><td>土壤污染事故监测</td><td>突发泄漏、倾翻、爆炸</td><td>6.5</td><td>接报即采，按污染形态定布点方式</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key"><span class="k">一句话</span><p>布点解决“<b>点在哪儿</b>”，采样解决“<b>这一勺怎么挖</b>”，制备解决“<b>一袋土怎么变成一小瓶样</b>”，质控解决“<b>凭什么信这个数</b>”。</p></div>
+</section>
+
+<section id="point">
+  <h2><span class="idx">布点</span>先定“点在哪儿”：三套通用布点法</h2>
+  <p class="lead">规范第 5 章开头先讲了一条底层逻辑，不是技术，是道理：<b>样品要能代表整体，靠的是“随机”和“等量”</b>。少一样，代表性就塌了。</p>
+  <div class="quote">为了达到采集的监测样品具有好的代表性，必须避免一切主观因素，使组成总体的个体有同样的机会被选入样品，即组成样品的个体应当是随机地取自总体。另一方面，在一组需要相互之间进行比较的样品应当有同样的个体组成……所以“随机”和“等量”是决定样品具有同等代表性的重要条件。<span class="src">5.1</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="简单随机、分块随机、系统随机三种布点方式对比">
+      <!-- 面板 1 简单随机 -->
+      <g>
+        <rect x="10" y="16" width="300" height="250" rx="10" class="frame"/>
+        <text x="26" y="42" class="s13 b">① 简单随机</text>
+        <text x="26" y="60" class="s11" fill="#8a836f">划网格 → 编号 → 抽签／随机数表</text>
+        <g class="grid-l">
+          <path d="M40,80 H280 M40,114 H280 M40,148 H280 M40,182 H280 M40,216 H280 M40,250 H280"/>
+          <path d="M40,80 V250 M80,80 V250 M120,80 V250 M160,80 V250 M200,80 V250 M240,80 V250 M280,80 V250"/>
+        </g>
+        <g fill="#4f9a72" opacity=".85">
+          <rect x="121" y="81" width="38" height="32"/><rect x="201" y="81" width="38" height="32"/>
+          <rect x="41" y="149" width="38" height="32"/><rect x="161" y="149" width="38" height="32"/>
+          <rect x="241" y="183" width="38" height="32"/><rect x="81" y="217" width="38" height="32"/>
+        </g>
+        <text x="26" y="284" class="s11" fill="#77806f">被抽中的格子＝采样点，位置完全不带主观</text>
+      </g>
+      <!-- 面板 2 分块随机 -->
+      <g>
+        <rect x="350" y="16" width="300" height="250" rx="10" class="frame"/>
+        <text x="366" y="42" class="s13 b">② 分块随机</text>
+        <text x="366" y="60" class="s11" fill="#8a836f">先按土类／污染差异分块，块内再随机</text>
+        <rect x="380" y="80" width="120" height="82" fill="#e4efe6" stroke="#b9cfc0"/>
+        <rect x="500" y="80" width="120" height="82" fill="#f2e6d4" stroke="#ddc7a4"/>
+        <rect x="380" y="162" width="120" height="82" fill="#e1ecf3" stroke="#b6cbd8"/>
+        <rect x="500" y="162" width="120" height="82" fill="#f5e9e4" stroke="#ddc0b4"/>
+        <circle cx="408" cy="106" r="4.5" class="dot"/><circle cx="466" cy="140" r="4.5" class="dot"/>
+        <circle cx="532" cy="104" r="4.5" class="dot-alt"/><circle cx="588" cy="136" r="4.5" class="dot-alt"/>
+        <circle cx="412" cy="200" r="4.5" fill="#3a6a8c"/><circle cx="470" cy="222" r="4.5" fill="#3a6a8c"/>
+        <circle cx="524" cy="192" r="4.5" fill="#b4472f"/><circle cx="592" cy="216" r="4.5" fill="#b4472f"/>
+        <text x="366" y="284" class="s11" fill="#77806f">分块对，代表性比简单随机好；分块错，适得其反</text>
+      </g>
+      <!-- 面板 3 系统随机 -->
+      <g>
+        <rect x="690" y="16" width="300" height="250" rx="10" class="frame"/>
+        <text x="706" y="42" class="s13 b">③ 系统随机</text>
+        <text x="706" y="60" class="s11" fill="#8a836f">等面积网格，每格布一点</text>
+        <g class="grid-l">
+          <path d="M720,80 H960 M720,114 H960 M720,148 H960 M720,182 H960 M720,216 H960 M720,250 H960"/>
+          <path d="M720,80 V250 M760,80 V250 M800,80 V250 M840,80 V250 M880,80 V250 M920,80 V250 M960,80 V250"/>
+        </g>
+        <g class="dot">
+          <circle cx="740" cy="97" r="4"/><circle cx="780" cy="97" r="4"/><circle cx="820" cy="97" r="4"/><circle cx="860" cy="97" r="4"/><circle cx="900" cy="97" r="4"/><circle cx="940" cy="97" r="4"/>
+          <circle cx="740" cy="131" r="4"/><circle cx="780" cy="131" r="4"/><circle cx="820" cy="131" r="4"/><circle cx="860" cy="131" r="4"/><circle cx="900" cy="131" r="4"/><circle cx="940" cy="131" r="4"/>
+          <circle cx="740" cy="165" r="4"/><circle cx="780" cy="165" r="4"/><circle cx="820" cy="165" r="4"/><circle cx="860" cy="165" r="4"/><circle cx="900" cy="165" r="4"/><circle cx="940" cy="165" r="4"/>
+          <circle cx="740" cy="199" r="4"/><circle cx="780" cy="199" r="4"/><circle cx="820" cy="199" r="4"/><circle cx="860" cy="199" r="4"/><circle cx="900" cy="199" r="4"/><circle cx="940" cy="199" r="4"/>
+          <circle cx="740" cy="233" r="4"/><circle cx="780" cy="233" r="4"/><circle cx="820" cy="233" r="4"/><circle cx="860" cy="233" r="4"/><circle cx="900" cy="233" r="4"/><circle cx="940" cy="233" r="4"/>
+        </g>
+        <text x="706" y="284" class="s11" fill="#77806f">污染物含量变化大时，它比简单随机更稳</text>
+      </g>
+      <text x="10" y="316" class="s11" fill="#9c9482">随机数的取得：掷骰子、抽签、查随机数表（GB 10111）</text>
+    </svg>
+    <figcaption><b>图 2 三种通用布点法。</b>三种方法的差别只在“点怎么落到网格里”：简单随机是格子编号后抽；分块随机是先把差异大的地方切开、块内再抽；系统随机是每格都放一个点。<span class="src">5.2.1 / 5.2.2 / 5.2.3</span></figcaption>
+  </figure>
+
+  <div class="grid3">
+    <div class="card tight"><h3 style="margin-top:0;border:none;padding-left:0;font-size:15px">简单随机</h3><p style="font-size:14px;color:var(--ink-2);margin:0">把监测单元分成网格、编上号，随机抽取规定数量的格子。完全不带主观限制条件。</p></div>
+    <div class="card tight"><h3 style="margin-top:0;border:none;padding-left:0;font-size:15px">分块随机</h3><p style="font-size:14px;color:var(--ink-2);margin:0">区域内土壤明显分成几种类型时，先分块、每块当独立监测单元，块内再随机。前提是“分块正确”。</p></div>
+    <div class="card tight"><h3 style="margin-top:0;border:none;padding-left:0;font-size:15px">系统随机</h3><p style="font-size:14px;color:var(--ink-2);margin:0">等面积网格、每格一点。污染物含量变化大的区域，代表性优于简单随机。</p></div>
+  </div>
+
+  <h3>农田混合样的四种“落点花样”<small>6.2.3.2</small></h3>
+  <p>到了农田，布点就变成“在一块地里撒几个点、混成一个样”。规范给了四种摆法，<b>选哪种取决于地块大小、平整度和污染均匀程度</b>——这是最容易被问“到底用哪个”的地方，原文其实给了判断条件。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="对角线法、梅花点法、棋盘式法、蛇形法四种混合样布点示意">
+      <!-- 对角线 -->
+      <g>
+        <rect x="10" y="16" width="470" height="200" rx="10" class="frame"/>
+        <text x="28" y="42" class="s13 b">① 对角线法</text>
+        <text x="28" y="60" class="s11" fill="#8a836f">适用于污灌农田土壤</text>
+        <rect x="120" y="76" width="250" height="120" fill="#f7f3e8" stroke="#c9c2b0"/>
+        <path d="M120,76 L370,196" stroke="#b4472f" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <g class="dot">
+          <circle cx="120" cy="76" r="6"/><circle cx="182.5" cy="106" r="6"/>
+          <circle cx="245" cy="136" r="6"/><circle cx="307.5" cy="166" r="6"/><circle cx="370" cy="196" r="6"/>
+        </g>
+        <text x="386" y="112" class="s11" fill="#77806f">对角线</text>
+        <text x="386" y="128" class="s11" fill="#77806f">分 5 等份</text>
+        <text x="386" y="144" class="s11" fill="#77806f">等分点即</text>
+        <text x="386" y="160" class="s11" fill="#77806f">采样分点</text>
+      </g>
+      <!-- 梅花点 -->
+      <g>
+        <rect x="520" y="16" width="470" height="200" rx="10" class="frame"/>
+        <text x="538" y="42" class="s13 b">② 梅花点法</text>
+        <text x="538" y="60" class="s11" fill="#8a836f">面积较小、地势平坦、土壤组成和污染程度较均匀</text>
+        <rect x="620" y="76" width="250" height="120" fill="#f7f3e8" stroke="#c9c2b0"/>
+        <g class="dot">
+          <circle cx="650" cy="100" r="6"/><circle cx="840" cy="100" r="6"/>
+          <circle cx="745" cy="136" r="6"/>
+          <circle cx="650" cy="172" r="6"/><circle cx="840" cy="172" r="6"/>
+        </g>
+        <text x="880" y="136" class="s11" fill="#77806f">设分点</text>
+        <text x="880" y="152" class="s11" fill="#77806f">5 个左右</text>
+      </g>
+      <!-- 棋盘式 -->
+      <g>
+        <rect x="10" y="236" width="470" height="220" rx="10" class="frame"/>
+        <text x="28" y="262" class="s13 b">③ 棋盘式法</text>
+        <text x="28" y="280" class="s11" fill="#8a836f">中等面积、地势平坦、土壤不够均匀</text>
+        <rect x="120" y="296" width="250" height="130" fill="#f7f3e8" stroke="#c9c2b0"/>
+        <g class="dot">
+          <circle cx="152" cy="322" r="5.5"/><circle cx="212" cy="322" r="5.5"/><circle cx="272" cy="322" r="5.5"/><circle cx="332" cy="322" r="5.5"/>
+          <circle cx="152" cy="363" r="5.5"/><circle cx="212" cy="363" r="5.5"/><circle cx="272" cy="363" r="5.5"/><circle cx="332" cy="363" r="5.5"/>
+          <circle cx="182" cy="400" r="5.5"/><circle cx="302" cy="400" r="5.5"/>
+        </g>
+        <text x="386" y="330" class="s11" fill="#77806f">设分点</text>
+        <text x="386" y="346" class="s11" fill="#77806f">10 个左右</text>
+        <text x="386" y="376" class="s11" fill="#b4472f">受污泥、垃圾等</text>
+        <text x="386" y="392" class="s11" fill="#b4472f">固废污染时：</text>
+        <text x="386" y="408" class="s11" fill="#b4472f">20 个以上</text>
+      </g>
+      <!-- 蛇形 -->
+      <g>
+        <rect x="520" y="236" width="470" height="220" rx="10" class="frame"/>
+        <text x="538" y="262" class="s13 b">④ 蛇形法</text>
+        <text x="538" y="280" class="s11" fill="#8a836f">面积较大、土壤不够均匀且地势不平坦</text>
+        <rect x="620" y="296" width="250" height="130" fill="#f7f3e8" stroke="#c9c2b0"/>
+        <path d="M645,315 H700 V345 H645 V375 H700 V405 H645" fill="none" stroke="#c8992f" stroke-width="1.6"/>
+        <path d="M700,315 H755 V345 H700 V375 H755 V405 H700" fill="none" stroke="#c8992f" stroke-width="1.6" opacity=".55"/>
+        <path d="M755,315 H810 V345 H755 V375 H810 V405 H755" fill="none" stroke="#c8992f" stroke-width="1.6" opacity=".3"/>
+        <g class="dot">
+          <circle cx="645" cy="315" r="5"/><circle cx="700" cy="315" r="5"/><circle cx="700" cy="345" r="5"/>
+          <circle cx="645" cy="345" r="5"/><circle cx="645" cy="375" r="5"/><circle cx="700" cy="375" r="5"/>
+          <circle cx="700" cy="405" r="5"/><circle cx="645" cy="405" r="5"/>
+          <circle cx="755" cy="315" r="5"/><circle cx="810" cy="315" r="5"/><circle cx="810" cy="345" r="5"/>
+          <circle cx="755" cy="345" r="5"/><circle cx="755" cy="375" r="5"/><circle cx="810" cy="375" r="5"/><circle cx="810" cy="405" r="5"/>
+        </g>
+        <text x="880" y="350" class="s11" fill="#77806f">设分点</text>
+        <text x="880" y="366" class="s11" fill="#77806f">15 个左右</text>
+        <text x="880" y="390" class="s11" fill="#77806f">多用于</text>
+        <text x="880" y="406" class="s11" fill="#77806f">农业污染型</text>
+      </g>
+    </svg>
+    <figcaption><b>图 3 四种混合样布点法。</b>点数是原文给的“左右”，不是硬性上限；实际点数还要服从“每个土壤单元设 3～7 个采样区、单个采样区范围以 200m×200m 左右为宜”这条前提。<span class="src">6.2.3.2</span></figcaption>
+  </figure>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>方法</th><th>适用条件（原文）</th><th>分点数</th></tr></thead>
+      <tbody>
+        <tr><td>对角线法</td><td>污灌农田土壤；对角线分 5 等份，以等分点为采样分点</td><td>5 个等分点</td></tr>
+        <tr><td>梅花点法</td><td>面积较小，地势平坦，土壤组成和受污染程度相对比较均匀</td><td>5 个左右</td></tr>
+        <tr><td>棋盘式法</td><td>中等面积、地势平坦、土壤不够均匀；受污泥、垃圾等固体废物污染的土壤</td><td>10 个左右；固废污染时 20 个以上</td></tr>
+        <tr><td>蛇形法</td><td>面积较大、土壤不够均匀且地势不平坦；多用于农业污染型土壤</td><td>15 个左右</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>四种方法最后都汇到同一个动作：<b>各分点混匀后，用四分法取 1kg 土样装袋，多余部分弃去</b>。四分法怎么操作，见下面的“制备与缩分”一节。</p>
+
+  <h3>按污染途径换布点：放射状、均匀、带状<small>6.2.2 / 6.3.1</small></h3>
+  <p>如果已经知道污染从哪儿来，布点就不再是“均匀撒点”，而是<b>顺着污染物的走向摆点</b>。原文把这条写成了“途径—布法”的对应关系。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 350" role="img" aria-label="放射状布点与带状布点示意">
+      <!-- 放射状 -->
+      <g>
+        <rect x="10" y="16" width="470" height="300" rx="10" class="frame"/>
+        <text x="28" y="42" class="s13 b">放射状布点（以污染源为中心）</text>
+        <text x="28" y="60" class="s11" fill="#8a836f">大气污染型、固体废物堆污染型</text>
+        <!-- 风玫瑰 -->
+        <path d="M245,80 L285,175 L245,270 L205,175 Z" fill="#eef4ee" stroke="#c9d9cd" stroke-dasharray="4 4"/>
+        <text x="252" y="90" class="s10" fill="#77806f">主导风向</text>
+        <circle cx="245" cy="175" r="15" fill="#b4472f" opacity=".85"/>
+        <text x="245" y="180" class="s10" fill="#fff" text-anchor="middle">源</text>
+        <g class="dot">
+          <circle cx="245" cy="140" r="5"/><circle cx="245" cy="115" r="4.5"/><circle cx="245" cy="95" r="4"/>
+          <circle cx="215" cy="175" r="5"/><circle cx="185" cy="175" r="4.5"/><circle cx="160" cy="175" r="4"/>
+          <circle cx="275" cy="175" r="5"/><circle cx="305" cy="175" r="4.5"/><circle cx="330" cy="175" r="4"/>
+          <circle cx="223" cy="203" r="5"/><circle cx="205" cy="228" r="4.5"/><circle cx="190" cy="250" r="4"/>
+          <circle cx="267" cy="203" r="5"/><circle cx="285" cy="228" r="4.5"/><circle cx="300" cy="250" r="4"/>
+        </g>
+        <text x="28" y="296" class="s11" fill="#77806f">离源越近点越密；主导风向与地表水径流方向加点，且距离更远</text>
+      </g>
+      <!-- 带状 -->
+      <g>
+        <rect x="520" y="16" width="470" height="300" rx="10" class="frame"/>
+        <text x="538" y="42" class="s13 b">带状布点（沿水流方向）</text>
+        <text x="538" y="60" class="s11" fill="#8a836f">灌溉水污染监测单元</text>
+        <path d="M560,150 C620,120 660,200 720,170 C780,140 830,205 900,180 C940,166 960,190 972,186" fill="none" stroke="#7fa8c4" stroke-width="9" opacity=".45"/>
+        <text x="556" y="128" class="s10" fill="#3a6a8c">纳污口</text>
+        <g fill="#3a6a8c">
+          <circle cx="600" cy="139" r="6"/><circle cx="622" cy="150" r="5.5"/><circle cx="648" cy="166" r="5"/>
+          <circle cx="700" cy="178" r="4.6"/><circle cx="770" cy="162" r="4.3"/>
+          <circle cx="845" cy="176" r="4"/><circle cx="920" cy="180" r="3.6"/>
+        </g>
+        <path d="M560,250 H960" stroke="#c9c2b0" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="560" y="270" class="s10" fill="#77806f">自纳污口起由密渐疏</text>
+        <text x="28" y="330" class="s11" fill="#9c9482">综合污染型：放射状 + 均匀 + 带状，三种叠着用</text>
+      </g>
+    </svg>
+    <figcaption><b>图 4 按污染途径布点。</b>大气污染型与固废堆污染型用放射状并在主导风向、地表水径流方向加点；灌溉水污染型按水流方向带状、自纳污口起由密渐疏；农用固废、农用化学物质污染型用均匀布点；综合污染型三种叠加。<span class="src">6.2.2</span></figcaption>
+  </figure>
+
+  <div class="note"><strong>别漏了这条：</strong>建设项目（6.3.1）明确写着“此类监测不采混合样”。理由是混合样虽然省监测费，但把污染物在空间上的分布信息混没了，看不出工程对土壤影响的范围和程度——所以建设项目要的是“每个点单独成样”。</div>
+</section>
+<section id="unit">
+  <h2><span class="idx">单元</span>采样单元怎么划，网格间距怎么算</h2>
+  <p class="lead">“监测单元”是规范里最基础的一个空间概念：<b>按地形—成土母质—土壤类型—环境影响划出来的一片区域</b>。所有布点都在这片区域里做，跨了单元，数据就没法比。</p>
+  <div class="quote">监测单元：按地形—成土母质—土壤类型—环境影响划分的监测区域范围。<span class="src">3.5</span></div>
+
+  <h3>区域背景监测：单元划到哪一级<small>6.1.1</small></h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>监测层级</th><th>采样单元划分依据</th></tr></thead>
+      <tbody>
+        <tr><td>全国土壤环境背景值监测</td><td>一般<b>以土类为主</b></td></tr>
+        <tr><td>省、自治区、直辖市级</td><td>以<b>土类和成土母质母岩类型为主</b></td></tr>
+        <tr><td>省级以下，或条件许可、特别工作需要</td><td>可划分到<b>亚类或土属</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>一句话理解：<b>管得越细，单元划得越细</b>。全国尺度上“褐土”是一格，到了省内就要再按母质母岩分开。</p>
+
+  <h3>网格间距 L 的算法<small>6.1.3</small></h3>
+  <p>单元划好了，就在单元里铺网格。网格多大，由<b>单元面积和要采的点数</b>反算：</p>
+  <div class="card tight" style="text-align:center;font-size:20px;letter-spacing:.02em">
+    L = <span style="display:inline-block;text-align:center"><span style="border-bottom:1.5px solid var(--ink);padding:0 6px">A</span><br>N</span><span style="font-size:14px;vertical-align:super">1/2</span>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-2)">L 为网格间距；A 为采样单元面积；N 为采样点数（同 5.3 样品数量）。<b>A 和 L 的量纲要相匹配</b>——A 用 km²，L 就是 km。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="网格间距与采样单元面积、采样点数的关系">
+      <rect x="60" y="30" width="420" height="240" fill="#f7f3e8" stroke="#c9c2b0" stroke-width="1.4"/>
+      <g class="grid-l">
+        <path d="M60,90 H480 M60,150 H480 M60,210 H480"/>
+        <path d="M130,30 V270 M200,30 V270 M270,30 V270 M340,30 V270 M410,30 V270"/>
+      </g>
+      <g class="dot">
+        <circle cx="95" cy="60" r="5"/><circle cx="165" cy="60" r="5"/><circle cx="235" cy="60" r="5"/><circle cx="305" cy="60" r="5"/><circle cx="375" cy="60" r="5"/><circle cx="445" cy="60" r="5"/>
+        <circle cx="95" cy="120" r="5"/><circle cx="165" cy="120" r="5"/><circle cx="235" cy="120" r="5"/><circle cx="305" cy="120" r="5"/><circle cx="375" cy="120" r="5"/><circle cx="445" cy="120" r="5"/>
+        <circle cx="95" cy="180" r="5"/><circle cx="165" cy="180" r="5"/><circle cx="235" cy="180" r="5"/><circle cx="305" cy="180" r="5"/><circle cx="375" cy="180" r="5"/><circle cx="445" cy="180" r="5"/>
+        <circle cx="95" cy="240" r="5"/><circle cx="165" cy="240" r="5"/><circle cx="235" cy="240" r="5"/><circle cx="305" cy="240" r="5"/><circle cx="375" cy="240" r="5"/><circle cx="445" cy="240" r="5"/>
+      </g>
+      <!-- L 标注 -->
+      <path d="M235,282 V252 M305,282 V252" class="dim"/>
+      <path d="M235,268 H305" class="dim" stroke-dasharray="3 3"/>
+      <text x="270" y="296" class="s11 b" text-anchor="middle">L</text>
+      <!-- 面积标注 -->
+      <path d="M60,18 H480" class="dim"/>
+      <path d="M60,12 V24 M480,12 V24" class="dim"/>
+      <text x="270" y="10" class="s11 b" text-anchor="middle">A（采样单元面积）</text>
+      <!-- 右侧说明 -->
+      <text x="530" y="52" class="s13 b">怎么用这条公式</text>
+      <text x="530" y="80" class="s12" fill="#4a5347">① 先由 5.3 定出样品数 N</text>
+      <text x="530" y="104" class="s12" fill="#4a5347">② 量出单元面积 A</text>
+      <text x="530" y="128" class="s12" fill="#4a5347">③ 开方得网格边长 L</text>
+      <text x="530" y="164" class="s12" fill="#4a5347">④ 可适当减小网格间距，</text>
+      <text x="544" y="186" class="s12" fill="#4a5347">并调整起始经纬度，</text>
+      <text x="544" y="208" class="s12" fill="#4a5347">避开过多格子落在</text>
+      <text x="544" y="230" class="s12" fill="#4a5347">道路或河流上</text>
+      <text x="530" y="262" class="s11" fill="#8a836f">区域内网格结点数＝采样点数量</text>
+    </svg>
+    <figcaption><b>图 5 网格间距的反算。</b>点越密，L 越小；L 定了，整个单元的网格就铺开了。规范允许“适当减小网格间距”，但不能靠减点来凑。<span class="src">6.1.3 / 5.4</span></figcaption>
+  </figure>
+
+  <h3>点到底要布多少个<small>5.3 / 5.4</small></h3>
+  <p>布点不是拍脑袋定个数，规范给了两条算样本量的路子，<b>算出来的数是“下限”</b>，实际还要看调查目的、精度和环境状况往上加。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">路子一：均方差＋绝对偏差</h3>
+      <p style="font-size:15px;text-align:center;margin:14px 0;font-family:ui-monospace,Menlo,monospace">N = t²s² / D²</p>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2)">
+        <li>t：选定置信水平（土壤环境监测一般 95%）一定自由度下的 t 值，查附录 A</li>
+        <li>s²：均方差，可从先前研究估计，也可由极差 R 估（s²=(R/4)²）</li>
+        <li>D：可接受的绝对偏差</li>
+      </ul>
+      <div class="quote" style="font-size:13.5px">某地土壤多氯联苯（PCB）浓度范围 0～13mg/kg，95% 置信度时平均值与真值绝对偏差 1.5mg/kg，s 为 3.25mg/kg，初选自由度 10：N=(2.23)²(3.25)²/(1.5)²=23。因 23 远大于初选的 10，重查 t 值：N=(2.069)²(3.25)²/(1.5)²=20。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">路子二：变异系数＋相对偏差</h3>
+      <p style="font-size:15px;text-align:center;margin:14px 0;font-family:ui-monospace,Menlo,monospace">N = t²CV² / m²</p>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2)">
+        <li>CV：变异系数（%），可从先前资料估计</li>
+        <li>m：可接受的相对偏差（%），土壤环境监测一般限定 20%～30%</li>
+        <li>没历史资料、变异不大的地区，CV 一般可按 10%～30% 粗略估计</li>
+        <li>有效磷和有效钾的 CV 可取 50%</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key"><span class="k">兜底</span><p>不管算出来多少，<b>每个监测单元最少设 3 个点</b>；区域调查按精度从 <b>2.5km、5km、10km、20km、40km</b> 里选网距，区域内网格结点数就是采样点数量。<span class="src">5.4</span></p></div>
+  <div class="note"><strong>示例里的两个细节：</strong>算出 23 个点后，原文是“重新选择自由度查 t 值”再算得 20，也就是<b>样本量要迭代一次</b>；另外要减少点，原文给的两条路是“牺牲置信度（95%→90%）”或“放宽绝对偏差（1.5→2.0mg/kg）”，不能直接砍点。</div>
+  <p style="font-size:14.5px;color:var(--ink-2)">补充一个专门的场景：城市土壤监测点以<b>网距 2000m</b> 的网格布设为主、功能区布点为辅，每个网格设一个采样点；专项研究和调查可适当加密。<span class="src">6.4</span></p>
+</section>
+
+<section id="depth">
+  <h2><span class="idx">深度</span>挖多深：表层样、剖面、柱状样</h2>
+  <p class="lead">“采样深度”是这份规范里数字最密的一段，也是最容易记混的一段。<b>同一个 0～20cm，在背景监测、农田、建设项目里都有，但剖面规格和分层逻辑完全不同</b>。先看总的规矩，再看分场景。</p>
+
+  <h3>最常用的一档：表层土 0～20cm<small>6.1.5</small></h3>
+  <div class="quote">采样点可采表层样或土壤剖面。一般监测采集表层土，采样深度 0～20cm，特殊要求的监测（土壤背景、环评、污染事故等）必要时选择部分采样点采集剖面样品。<span class="src">6.1.5</span></div>
+
+  <h3>剖面坑的规格与分层<small>6.1.5</small></h3>
+  <figure>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="土壤剖面规格与ABC三层采样示意">
+      <!-- 地表 -->
+      <rect x="60" y="70" width="470" height="330" fill="#f7f3e8" stroke="#c9c2b0" stroke-width="1.4"/>
+      <rect x="60" y="70" width="470" height="40" fill="#5c4a35" opacity=".22"/>
+      <rect x="60" y="110" width="470" height="110" fill="#8a6b45" opacity=".18"/>
+      <rect x="60" y="220" width="470" height="180" fill="#b08a5a" opacity=".14"/>
+      <!-- 层界 -->
+      <path d="M60,110 H530 M60,220 H530" stroke="#a08d6c" stroke-width="1.2" stroke-dasharray="6 3"/>
+      <!-- 标签 -->
+      <text x="86" y="98" class="s13 b">A 层 · 表土</text>
+      <text x="86" y="150" class="s13 b">B 层 · 心土（淀积层）</text>
+      <text x="86" y="270" class="s13 b">C 层 · 母质层</text>
+      <!-- 深度刻度 -->
+      <path d="M545,70 V400" class="axis"/>
+      <g class="s10" fill="#77806f">
+        <path d="M540,70 H550 M540,110 H550 M540,220 H550 M540,400 H550" stroke="#c9c2b0"/>
+        <text x="554" y="74">0cm</text>
+        <text x="554" y="114">20cm</text>
+        <text x="554" y="224">—</text>
+        <text x="554" y="404">120cm</text>
+      </g>
+      <!-- 尺寸标注 -->
+      <path d="M60,42 H530" class="dim"/>
+      <path d="M60,36 V48 M530,36 V48" class="dim"/>
+      <text x="295" y="30" class="s11 b" text-anchor="middle">长 1.5m</text>
+      <path d="M40,70 V400" class="dim"/>
+      <path d="M34,70 H46 M34,400 H46" class="dim"/>
+      <text x="24" y="240" class="s11 b" text-anchor="middle" transform="rotate(-90 24 240)">深 1.2m</text>
+      <text x="300" y="426" class="s11" text-anchor="middle" fill="#77806f">宽 0.8m（垂直纸面方向）</text>
+      <!-- 采样次序 -->
+      <g>
+        <path d="M590,330 V110" stroke="#b4472f" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4472f"/></marker></defs>
+        <text x="600" y="140" class="s11 b" fill="#b4472f">采样次序：自下而上</text>
+        <text x="600" y="164" class="s11" fill="#8a5f4a">先底层 → 再中层 → 最后上层</text>
+      </g>
+      <!-- 右侧文字 -->
+      <text x="590" y="205" class="s12 b">两条放置规矩</text>
+      <text x="590" y="229" class="s12" fill="#4a5347">· 观察面向阳</text>
+      <text x="590" y="251" class="s12" fill="#4a5347">· 表土、底土分两侧放</text>
+      <text x="590" y="281" class="s12 b">挖到哪儿为止</text>
+      <text x="590" y="305" class="s12" fill="#4a5347">· 地下水位高：挖至地下水出露</text>
+      <text x="590" y="327" class="s12" fill="#4a5347">· 山地丘陵土层薄：挖至风化层</text>
+      <text x="590" y="357" class="s12 b">每层留多少</text>
+      <text x="590" y="381" class="s12" fill="#4a5347">· 每层约 1kg，装样品袋</text>
+      <text x="590" y="403" class="s12" fill="#4a5347">· 棉布袋；潮湿样内衬塑料袋</text>
+      <text x="590" y="425" class="s12" fill="#4a5347">· 测有机物用玻璃瓶</text>
+    </svg>
+    <figcaption><b>图 6 剖面坑规格与 A/B/C 三层。</b>剖面规格一般长 1.5m、宽 0.8m、深 1.2m；一般每个剖面采 A、B、C 三层。B 层不发育的山地土壤只采 A、C 两层。<span class="src">6.1.5</span></figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card tight">
+      <h3 style="margin-top:0">特殊土类的“省层”规则</h3>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2);margin-bottom:0">
+        <li>B 层发育不完整（不发育）的山地土壤：<b>只采 A、C 两层</b></li>
+        <li>干旱地区剖面发育不完善：<b>表层 5～20cm、心土层 50cm、底土层 100cm 左右</b>采样</li>
+        <li>A 层特别深厚、沉积层不甚发育、一米内见不到母质：<b>A 层 5～20cm、A/B 层 60～90cm、B 层 100～200cm</b></li>
+        <li>草甸土和潮土：<b>A 层 5～20cm、C1 层（或 B 层）50cm、C2 层 100～120cm</b></li>
+      </ul>
+    </div>
+    <div class="card tight">
+      <h3 style="margin-top:0">水稻土：五层里挑三层</h3>
+      <p style="font-size:14px;color:var(--ink-2);margin-bottom:8px">按 <b>A 耕作层、P 犁底层、C 母质层（或 G 潜育层、W 潴育层）</b>分层采样（图 6-1）。</p>
+      <p style="font-size:14px;color:var(--ink-2);margin-bottom:0">P 层太薄的剖面，<b>只采 A、C 两层（或 A、G 层、A、W 层）</b>。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 340" role="img" aria-label="水稻土剖面五层与柱状样三层">
+      <!-- 水稻土 -->
+      <text x="40" y="34" class="s13 b">水稻土剖面（图 6-1）</text>
+      <rect x="40" y="50" width="200" height="46" fill="#6b6f4e" opacity=".55"/>
+      <rect x="40" y="96" width="200" height="26" fill="#8d8a68" opacity=".55"/>
+      <rect x="40" y="122" width="200" height="58" fill="#a89a72" opacity=".45"/>
+      <rect x="40" y="180" width="200" height="46" fill="#7d8b78" opacity=".5"/>
+      <rect x="40" y="226" width="200" height="80" fill="#b9a884" opacity=".4"/>
+      <g class="s11">
+        <text x="52" y="79" fill="#fff" class="b">A 耕作层</text>
+        <text x="52" y="114" class="b">P 犁底层</text>
+        <text x="52" y="156" class="b">W 潴育层</text>
+        <text x="52" y="208" fill="#fff" class="b">G 潜育层</text>
+        <text x="52" y="270" class="b">C 母质层</text>
+      </g>
+      <path d="M240,50 V306 M250,50 V306" class="axis"/>
+      <text x="258" y="300" class="s10" fill="#77806f">五层里</text>
+      <text x="258" y="314" class="s10" fill="#77806f">按 A/P/C 或</text>
+      <text x="258" y="328" class="s10" fill="#77806f">A/G、A/W 采</text>
+
+      <!-- 柱状样 -->
+      <text x="380" y="34" class="s13 b">建设项目柱状样（每点深 100cm，分三个土样）</text>
+      <rect x="380" y="50" width="150" height="60" fill="#5c4a35" opacity=".28"/>
+      <rect x="380" y="110" width="150" height="120" fill="#8a6b45" opacity=".22"/>
+      <rect x="380" y="230" width="150" height="120" fill="#b08a5a" opacity=".16"/>
+      <g class="s11">
+        <text x="392" y="86" class="b">表层样 0～20cm</text>
+        <text x="392" y="174" class="b">中层样 20～60cm</text>
+        <text x="392" y="294" class="b">深层样 60～100cm</text>
+      </g>
+      <path d="M530,50 V350 M540,50 V350" class="axis"/>
+      <text x="546" y="60" class="s10" fill="#77806f">0</text>
+      <text x="546" y="116" class="s10" fill="#77806f">20</text>
+      <text x="546" y="236" class="s10" fill="#77806f">60</text>
+      <text x="546" y="352" class="s10" fill="#77806f">100cm</text>
+
+      <!-- 城市两层 -->
+      <text x="660" y="34" class="s13 b">城市土壤（两层分别取样）</text>
+      <rect x="660" y="50" width="140" height="90" fill="#8a8578" opacity=".3"/>
+      <rect x="660" y="140" width="140" height="90" fill="#a89a72" opacity=".22"/>
+      <g class="s11">
+        <text x="672" y="90" class="b">上层 0～30cm</text>
+        <text x="672" y="110" class="s10" fill="#5a5347">可能是回填土</text>
+        <text x="672" y="126" class="s10" fill="#5a5347">或人为影响大</text>
+        <text x="672" y="186" class="b">下层 30～60cm</text>
+        <text x="672" y="206" class="s10" fill="#5a5347">人为影响相对小</text>
+      </g>
+      <text x="660" y="262" class="s11" fill="#77806f">网距 2000m 网格为主</text>
+      <text x="660" y="282" class="s11" fill="#77806f">功能区布点为辅</text>
+      <text x="660" y="302" class="s11" fill="#77806f">每网格设 1 个采样点</text>
+      <text x="660" y="326" class="s11" fill="#77806f">专项研究可加密</text>
+    </svg>
+    <figcaption><b>图 7 三种“分层”对照。</b>水稻土按发生层（A/P/W/G/C）分；建设项目柱状样是固定三段（0～20、20～60、60～100cm）；城市土壤固定两层（0～30、30～60cm）。三者不能互相套用。<span class="src">6.1.5 / 6.3.1 / 6.4</span></figcaption>
+  </figure>
+
+  <h3>农田采多深：看种什么<small>6.2.3.2</small></h3>
+  <div class="grid2">
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:34px;font-weight:800;color:var(--green);line-height:1.2">0～20cm</div>
+      <div style="font-size:14px;color:var(--ink-2)">种植一般农作物</div>
+    </div>
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:34px;font-weight:800;color:var(--earth);line-height:1.2">0～60cm</div>
+      <div style="font-size:14px;color:var(--ink-2)">种植果林类农作物</div>
+    </div>
+  </div>
+  <p>农田采的是<b>耕作层混合样</b>：每个土壤单元设 3～7 个采样区，单个采样区可以是一块田，也可以是几块田，范围以 <b>200m×200m 左右</b>为宜。</p>
+
+  <h3>机械干扰土：深度用骰子定<small>6.3.2.1～6.3.2.3</small></h3>
+  <p>土层被翻动过，污染物在纵向上的分布就乱了，<b>固定深度反而采不到代表点</b>。规范于是给了“随机深度”的办法：拿一个正 20 面体骰子掷数，<b>0～9 各出现两次</b>；掷出的数字除以 10 就是随机数 RN，掷出 0 时规定 RN 取 1。</p>
+  <figure>
+    <svg viewBox="0 0 1000 260" role="img" aria-label="随机深度采样示例：1.2米剖面四个点的深度">
+      <path d="M90,40 V210" class="axis"/>
+      <text x="76" y="36" class="s10" fill="#77806f">地表 0</text>
+      <text x="62" y="216" class="s10" fill="#77806f">1.2m</text>
+      <g class="s10" fill="#c9c2b0">
+        <path d="M84,40 H96 M84,70 H96 M84,100 H96 M84,130 H96 M84,160 H96 M84,190 H96 M84,210 H96" stroke="#ded7c6"/>
+      </g>
+      <g>
+        <circle cx="90" cy="132" r="6" fill="#2f6f4f"/><text x="110" y="128" class="s12 b">H1=1.2×0.6=0.72m</text><text x="270" y="128" class="s11" fill="#77806f">掷得 6 → RN=0.6</text>
+        <circle cx="90" cy="94" r="6" fill="#4f9a72"/><text x="110" y="90" class="s12 b">H2=1.2×0.3=0.36m</text><text x="270" y="90" class="s11" fill="#77806f">掷得 3 → RN=0.3</text>
+        <circle cx="90" cy="182" r="6" fill="#a5703a"/><text x="110" y="178" class="s12 b">H3=1.2×0.8=0.96m</text><text x="270" y="178" class="s11" fill="#77806f">掷得 8</text>
+        <circle cx="90" cy="210" r="6" fill="#b4472f"/><text x="110" y="212" class="s12 b">H4=1.2×1=1.2m</text><text x="270" y="212" class="s11" fill="#77806f">掷得 0 → 规定 RN=1</text>
+      </g>
+      <path d="M560,40 V230" stroke="#e0dacb"/>
+      <text x="590" y="60" class="s12 b">另外两种深度法</text>
+      <text x="590" y="88" class="s12" fill="#4a5347">分层随机深度：纵向分三层，</text>
+      <text x="590" y="110" class="s12" fill="#4a5347">每层采一样品，深度＝每层土壤深×RN</text>
+      <text x="590" y="138" class="s12" fill="#4a5347">规定深度：适合预采样和挥发性有机物，</text>
+      <text x="590" y="160" class="s12" fill="#4a5347">表层多采、中下层等间距采</text>
+      <text x="590" y="196" class="s11" fill="#8a836f">随机数骰子依 GB 10111，正 20 面体</text>
+    </svg>
+    <figcaption><b>图 8 随机深度采样示例。</b>示例取自原文：剖面总深 H=1.2m，四个点分别落在 0.72m、0.36m、0.96m、1.2m。<span class="src">6.3.2.1</span></figcaption>
+  </figure>
+
+  <h3>污染事故：先看是什么形态<small>6.5</small></h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>污染形态</th><th>布点与深度</th><th>点数</th></tr></thead>
+      <tbody>
+        <tr><td>固体污染物抛洒型</td><td>等打扫后采集表层 5cm 土样</td><td>不少于 3 个</td></tr>
+        <tr><td>液体倾翻污染型</td><td>每个点分层采样；事故发生点样品点较密、采样深度较深，远处较疏较浅</td><td>不少于 5 个</td></tr>
+        <tr><td>爆炸污染型</td><td>以放射性同心圆方式布点；爆炸中心采分层样，周围采表层土（0～20cm）</td><td>不少于 5 个</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>所有事故监测都要设 <b>2～3 个背景对照点</b>；各点（层）取 1kg 土样装袋，有腐蚀性或要测挥发性化合物的改用广口瓶；含易分解有机物的样品采后置低温（冰箱）中，直到送抵分析室。<span class="src">6.5</span></p>
+</section>
+
+<section id="flow-s">
+  <h2><span class="idx">流转</span>从坑边到实验台：三道签字</h2>
+  <p class="lead">样品出了坑，最怕两件事：<b>混了、变了</b>。第 7 章用三道关卡把这两件事按住，动作都很朴素，但每一步都要签字。</p>
+  <ol class="tl">
+    <li><b>装运前核对<span class="src">7.1</span></b><span>在采样现场，样品必须<b>逐件</b>与样品登记表、样品标签、采样记录三者核对，核对无误后才分类装箱。</span></li>
+    <li><b>运输中防损<span class="src">7.2</span></b><span>严防损失、混淆、沾污；对光敏感的样品要有<b>避光外包装</b>。</span></li>
+    <li><b>样品交接<span class="src">7.3</span></b><span>由专人送到实验室，送样者和接样者<b>双方同时清点核实</b>，在样品交接单上签字确认，交接单双方各存一份备查。</span></li>
+  </ol>
+  <figure>
+    <svg viewBox="0 0 1000 200" role="img" aria-label="样品流转三道关卡：核对、防损、交接">
+      <path d="M50,100 H950" stroke="#d8d1be" stroke-width="2"/>
+      <g>
+        <circle cx="160" cy="100" r="34" fill="#e4efe6" stroke="#8fbe9f" stroke-width="1.5"/>
+        <text x="160" y="96" class="s11 b" text-anchor="middle">① 核对</text>
+        <text x="160" y="114" class="s9" text-anchor="middle" fill="#4a7a5e">三单一致</text>
+        <text x="160" y="160" class="s11" text-anchor="middle" fill="#4a5347">登记表 · 标签 · 记录</text>
+        <text x="160" y="180" class="s10" text-anchor="middle" fill="#8a836f">逐件核对，无误才装箱</text>
+      </g>
+      <g>
+        <circle cx="500" cy="100" r="34" fill="#f2e6d4" stroke="#d3b48b" stroke-width="1.5"/>
+        <text x="500" y="96" class="s11 b" text-anchor="middle">② 防损</text>
+        <text x="500" y="114" class="s9" text-anchor="middle" fill="#8a5f2c">不丢不乱</text>
+        <text x="500" y="160" class="s11" text-anchor="middle" fill="#4a5347">防损失 · 防混淆 · 防沾污</text>
+        <text x="500" y="180" class="s10" text-anchor="middle" fill="#8a836f">光敏样品加避光外包装</text>
+      </g>
+      <g>
+        <circle cx="840" cy="100" r="34" fill="#e1ecf3" stroke="#9dbecd" stroke-width="1.5"/>
+        <text x="840" y="96" class="s11 b" text-anchor="middle">③ 交接</text>
+        <text x="840" y="114" class="s9" text-anchor="middle" fill="#3a6a8c">双方签字</text>
+        <text x="840" y="160" class="s11" text-anchor="middle" fill="#4a5347">送样人 ＋ 接样人</text>
+        <text x="840" y="180" class="s10" text-anchor="middle" fill="#8a836f">各存一份交接单备查</text>
+      </g>
+    </svg>
+    <figcaption><b>图 9 样品流转三道关卡。</b>三环节都在原文第 7 章，责任落点分别是“现场核对人—运输人—交接双方”。<span class="src">7.1 / 7.2 / 7.3</span></figcaption>
+  </figure>
+</section>
+
+<section id="prep">
+  <h2><span class="idx">制备</span>一袋土怎么变成一小瓶样：风干、粗磨、细磨、四分法</h2>
+  <p class="lead">这是整份规范里动作最多的一章。核心只有一句话：<b>把不均匀的一大袋土，变成均匀的、能代表它的一小份样</b>。一半的工作量在“缩分”，一半在“防污染”。</p>
+
+  <h3>先看房间和工具<small>8.1 / 8.2</small></h3>
+  <div class="grid2">
+    <div class="card tight">
+      <p style="font-size:14.5px;margin:0 0 10px"><b>两间房必须分开</b></p>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2);margin-bottom:0">
+        <li>风干室：朝南（严防阳光直射）、通风良好、整洁、无尘、无易挥发性化学物质</li>
+        <li>磨样室：单独一间，不与风干混用</li>
+      </ul>
+    </div>
+    <div class="card tight">
+      <p style="font-size:14.5px;margin:0 0 10px"><b>工具按“会不会带进金属”来挑</b></p>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2);margin-bottom:0">
+        <li>风干：白色搪瓷盘、木盘</li>
+        <li>粗粉碎：木锤、木滚、木棒、有机玻璃棒、有机玻璃板、硬质木板、无色聚乙烯薄膜</li>
+        <li>磨样：玛瑙研磨机（球磨机）或玛瑙研钵、白色瓷研钵</li>
+        <li>过筛：尼龙筛，规格 2～100 目</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>制样主线：图 8-1<small>8.3 / 图 8-1</small></h3>
+  <figure>
+    <svg viewBox="0 0 1000 660" role="img" aria-label="常规监测制样过程图：风干、除异物、过2mm筛、分样、粗磨细磨">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker>
+      </defs>
+      <!-- 主干 -->
+      <g>
+        <rect x="390" y="16" width="220" height="42" rx="8" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="500" y="42" class="s13 b" text-anchor="middle">土壤样品（＞500g）</text>
+        <path d="M500,58 V88" class="arrow-h" marker-end="url(#ar3)"/>
+
+        <rect x="390" y="90" width="220" height="42" rx="8" class="frame"/>
+        <text x="500" y="116" class="s13 b" text-anchor="middle">自然风干</text>
+        <path d="M500,132 V162" class="arrow-h" marker-end="url(#ar3)"/>
+
+        <rect x="370" y="164" width="260" height="42" rx="8" class="frame"/>
+        <text x="500" y="190" class="s13 b" text-anchor="middle">除去砂砾／植物根系等异物</text>
+        <path d="M500,206 V236" class="arrow-h" marker-end="url(#ar3)"/>
+
+        <rect x="400" y="238" width="200" height="42" rx="8" class="frame"/>
+        <text x="500" y="264" class="s13 b" text-anchor="middle">过 2mm 筛</text>
+        <!-- 分叉 -->
+        <path d="M500,280 V304" class="arrow-h"/>
+        <path d="M500,304 H230 V330" class="arrow-h" marker-end="url(#ar3)"/>
+        <path d="M500,304 H770 V330" class="arrow-h" marker-end="url(#ar3)"/>
+      </g>
+      <!-- 左支：>2mm -->
+      <g>
+        <rect x="140" y="332" width="180" height="40" rx="8" fill="#f8e3dc" stroke="#e6b6a6"/>
+        <text x="230" y="357" class="s12 b" text-anchor="middle">＞2mm 部分（土团）</text>
+        <path d="M230,372 V400" class="arrow-h" marker-end="url(#ar3)"/>
+        <rect x="160" y="402" width="140" height="38" rx="8" class="frame"/>
+        <text x="230" y="426" class="s12" text-anchor="middle">称重 · 记录</text>
+        <text x="230" y="464" class="s10" text-anchor="middle" fill="#8a836f">这部分不进细磨</text>
+        <text x="230" y="480" class="s10" text-anchor="middle" fill="#8a836f">（原文只要求称重记录）</text>
+      </g>
+      <!-- 右支：<2mm -->
+      <g>
+        <rect x="680" y="332" width="180" height="40" rx="8" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="770" y="357" class="s12 b" text-anchor="middle">＜2mm 部分</text>
+        <path d="M770,372 V400" class="arrow-h" marker-end="url(#ar3)"/>
+        <rect x="700" y="402" width="140" height="38" rx="8" class="frame"/>
+        <text x="770" y="426" class="s12" text-anchor="middle">混匀</text>
+        <path d="M770,440 V468" class="arrow-h" marker-end="url(#ar3)"/>
+        <rect x="700" y="470" width="140" height="38" rx="8" class="frame"/>
+        <text x="770" y="494" class="s12" text-anchor="middle">分样（四分法）</text>
+        <!-- 两个 200g -->
+        <path d="M770,508 V532" class="arrow-h"/>
+        <path d="M770,532 H590 V556" class="arrow-h" marker-end="url(#ar3)"/>
+        <path d="M770,532 H930 V556" class="arrow-h" marker-end="url(#ar3)"/>
+        <rect x="500" y="558" width="180" height="38" rx="8" fill="#e1ecf3" stroke="#9dbecd"/>
+        <text x="590" y="582" class="s11 b" text-anchor="middle">存档样品（约 200g）</text>
+        <rect x="850" y="558" width="140" height="38" rx="8" fill="#f2e6d4" stroke="#d3b48b"/>
+        <text x="920" y="582" class="s11 b" text-anchor="middle">实验室样品</text>
+      </g>
+      <!-- 粗磨注释 -->
+      <g>
+        <rect x="40" y="120" width="250" height="130" rx="10" fill="#fffdf7" stroke="#ddd6c4"/>
+        <text x="56" y="146" class="s12 b">粗磨细节</text>
+        <text x="56" y="170" class="s10" fill="#4a5347">风干样倒有机玻璃板上，木锤敲打、</text>
+        <text x="56" y="188" class="s10" fill="#4a5347">木滚／木棒／有机玻璃棒再压碎，</text>
+        <text x="56" y="206" class="s10" fill="#4a5347">拣出杂质、混匀，四分法取压碎样，</text>
+        <text x="56" y="224" class="s10" fill="#4a5347">过孔径 0.25mm（20 目）尼龙筛，</text>
+        <text x="56" y="242" class="s10" fill="#4a5347">筛后全部置无色聚乙烯薄膜上混匀。</text>
+      </g>
+      <!-- 细磨说明 -->
+      <g>
+        <rect x="660" y="120" width="300" height="150" rx="10" fill="#fffdf7" stroke="#ddd6c4"/>
+        <text x="676" y="146" class="s12 b">细磨怎么分两份</text>
+        <text x="676" y="170" class="s10" fill="#4a5347">用于细磨的样品再用四分法分两份：</text>
+        <text x="676" y="190" class="s10" fill="#4a5347">· 一份研磨到全部过 0.25mm（60 目）筛</text>
+        <text x="690" y="208" class="s10" fill="#8a836f">→ 农药、有机质、全氮量</text>
+        <text x="676" y="228" class="s10" fill="#4a5347">· 另一份研磨到全部过 0.15mm（100 目）筛</text>
+        <text x="690" y="246" class="s10" fill="#8a836f">→ 土壤元素全量分析</text>
+      </g>
+    </svg>
+    <figcaption><b>图 10 常规监测制样过程（依图 8-1 重绘）。</b>一份样走两条路：土团只称重记录，细土缩分后一份存档、一份化验。粗磨样可直接用于土壤 pH、阳离子交换量、元素有效态含量等项目分析。<span class="src">图 8-1 / 8.3.2 / 8.3.3</span></figcaption>
+  </figure>
+
+  <h3>四分法：缩分到底怎么“四”<small>8.3.2</small></h3>
+  <p>四分法（规范里也叫“分样”）是整套制样里最重要的一个动作，原文只有一句“采用四分法取其两份”。它的做法是：<b>把混匀的样摊成圆，划十字分成四份，取对角的两份，其余弃去；反复做到需要的量</b>——每次砍一半，直到剩下的刚好够用。</p>
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="四分法缩分三个步骤"><defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c9482"/></marker></defs>
+      <!-- 步骤1 -->
+      <g>
+        <circle cx="150" cy="140" r="90" fill="#d9c9a8" opacity=".55" stroke="#c0ac86"/>
+        <path d="M150,50 V230 M60,140 H240" stroke="#fffdf7" stroke-width="4"/>
+        <text x="150" y="258" class="s12 b" text-anchor="middle">① 混匀、摊平</text>
+        <text x="150" y="278" class="s11" text-anchor="middle" fill="#77806f">划十字分四份</text>
+      </g>
+      <path d="M270,140 H330" class="arrow-h" marker-end="url(#ar4)"/>
+      <!-- 步骤2 -->
+      <g>
+        <circle cx="460" cy="140" r="90" fill="#d9c9a8" opacity=".55" stroke="#c0ac86"/>
+        <path d="M460,50 A90,90 0 0,1 550,140 L460,140 Z" fill="#2f6f4f" opacity=".55"/>
+        <path d="M460,230 A90,90 0 0,1 370,140 L460,140 Z" fill="#2f6f4f" opacity=".55"/>
+        <path d="M460,50 V230 M370,140 H550" stroke="#fffdf7" stroke-width="4"/>
+        <text x="505" y="105" class="s10 b" fill="#fff">留</text>
+        <text x="400" y="185" class="s10 b" fill="#fff">留</text>
+        <text x="460" y="258" class="s12 b" text-anchor="middle">② 取对角两份</text>
+        <text x="460" y="278" class="s11" text-anchor="middle" fill="#77806f">另两份弃去</text>
+      </g>
+      <path d="M580,140 H640" class="arrow-h" marker-end="url(#ar4)"/>
+      <!-- 步骤3 -->
+      <g>
+        <circle cx="790" cy="140" r="52" fill="#d9c9a8" opacity=".55" stroke="#c0ac86"/>
+        <path d="M790,88 V192 M738,140 H842" stroke="#fffdf7" stroke-width="3"/>
+        <path d="M790,88 A52,52 0 0,1 842,140 L790,140 Z" fill="#2f6f4f" opacity=".55"/>
+        <path d="M790,192 A52,52 0 0,1 738,140 L790,140 Z" fill="#2f6f4f" opacity=".55"/>
+        <path d="M738,140 H842 M790,88 V192" stroke="#fffdf7" stroke-width="3"/>
+        <text x="790" y="258" class="s12 b" text-anchor="middle">③ 反复缩分</text>
+        <text x="790" y="278" class="s11" text-anchor="middle" fill="#77806f">直到约 200g / 1kg</text>
+      </g>
+    </svg>
+    <figcaption><b>图 11 四分法。</b>农田混合样各分点混匀后“用四分法取 1kg 土样装入样品袋，多余部分弃去”（6.2.3.2）；制样阶段则用四分法逐步取到约 200g 存档样与实验室样（8.3.2、图 8-1）。<span class="src">6.2.3.2 / 8.3.2</span></figcaption>
+  </figure>
+
+  <div class="note">
+    <strong>三条“不许”的注意事项：</strong>① 土壤标签与土壤<b>始终放在一起</b>，严禁混错，样品名称和编码始终不变；② 制样工具每处理一份样后<b>擦抹（洗）干净</b>，严防交叉污染；③ 分析挥发性、半挥发性有机物或可萃取有机物<b>无需上述制样</b>，用新鲜样按特定方法前处理。<span class="src">8.3.5</span>
+  </div>
+  <p>制样完成还要<b>分装</b>：装具塞磨口玻璃瓶、具塞无色聚乙烯塑料瓶或特制牛皮纸袋，规格视量而定；土壤标签一式两份，瓶（袋）内一份、瓶（袋）外贴一份。<span class="src">8.3.4</span></p>
+</section>
+<section id="keep">
+  <h2><span class="idx">保存</span>样品留下来：多冷、多久、放哪儿</h2>
+  <p class="lead">样品不是测完就完事。<b>留样是为了复核、仲裁和追溯</b>，所以“保存多久、用什么瓶、什么温度”都有明确数字，且不同项目差别很大——从 1 天到 180 天都有。</p>
+
+  <h3>新鲜样品：4℃以下、避光、装满<span class="src">9.1</span></h3>
+  <p>易分解、易挥发等不稳定组分的样品要低温运输并尽快送检；需要新鲜样的土样，采后用<b>可密封的聚乙烯或玻璃容器，4℃以下避光保存，样品要充满容器</b>。不能用含待测组分或对测试有干扰的材料做容器；<b>测有机污染物一律用玻璃容器</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 400" role="img" aria-label="表9-1新鲜样品可保存时间条形图">
+      <g class="s11" fill="#4a5347">
+        <text x="20" y="60">金属（汞和六价铬除外）</text>
+        <text x="20" y="100">汞</text>
+        <text x="20" y="140">砷</text>
+        <text x="20" y="180">六价铬</text>
+        <text x="20" y="220">氰化物</text>
+        <text x="20" y="260">挥发性有机物</text>
+        <text x="20" y="300">半挥发性有机物</text>
+        <text x="20" y="340">难挥发性有机物</text>
+      </g>
+      <!-- 轴 -->
+      <path d="M250,30 V360" stroke="#d8d1be"/>
+      <g class="s10" fill="#9c9482">
+        <path d="M250,360 H960" stroke="#d8d1be"/>
+        <text x="250" y="378" text-anchor="middle">0</text>
+        <text x="320" y="378" text-anchor="middle">30</text>
+        <text x="390" y="378" text-anchor="middle">60</text>
+        <text x="460" y="378" text-anchor="middle">90</text>
+        <text x="530" y="378" text-anchor="middle">120</text>
+        <text x="670" y="378" text-anchor="middle">180</text>
+        <text x="740" y="378" text-anchor="middle">210</text>
+        <text x="880" y="378" text-anchor="middle">300</text>
+        <text x="930" y="378" text-anchor="middle">d</text>
+      </g>
+      <!-- 180 刻度线 -->
+      <path d="M670,30 V360" stroke="#e8d9a8" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="676" y="24" class="s10 b" fill="#a5801f">180d</text>
+      <!-- 条 -->
+      <g>
+        <rect x="250" y="46" width="420" height="18" rx="3" fill="#2f6f4f"/><text x="680" y="60" class="s11 b">180</text>
+        <rect x="250" y="86" width="65" height="18" rx="3" fill="#b4472f"/><text x="323" y="100" class="s11 b">28</text>
+        <rect x="250" y="126" width="420" height="18" rx="3" fill="#2f6f4f"/><text x="680" y="140" class="s11 b">180</text>
+        <rect x="250" y="166" width="8" height="18" rx="3" fill="#b4472f"/><text x="266" y="180" class="s11 b">1</text>
+        <rect x="250" y="206" width="12" height="18" rx="3" fill="#b4472f"/><text x="270" y="220" class="s11 b">2</text>
+        <rect x="250" y="246" width="30" height="18" rx="3" fill="#a5703a"/><text x="288" y="260" class="s11 b">7</text>
+        <rect x="250" y="286" width="38" height="18" rx="3" fill="#a5703a"/><text x="296" y="300" class="s11 b">10</text>
+        <rect x="250" y="326" width="48" height="18" rx="3" fill="#a5703a"/><text x="306" y="340" class="s11 b">14</text>
+      </g>
+      <text x="20" y="24" class="s12 b">可保存时间（d）</text>
+      <text x="760" y="60" class="s10" fill="#8a836f">聚乙烯、玻璃 · &lt;4℃</text>
+      <text x="760" y="100" class="s10" fill="#8a836f">玻璃 · &lt;4℃</text>
+      <text x="760" y="140" class="s10" fill="#8a836f">聚乙烯、玻璃 · &lt;4℃</text>
+      <text x="760" y="180" class="s10" fill="#8a836f">聚乙烯、玻璃 · &lt;4℃</text>
+      <text x="760" y="220" class="s10" fill="#8a836f">聚乙烯、玻璃 · &lt;4℃</text>
+      <text x="760" y="260" class="s10" fill="#8a836f">玻璃（棕色）· &lt;4℃</text>
+      <text x="760" y="300" class="s10" fill="#8a836f">玻璃（棕色）· &lt;4℃</text>
+      <text x="760" y="340" class="s10" fill="#8a836f">玻璃（棕色）· &lt;4℃</text>
+    </svg>
+    <figcaption><b>图 12 表 9-1 的可保存时间。</b>八类项目统一“＜4℃”，差别全在容器和天数：六价铬只 1 天、氰化物 2 天，金属与砷可 180 天。<span class="src">表 9-1</span></figcaption>
+  </figure>
+
+  <h3>留多久：三个档位<span class="src">9.4</span></h3>
+  <div class="grid3">
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:30px;font-weight:800;color:var(--green)">半年</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">分析取用后的<br>剩余样品</div>
+    </div>
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:30px;font-weight:800;color:var(--earth)">2 年</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">预留样品</div>
+    </div>
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:30px;font-weight:800;color:var(--warn)">永久</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">特殊、珍稀、仲裁、<br>有争议样品</div>
+    </div>
+  </div>
+  <p>预留样品在样品库造册保存；分析取用后的剩余样品，待测定全部完成、数据报出后也移交样品库。样品库要保持干燥、通风、无阳光直射、无污染，定期清理防霉变、鼠害及标签脱落；<b>入库、领用、清理均需记录</b>。<span class="src">9.2 / 9.3 / 9.5</span></p>
+</section>
+
+<section id="freq">
+  <h2><span class="idx">频次</span>多久测一次：3 年、5 年、还是收完就采</h2>
+  <p class="lead">频次不是“越勤越好”，而是按项目类别分档。<b>常规项目可以降，但有一条地板线：不可低于 5 年一次</b>；选测项目反过来，可以适当提高。</p>
+  <div class="quote">监测频次原则上按表 4-1 执行，常规项目可按当地实际适当降低监测频次，但不可低于 5 年一次，选测项目可按当地实际适当提高监测频次。<span class="src">4.5</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="监测频次分档示意：3年、5年、收后即采、及时采样">
+      <!-- 时间轴 -->
+      <path d="M60,60 H940" class="axis"/>
+      <g class="s10" fill="#9c9482">
+        <path d="M120,54 V66 M300,54 V66 M480,54 V66 M660,54 V66 M840,54 V66" stroke="#c9c2b0"/>
+        <text x="120" y="48" text-anchor="middle">第1年</text>
+        <text x="300" y="48" text-anchor="middle">第2年</text>
+        <text x="480" y="48" text-anchor="middle">第3年</text>
+        <text x="660" y="48" text-anchor="middle">第4年</text>
+        <text x="840" y="48" text-anchor="middle">第5年</text>
+      </g>
+      <!-- 3年 -->
+      <g>
+        <path d="M120,90 V90 H480" stroke="#2f6f4f" stroke-width="2" fill="none"/>
+        <circle cx="120" cy="90" r="6" fill="#2f6f4f"/><circle cx="480" cy="90" r="6" fill="#2f6f4f"/>
+        <path d="M480,90 H840" stroke="#2f6f4f" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+        <circle cx="840" cy="90" r="5" fill="#fff" stroke="#2f6f4f" stroke-width="2"/>
+        <text x="120" y="80" class="s11 b" fill="#2f6f4f">每 3 年一次</text>
+        <text x="120" y="116" class="s10" fill="#8a836f">pH、阳离子交换量</text>
+      </g>
+      <!-- 5年地板 -->
+      <g>
+        <path d="M60,160 H940" stroke="#c8992f" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <text x="60" y="182" class="s11 b" fill="#a5801f">最低频次：5 年一次（常规项目不可再降）</text>
+        <text x="60" y="200" class="s10" fill="#8a836f">3 年一次的项目，实际执行时可放宽，但不得越过这条线</text>
+      </g>
+      <!-- 收后即采 -->
+      <g>
+        <rect x="120" y="222" width="320" height="42" rx="8" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="136" y="248" class="s12 b">农田在夏收或秋收后采样</text>
+        <text x="120" y="284" class="s10" fill="#8a836f">镉、铬、汞、砷、铅、铜、锌、镍等重点项目</text>
+      </g>
+      <!-- 及时采样 -->
+      <g>
+        <rect x="520" y="222" width="400" height="42" rx="8" fill="#f8e3dc" stroke="#e6b6a6"/>
+        <text x="536" y="248" class="s12 b">特定项目（污染事故）：及时采样</text>
+        <text x="520" y="284" class="s10" fill="#8a836f">频次根据污染物变化趋势决定</text>
+      </g>
+    </svg>
+    <figcaption><b>图 13 频次的三条线。</b>固定周期（每 3 年）、事件触发（夏收秋收后、事故及时采）、以及一条不可突破的下限（5 年一次）。<span class="src">表 4-1 / 4.5</span></figcaption>
+  </figure>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>项目类别</th><th>监测项目</th><th>监测频次（原文）</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">常规项目</td><td>基本项目：pH、阳离子交换量</td><td>每 3 年一次</td></tr>
+        <tr><td>重点项目：镉、铬、汞、砷、铅、铜、锌、镍<br>六六六、滴滴涕</td><td>农田在夏收或秋收后采样</td></tr>
+        <tr><td>特定项目</td><td>特征项目<br>影响产量项目：全盐量、硼、氟、氮、磷、钾等</td><td>及时采样，根据污染物变化趋势决定监测频次</td></tr>
+        <tr><td rowspan="3">选测项目</td><td>污水灌溉项目：氰化物、六价铬、挥发酚、烷基汞、苯并[a]芘、有机质、硫化物、石油类等</td><td>每 3 年监测一次<br>农田在夏收或秋收后采样</td></tr>
+        <tr><td>POPs 与高毒类农药：苯、挥发性卤代烃、有机磷农药、PCB、PAH 等</td><td>—</td></tr>
+        <tr><td>其他项目：结合态铝（酸雨区）、硒、钒、氧化稀土总量、钼、铁、锰、镁、钙、钠、铝、硅、放射性比活度等</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>表格怎么读：</strong>表 4-1 原表的“监测频次”列是<b>合并单元格</b>，同一格同时管着上下几行项目。本页照原样保留了这个合并关系（用行合并表示），没有拆成“每行都有频次”——拆开会造出原文没有的对应关系。选测项目里“每 3 年监测一次”与“农田在夏收或秋收后采样”两行在原表中同属一格。</div>
+</section>
+
+<section id="qc">
+  <h2><span class="idx">质控</span>凭什么信这个数：平行样、加标回收、质控图</h2>
+  <p class="lead">质量保证和质量控制的目的是让监测资料具备<b>代表性、准确性、精密性、可比性、完整性</b>，而且“涉及监测的全部过程”。落到操作上，就是三件事：<b>每批做多少平行样、加不加标、画不画质控图</b>。</p>
+
+  <h3>精密性：20% 平行样<small>13.2.1</small></h3>
+  <div class="quote">每批样品每个项目分析时均须做 20% 平行样品；当 5 个样品以下时，平行样不少于 1 个。<span class="src">13.2.1.1</span></div>
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="每批10个样品中2个为平行样">
+      <g>
+        <text x="60" y="42" class="s12 b">一批 10 个样品 → 至少 2 个平行样（20%）</text>
+        <!-- 试管 -->
+        <g>
+          <rect x="70" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="70" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="93" y="196" class="s10" text-anchor="middle" fill="#77806f">S1</text>
+          <rect x="146" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="146" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="169" y="196" class="s10" text-anchor="middle" fill="#77806f">S2</text>
+          <rect x="222" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="222" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="245" y="196" class="s10" text-anchor="middle" fill="#77806f">S3</text>
+          <!-- 平行 -->
+          <rect x="298" y="80" width="46" height="90" rx="6" fill="#e4efe6" stroke="#2f6f4f" stroke-width="2"/>
+          <rect x="298" y="130" width="46" height="40" rx="6" fill="#8fbe9f"/>
+          <text x="321" y="196" class="s10 b" text-anchor="middle" fill="#2f6f4f">P1</text>
+          <rect x="374" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="374" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="397" y="196" class="s10" text-anchor="middle" fill="#77806f">S4</text>
+          <rect x="450" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="450" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="473" y="196" class="s10" text-anchor="middle" fill="#77806f">S5</text>
+          <rect x="526" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="526" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="549" y="196" class="s10" text-anchor="middle" fill="#77806f">S6</text>
+          <rect x="602" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="602" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="625" y="196" class="s10" text-anchor="middle" fill="#77806f">S7</text>
+          <!-- 平行 -->
+          <rect x="678" y="80" width="46" height="90" rx="6" fill="#e4efe6" stroke="#2f6f4f" stroke-width="2"/>
+          <rect x="678" y="130" width="46" height="40" rx="6" fill="#8fbe9f"/>
+          <text x="701" y="196" class="s10 b" text-anchor="middle" fill="#2f6f4f">P2</text>
+          <rect x="754" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="754" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="777" y="196" class="s10" text-anchor="middle" fill="#77806f">S8</text>
+          <rect x="830" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="830" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="853" y="196" class="s10" text-anchor="middle" fill="#77806f">S9</text>
+          <rect x="906" y="80" width="46" height="90" rx="6" fill="#f7f3e8" stroke="#c9c2b0"/>
+          <rect x="906" y="130" width="46" height="40" rx="6" fill="#d9c9a8"/>
+          <text x="929" y="196" class="s10" text-anchor="middle" fill="#77806f">S10</text>
+        </g>
+      </g>
+      <text x="60" y="228" class="s11" fill="#77806f">绿管＝平行样：可分析者自行编入的明码平行，也可由质控员在现场或实验室编入密码平行</text>
+    </svg>
+    <figcaption><b>图 14 平行样的比例。</b>“20%”与“5 个以下不少于 1 个”是两条并列规则，样品少时按后一条兜底。<span class="src">13.2.1.1 / 13.2.1.2</span></figcaption>
+  </figure>
+  <p>合格要求是<b>平行双样测定结果的误差在允许误差范围之内</b>；未列出允许误差的方法，若样品均匀性和稳定性较好，参考表 13-2 的规定（含量＞100mg/kg 时最大允许相对偏差 ±5%，10～100 时 ±10%，1.0～10 时 ±20%，0.1～1.0 时 ±25%，＜0.1 时 ±30%）。<b>合格率低于 95% 时</b>，除当批样品重新测定外，再增加样品数 10%～20% 的平行样，直到合格率大于 95%。<span class="src">13.2.1.3 / 表 13-2</span></p>
+
+  <h3>准确度：标准物质与加标回收<small>13.2.2</small></h3>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">用标准物质／质控样</h3>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2);margin-bottom:0">
+        <li>例行分析中，每批要带测<b>质控平行双样</b></li>
+        <li>在精密度合格的前提下，质控样测定值必须落在<b>质控样保证值（95% 置信水平）范围之内</b></li>
+        <li>否则<b>本批结果无效</b>，需重新分析测定</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">没标准物质时：加标回收</h3>
+      <ul class="plain" style="font-size:14px;color:var(--ink-2);margin-bottom:0">
+        <li>加标率：随机抽取 <b>10%～20%</b> 试样；样品不足 10 个时适当增加比率；每批同类型试样中加标试样<b>不应小于 1 个</b></li>
+        <li>加标量：含量高的加<b>被测组分含量的 0.5～1.0 倍</b>，含量低的加 <b>2～3 倍</b>，且加标后总量不得超出方法测定上限</li>
+        <li>加标浓度宜高、体积要小，<b>不应超过原试样体积的 1%</b>，否则需体积校正</li>
+        <li>合格率＜70% 时，对不合格者重测，并另增 <b>10%～20%</b> 试样，直到总合格率≥70%</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>质控图：三条线怎么判<small>13.2.3</small></h3>
+  <figure>
+    <svg viewBox="0 0 1000 340" role="img" aria-label="准确度质控图：中心线、上下警告线、上下控制线">
+      <!-- 区域 -->
+      <rect x="90" y="40" width="800" height="60" fill="#f8e3dc" opacity=".5"/>
+      <rect x="90" y="100" width="800" height="50" fill="#fdf8e8" opacity=".8"/>
+      <rect x="90" y="150" width="800" height="60" fill="#e4efe6" opacity=".6"/>
+      <rect x="90" y="210" width="800" height="50" fill="#fdf8e8" opacity=".8"/>
+      <rect x="90" y="260" width="800" height="60" fill="#f8e3dc" opacity=".5"/>
+      <!-- 线 -->
+      <path d="M90,70 H890" stroke="#b4472f" stroke-width="1.4" stroke-dasharray="7 5"/>
+      <path d="M90,120 H890" stroke="#c8992f" stroke-width="1.4" stroke-dasharray="7 5"/>
+      <path d="M90,180 H890" stroke="#2f6f4f" stroke-width="2"/>
+      <path d="M90,240 H890" stroke="#c8992f" stroke-width="1.4" stroke-dasharray="7 5"/>
+      <path d="M90,290 H890" stroke="#b4472f" stroke-width="1.4" stroke-dasharray="7 5"/>
+      <!-- 标签 -->
+      <g class="s11 b">
+        <text x="900" y="74" fill="#b4472f">X＋3S 控制线</text>
+        <text x="900" y="124" fill="#a5801f">X＋2S 警告线</text>
+        <text x="900" y="184" fill="#2f6f4f">X 中心线</text>
+        <text x="900" y="244" fill="#a5801f">X－2S 警告线</text>
+        <text x="900" y="294" fill="#b4472f">X－3S 控制线</text>
+      </g>
+      <!-- 数据点 -->
+      <g>
+        <circle cx="150" cy="176" r="5" fill="#2f6f4f"/><circle cx="230" cy="168" r="5" fill="#2f6f4f"/>
+        <circle cx="310" cy="186" r="5" fill="#2f6f4f"/><circle cx="390" cy="162" r="5" fill="#2f6f4f"/>
+        <circle cx="470" cy="190" r="5" fill="#2f6f4f"/><circle cx="550" cy="158" r="5" fill="#2f6f4f"/>
+        <circle cx="630" cy="196" r="5" fill="#2f6f4f"/><circle cx="710" cy="132" r="6" fill="#c8992f"/>
+        <circle cx="790" cy="74" r="6" fill="#b4472f"/>
+        <path d="M150,176 L230,168 L310,186 L390,162 L470,190 L550,158 L630,196 L710,132 L790,74" fill="none" stroke="#9c9482" stroke-width="1.2" opacity=".7"/>
+      </g>
+      <!-- 判定说明 -->
+      <g class="s10">
+        <text x="100" y="232" fill="#5a5347">警告线与控制线之间：结果可接受，但有失控倾向，应予以注意</text>
+        <text x="100" y="106" fill="#6d2a19">控制线之外：分析失控，结果不可信 → 查原因、纠正后重测</text>
+      </g>
+    </svg>
+    <figcaption><b>图 15 准确度质控图。</b>以质控样保证值 X 为中心线、X±2S 为上下警告线、X±3S 为上下控制线（95% 置信水平）。点落在中心附近、警告线内＝正常；落在控制线外＝失控；落在警告线与控制线之间＝可接受但有失控倾向。<span class="src">13.2.3</span></figcaption>
+  </figure>
+
+  <h3>还要管的事：干扰与室间比对<small>13.2.5 / 13.3</small></h3>
+  <ul class="plain">
+    <li><b>停水、停电、停气</b>等凡影响检测质量的，<b>全部样品重新测定</b></li>
+    <li><b>仪器故障</b>可用相同等级、满足要求的备用仪器重测；无备用仪器则修复并<b>重新检定合格后重测</b></li>
+    <li>参加<b>实验室间比对和能力验证</b>活动，保证出具数据的可靠性和有效性</li>
+  </ul>
+
+  <h3>误差从哪来：SE ＞ PE ＞ AE<small>13.4</small></h3>
+  <p>规范把误差拆成三段，并且明确给了一个大小关系：<b>采样误差＞制样误差＞分析误差</b>。这句结论很反直觉——实验室里做得再准，也救不回“点没布对”。</p>
+  <figure>
+    <svg viewBox="0 0 1000 320" role="img" aria-label="土壤监测误差源分解：采样误差、制样误差、分析误差">
+      <rect x="40" y="30" width="400" height="50" rx="8" fill="#2f6f4f"/>
+      <text x="240" y="60" class="s14 b" fill="#fff" text-anchor="middle">采样误差 SE</text>
+      <rect x="450" y="30" width="230" height="50" rx="8" fill="#4f9a72"/>
+      <text x="565" y="60" class="s14 b" fill="#fff" text-anchor="middle">制样误差 PE</text>
+      <rect x="690" y="30" width="150" height="50" rx="8" fill="#a5c4ae"/>
+      <text x="765" y="60" class="s14 b" fill="#2f4a38" text-anchor="middle">分析误差 AE</text>
+      <text x="40" y="108" class="s11" fill="#77806f">TE = SE ＋ PE ＋ AE　　通常 SE ＞ PE ＞ AE</text>
+
+      <!-- 分支 -->
+      <path d="M240,80 V116" class="arrow-h"/>
+      <path d="M100,116 H380" class="arrow-h"/>
+      <path d="M100,116 V140 M240,116 V140 M380,116 V140" class="arrow-h"/>
+
+      <g>
+        <rect x="10" y="142" width="180" height="86" rx="8" class="frame"/>
+        <text x="24" y="164" class="s11 b">FE 基础误差</text>
+        <text x="24" y="184" class="s10" fill="#4a5347">土壤组成不均匀造成，</text>
+        <text x="24" y="200" class="s10" fill="#4a5347">不能消除，可靠研磨成</text>
+        <text x="24" y="216" class="s10" fill="#4a5347">小颗粒、混匀而减小</text>
+
+        <rect x="200" y="142" width="180" height="86" rx="8" class="frame"/>
+        <text x="214" y="164" class="s11 b">GE 分组和分割误差</text>
+        <text x="214" y="184" class="s10" fill="#4a5347">来自土壤分布不均匀，</text>
+        <text x="214" y="200" class="s10" fill="#4a5347">与组成、分组（监测单元）</text>
+        <text x="214" y="216" class="s10" fill="#4a5347">和分割（减少样品量）有关</text>
+
+        <rect x="390" y="142" width="200" height="86" rx="8" class="frame"/>
+        <text x="404" y="164" class="s11 b">CE1／CE2／CE3</text>
+        <text x="404" y="184" class="s10" fill="#4a5347">短距（随机、不连续）／</text>
+        <text x="404" y="200" class="s10" fill="#4a5347">长距（区域趋势、连续非随机）／</text>
+        <text x="404" y="216" class="s10" fill="#4a5347">期间（循环、季节性降水）</text>
+      </g>
+      <g>
+        <rect x="610" y="142" width="180" height="86" rx="8" class="frame"/>
+        <text x="624" y="164" class="s11 b">DE 增加分界误差</text>
+        <text x="624" y="184" class="s10" fill="#4a5347">来自样品体积边界形状规定</text>
+        <text x="624" y="200" class="s10" fill="#4a5347">不当；零维～三维，</text>
+        <text x="624" y="216" class="s10" fill="#4a5347">是理念上的误差</text>
+      </g>
+      <g>
+        <rect x="800" y="142" width="180" height="86" rx="8" class="frame"/>
+        <text x="814" y="164" class="s11 b">EE 增加抽样误差</text>
+        <text x="814" y="184" class="s10" fill="#4a5347">实际采样时不能正确抽样</text>
+        <text x="814" y="200" class="s10" fill="#4a5347">而产生，是实际的误差</text>
+      </g>
+      <!-- 底部公式 -->
+      <rect x="40" y="250" width="940" height="50" rx="8" fill="#f7f3e8" stroke="#ddd6c4"/>
+      <text x="60" y="272" class="s11" fill="#4a5347">CE ＝ CE1 ＋ CE2 ＋ CE3　；　CE ＝（FE＋GE）＋CE2＋CE3</text>
+      <text x="60" y="292" class="s11" fill="#4a5347">TE ＝（CE＋DE＋EE）＋PE＋AE ＝［（FE＋GE＋EC2＋EC3）＋DE＋EE］＋PE＋AE</text>
+    </svg>
+    <figcaption><b>图 16 误差源分解。</b>注意原文底部公式里写作 EC2、EC3，而正文定义为 CE1、CE2、CE3 —— 属原文记号不一致，本页照录并在此标注。<span class="src">13.4.1 / 13.4.3</span></figcaption>
+  </figure>
+  <p style="font-size:14.5px;color:var(--ink-2)">测定不确定度：一般土壤监测不作要求，但如有必要仍需计算；来源包括称样、样品消化（或其他前处理）、样品稀释定容、稀释标准及标准与仪器响应的拟合直线，方法见 JJF 1059。<span class="src">13.5</span></p>
+</section>
+<section id="report">
+  <h2><span class="idx">报告</span>数怎么记、怎么算、怎么报、怎么判</h2>
+  <p class="lead">这一部分最容易被跳过去，但它决定了“同一个数，两种写法哪个算对”。规范给了四条硬规矩：<b>记录可追溯、修约按 GB 8170、有效数字有上限、低于检出限按 1/2 报</b>。</p>
+
+  <h3>记录：改错只能划横线<small>11.1</small></h3>
+  <div class="quote">分析记录一般要设计成记录本格式，页码、内容齐全，用碳素墨水笔填写详实，字迹要清楚，需要更正时，应在错误数据（文字）上划一横线，在其上方写上正确内容，并在所划横线上加盖修改者名章或者签字以示负责。<span class="src">11.1</span></div>
+  <p>记录也可以是活页（随分析报告流转、便于复核），或电子版本的输出物（打印件）及存有信息的磁盘、光盘等。记录测量数据要用法定计量单位，<b>只保留一位可疑数字</b>，有效数字位数根据计量器具精度及分析仪器示值确定，<b>不得随意增添或删除</b>。</p>
+
+  <h3>有效数字：三个、两个、一个<small>11.3</small></h3>
+  <div class="grid3">
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:26px;font-weight:800;color:var(--green);font-family:ui-monospace,Menlo,monospace">3 位</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">土壤样品测定<br>一般保留</div>
+    </div>
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:26px;font-weight:800;color:var(--warn);font-family:ui-monospace,Menlo,monospace">2 位</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">含量较低的<br>镉和汞</div>
+    </div>
+    <div class="card tight" style="text-align:center">
+      <div style="font-size:26px;font-weight:800;color:var(--earth);font-family:ui-monospace,Menlo,monospace">1 位</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">精密度数据<br>（数据很多时可取 2 位）</div>
+    </div>
+  </div>
+  <ul class="plain">
+    <li>平行样的测定结果用<b>平均数</b>表示；一组数据用 <b>Dixon 法、Grubbs 法</b>检验剔除离群值后以平均值报出</li>
+    <li>低于分析方法检出限的，以<b>“未检出”</b>报出，参加统计时按<b>二分之一最低检出限</b>计算</li>
+    <li>含量较低的项目要<b>注明检出限数值</b></li>
+    <li>表示分析结果的有效数字位数，<b>不可超过方法检出限的最低位数</b></li>
+    <li>采样、运输、储存、分析失误造成的离群数据<b>应剔除</b>；修约规则按 <b>GB 8170</b> 执行</li>
+  </ul>
+
+  <h3>报告里必须有的项<small>11.4</small></h3>
+  <p>规范列的是一张“清单”，不是建议——<b>缺一项就是不完整报告</b>。把它画成一张报告封面骨架更直观：</p>
+  <figure>
+    <svg viewBox="0 0 1000 480" role="img" aria-label="监测报告应包含的内容清单">
+      <rect x="60" y="20" width="420" height="440" rx="6" fill="#fffdf7" stroke="#c9c2b0" stroke-width="1.4"/>
+      <path d="M60,90 H480" stroke="#e0dacb"/>
+      <text x="270" y="52" class="s14 b" text-anchor="middle">监 测 报 告</text>
+      <text x="270" y="76" class="s10" text-anchor="middle" fill="#8a836f">报告名称 · 实验室名称 · 报告编号</text>
+      <text x="80" y="118" class="s11 b">一、基本信息</text>
+      <g class="s10" fill="#4a5347">
+        <text x="80" y="142">· 采样地点名称</text>
+        <text x="80" y="164">· 采样时间、分析时间</text>
+        <text x="80" y="186">· 采样（委托）者</text>
+        <text x="80" y="208">· 采样点示意图</text>
+      </g>
+      <text x="80" y="244" class="s11 b">二、方法与依据</text>
+      <g class="s10" fill="#4a5347">
+        <text x="80" y="268">· 检测方法</text>
+        <text x="80" y="290">· 监测依据</text>
+        <text x="80" y="312">· 评价标准</text>
+        <text x="80" y="334">· 监测仪器编号</text>
+      </g>
+      <text x="80" y="370" class="s11 b">三、数据与结论</text>
+      <g class="s10" fill="#4a5347">
+        <text x="80" y="394">· 监测数据</text>
+        <text x="80" y="416">· 检出限（未检出时需列出）</text>
+        <text x="80" y="438">· 单项评价 · 总体结论</text>
+      </g>
+      <text x="300" y="394" class="s10" fill="#4a5347">· 分析者</text>
+      <text x="300" y="416" class="s10" fill="#4a5347">· 编制／复核／审核／</text>
+      <text x="310" y="434" class="s10" fill="#4a5347">签发者及时间</text>
+
+      <!-- 右侧说明 -->
+      <g>
+        <text x="530" y="56" class="s13 b">两个容易漏的项</text>
+        <rect x="530" y="76" width="420" height="94" rx="8" fill="#f8e3dc" stroke="#e6b6a6"/>
+        <text x="548" y="100" class="s11 b" fill="#8a3a24">① 报告每页和总页数标识</text>
+        <text x="548" y="124" class="s10" fill="#6d2a19">少了它，报告抽页、换页都查不出来，</text>
+        <text x="548" y="144" class="s10" fill="#6d2a19">也就谈不上“完整性”。</text>
+
+        <rect x="530" y="186" width="420" height="110" rx="8" fill="#f8e3dc" stroke="#e6b6a6"/>
+        <text x="548" y="210" class="s11 b" fill="#8a3a24">② 未检出时必须列出检出限</text>
+        <text x="548" y="234" class="s10" fill="#6d2a19">“未检出”本身不是数，只有配上检出限</text>
+        <text x="548" y="254" class="s10" fill="#6d2a19">才有意义；统计时还要按 1/2 最低检出限</text>
+        <text x="548" y="274" class="s10" fill="#6d2a19">参与计算（11.3）。</text>
+
+        <rect x="530" y="312" width="420" height="120" rx="8" fill="#e4efe6" stroke="#8fbe9f"/>
+        <text x="548" y="336" class="s11 b" fill="#2f5c44">报告不是“写完就交”</text>
+        <text x="548" y="360" class="s10" fill="#3d5c4a">编制 → 复核 → 审核 → 签发，四级都要</text>
+        <text x="548" y="380" class="s10" fill="#3d5c4a">签名并落时间；分析者也要署名。</text>
+        <text x="548" y="404" class="s10" fill="#3d5c4a">这套签字链和 7.3 的样品交接单、</text>
+        <text x="548" y="424" class="s10" fill="#3d5c4a">11.1 的修改名章是同一套责任逻辑。</text>
+      </g>
+    </svg>
+    <figcaption><b>图 17 报告骨架。</b>左侧全部为 11.4 原文列举项，未增补；右侧两条是对“为什么必须有”的解释。<span class="src">11.4</span></figcaption>
+  </figure>
+
+  <h3>评价：五套算法，各有各的用处<small>12.1～12.4</small></h3>
+  <p>评价不是“算一个总分”，而是<b>看你想回答哪个问题</b>：单点超没超、整体比别的区域重不重、有没有人为累积、主要污染物是谁、以及综合起来属于哪一级。</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>指标</th><th>公式（原文）</th><th>回答什么问题</th></tr></thead>
+      <tbody>
+        <tr><td>土壤单项污染指数</td><td class="mono">实测值 ÷ 质量标准</td><td>这一项超没超、超多少</td></tr>
+        <tr><td>土壤污染累积指数</td><td class="mono">实测值 ÷ 背景值</td><td>比本底累积了多少（人为影响）</td></tr>
+        <tr><td>土壤污染物分担率（%）</td><td class="mono">（某项污染指数 ÷ 各项污染指数之和）× 100%</td><td>主要污染物是谁，按大小排序</td></tr>
+        <tr><td>土壤污染超标倍数</td><td class="mono">（实测值 － 质量标准）÷ 质量标准</td><td>超了几倍</td></tr>
+        <tr><td>土壤污染样本超标率（%）</td><td class="mono">（超标样本总数 ÷ 监测样本总数）× 100%</td><td>一片区域里有多少点超标</td></tr>
+        <tr><td>内梅罗污染指数 P<sub>N</sub></td><td class="mono">｛［(P<sub>I</sub>均)² ＋ (P<sub>I</sub>最大)²］÷ 2｝<sup>1/2</sup></td><td>综合各污染物，且突出高浓度那一项</td></tr>
+        <tr><td>综合污染指数 CPI</td><td class="mono">见 12.4（含 RPE、DD<sub>MB</sub>、DD<sub>SB</sub>）</td><td>把背景值、标准尺度、价态效应一起纳入</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>内梅罗指数为什么“偏心”：</strong>公式里除了平均值，还单独放了<b>最大单项污染指数</b>的平方，所以只要有一项特别高，整体指数就被拉上去。原文的说法是“同时突出了高浓度污染物对土壤环境质量的影响”。</div>
+
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="内梅罗污染指数五级分级">
+      <g>
+        <rect x="40" y="70" width="168" height="56" fill="#4f9a72"/>
+        <rect x="208" y="70" width="72" height="56" fill="#a9c46a"/>
+        <rect x="280" y="70" width="240" height="56" fill="#e0b03c"/>
+        <rect x="520" y="70" width="240" height="56" fill="#d1783c"/>
+        <rect x="760" y="70" width="200" height="56" fill="#b4472f"/>
+      </g>
+      <g class="s12 b" fill="#fff" text-anchor="middle">
+        <text x="124" y="104">清洁（安全）</text>
+        <text x="244" y="104" style="font-size:11px">尚清洁</text>
+        <text x="400" y="104">轻度污染</text>
+        <text x="640" y="104">中度污染</text>
+        <text x="860" y="104">重污染</text>
+      </g>
+      <g class="s11 b" fill="#4a5347" text-anchor="middle">
+        <text x="124" y="56">P&#8203;N ≤ 0.7</text>
+        <text x="244" y="56">0.7＜P&#8203;N≤1.0</text>
+        <text x="400" y="56">1.0＜P&#8203;N≤2.0</text>
+        <text x="640" y="56">2.0＜P&#8203;N≤3.0</text>
+        <text x="860" y="56">P&#8203;N＞3.0</text>
+      </g>
+      <g class="s10" fill="#8a836f" text-anchor="middle">
+        <text x="124" y="146">Ⅰ级</text>
+        <text x="244" y="146">Ⅱ级（警戒限）</text>
+        <text x="400" y="146">Ⅲ级</text>
+        <text x="640" y="146">Ⅳ级</text>
+        <text x="860" y="146">Ⅴ级？</text>
+      </g>
+      <path d="M40,180 H960" stroke="#e0dacb"/>
+      <text x="40" y="208" class="s10" fill="#6d2a19">注：原文表 12-1 的等级列为 Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅳ，第五级同样写作“Ⅳ”，且对应“PN＞3.0 重污染”。</text>
+      <text x="40" y="228" class="s10" fill="#6d2a19">本页按指数区间照录，末级等级标“Ⅴ级？”以提示原文如此，未擅自改成 Ⅴ。</text>
+    </svg>
+    <figcaption><b>图 18 内梅罗污染指数分级。</b>五段区间与污染等级一一对应；最后一级的罗马数字在原文中重复为 Ⅳ。<span class="src">表 12-1</span></figcaption>
+  </figure>
+
+  <h3>背景值评价：x±2s 三条判断<small>12.3</small></h3>
+  <div class="grid3">
+    <div class="card tight" style="border-top:4px solid #3a6a8c">
+      <div style="font-size:14px;font-weight:700;color:#3a6a8c">x<sub>I</sub> ＜ x－2s</div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 0">该元素<b>缺乏</b>，或属于<b>低背景</b>土壤</p>
+    </div>
+    <div class="card tight" style="border-top:4px solid #2f6f4f">
+      <div style="font-size:14px;font-weight:700;color:#2f6f4f">x－2s ≤ x<sub>I</sub> ≤ x＋2s</div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 0">该元素含量<b>正常</b></p>
+    </div>
+    <div class="card tight" style="border-top:4px solid #b4472f">
+      <div style="font-size:14px;font-weight:700;color:#b4472f">x<sub>I</sub> ＞ x＋2s</div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 0">土壤已受该元素<b>污染</b>，或属于<b>高背景</b>土壤</p>
+    </div>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-2)">其中 x 为区域土壤环境背景值，用的是 <b>95% 置信度</b>范围（x±2s）。注意原文写的是“若土壤某元素监测值在 x±2s，则该元素含量正常”，并<b>未</b>写成“≤／≥”的闭区间；本页按原文语义呈现，边界值归属原文未作规定。</p>
+
+  <h3>综合污染指数：先看 X、Y 落在哪一格<small>12.4</small></h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>CPI</th><th>X（超过标准值的数目）</th><th>Y（超过背景值的数目）</th><th>评价</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>背景状态</td></tr>
+        <tr><td class="mono">0＜CPI＜1</td><td class="mono">0</td><td class="mono">≥1</td><td>未污染状态，数值大小表示偏离背景值相对程度</td></tr>
+        <tr><td class="mono">≥1</td><td class="mono">≥1</td><td class="mono">≥1</td><td>污染状态，数值越大表示污染程度相对越严重</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-2)">CPI 由四个量算出来：相对污染当量 RPE、元素测定浓度偏离背景值的程度 DD<sub>MB</sub>、土壤标准偏离背景值的程度 DD<sub>SB</sub>，以及用作标准元素的数目 Z；污染表征写作 <span class="mono">CPI（X，a、b、c…，N）</span>，其中 a、b、c 是超标污染元素名称，N 是测定元素数目。</p>
+</section>
+
+<section id="doubt">
+  <h2><span class="idx">存疑</span>原文自身对不上的地方，逐条标出来</h2>
+  <p class="lead">做图解最容易犯的错，是<b>替原文“修错”</b>——把 20 目改成 60 目、把 Ⅳ 改成 Ⅴ，看着通顺了，但那就不是原文了。下面这些地方本页一律<b>照录原文</b>，只在这里提示，请你拿纸质版核对后再决定怎么用。</p>
+
+  <div class="dispute"><span class="tag">不一致</span><b>8.3.2 的目数与孔径对不上。</b>8.3.2 写“过孔径 0.25mm（20 目）尼龙筛”，而 8.3.3 写“过孔径 0.25mm（60 目）筛”。同一孔径 0.25mm 在 8.3.2 中标为 20 目、在 8.3.3 中标为 60 目；8.2 又规定尼龙筛规格为 2～100 目。本页两处均按原文照录，未统一。</div>
+
+  <div class="dispute"><span class="tag">重复</span><b>表 12-1 的等级列出现两个“Ⅳ”。</b>五档区间依次为 Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅳ，最后一个（PN＞3.0，重污染）仍写作 Ⅳ。按惯例末级应为 Ⅴ，但原文如此，图 18 未改。</div>
+
+  <div class="dispute"><span class="tag">编号重复</span><b>“图 6-2”被用了两次。</b>6.1.5 之后有“图 6-2 土壤颜色三角表”，6.2.3.2 之后又有“图 6-2 混合土壤采样点布设示意图”；同一编号对应两张不同的图。</div>
+
+  <div class="dispute"><span class="tag">引用错位</span><b>13.2.2.2 说“加标回收率允许范围见表 13-2”。</b>但表 13-2 的实际标题是“土壤监测平行双样最大允许相对偏差”，含加标回收率列的是<b>表 13-1</b>。另外 13.2.1.3 又说“参考表 13-2 的规定”，与表 13-2 的标题相符。同一句指引指向了两张不同的表。</div>
+
+  <div class="dispute"><span class="tag">编号重复</span><b>13.4.3 出现两次。</b>第一次是“分析误差（AE）”，第二次是“总误差（TE）”，后者的编号应为 13.4.4 之类，原文未区分。</div>
+
+  <div class="dispute"><span class="tag">记号不一致</span><b>总误差公式写成 EC2、EC3。</b>13.4.3 的总误差展开式写作“TE=［（FE＋GE＋EC2＋EC3）＋DE＋EE］＋PE＋AE”，而 13.4.1 定义的记号是 CE1、CE2、CE3。图 16 底部照录了原式。</div>
+
+  <div class="dispute"><span class="tag">表注归属不明</span><b>表 9-1 的“备注”列。</b>该列只有两处文字“采样瓶装满装实并密封”，从版面上无法确定各自对应哪一行；9.1 正文只笼统要求“样品要充满容器”。本页把这条要求写在正文说明里，没有硬塞进某一行。</div>
+
+  <div class="dispute"><span class="tag">表格结构</span><b>表 13-1 的列头是交叉的。</b>表头同时出现“精密度／准确度”与“室内相对标准偏差／室间相对标准偏差／加标回收率／室内相对误差／室间相对误差”，且数值列与监测项目、含量范围分行对应，抽取后极易串行。本页只保留规则性表述（20%、95%、10%～20%）与表 13-2 的可用数值，<b>未逐格转录表 13-1</b>。</div>
+
+  <div class="dispute"><span class="tag">用字</span><b>“梨底层（P 层）”。</b>6.1.5 正文与图 6-1 均写作“梨底层”，土壤学通行写法为“犁底层”。本页在正文引用时保留原字。</div>
+
+  <div class="dispute"><span class="tag">数值取整</span><b>t 值示例用了 2.23。</b>5.3.1 示例中自由度 10 处取 t=2.23，而附录 A 表中 95% 双尾、df=10 为 2.228；示例是取整后的值。另一处 2.069 与附录 A 的 df=23 一致。</div>
+
+  <div class="dispute"><span class="tag">文字重复</span><b>6.2.2 布点段落有重复表述。</b>同一段里先写“灌溉水污染监测单元、农用固体废物污染型……采用均匀布点”，紧接着又写“灌溉水污染监测单元采用按水流方向带状布点，采样点自纳污口起由密渐疏”，灌溉水污染型同时被分到“均匀”和“带状”两种布法。图 4 按后一句（带状）呈现。</div>
+
+  <div class="note"><strong>另外两点属于“原文没写”，不是“原文写错”：</strong>① 6.1.5 说“一般每个剖面采集 A、B、C 三层土样”，但没有规定每层的具体厚度，只对特殊土类给了深度；② 表 4-1 的“监测频次”列是合并单元格，选测项目里“每 3 年监测一次”与“农田在夏收或秋收后采样”同属一格，具体哪个项目对应哪一档，原文未逐项拆开。</div>
+</section>
+
+<section id="toc">
+  <h2><span class="idx">速查</span>按章找条款</h2>
+  <div class="toc">
+    <a href="#flow"><span>1</span>范围 · 四类监测类型</a>
+    <a href="#point"><span>5.1</span>“随机”和“等量”原则</a>
+    <a href="#point"><span>5.2</span>简单随机／分块随机／系统随机</a>
+    <a href="#unit"><span>5.3</span>基础样品数量的两种算法</a>
+    <a href="#unit"><span>5.4</span>布点数量与 3 个点下限</a>
+    <a href="#point"><span>6.2.2</span>按污染途径布点</a>
+    <a href="#point"><span>6.2.3.2</span>四种混合样布点法</a>
+    <a href="#depth"><span>6.1.5</span>剖面规格与 A/B/C 层</a>
+    <a href="#depth"><span>6.3</span>建设项目：柱状样与三类深度法</a>
+    <a href="#depth"><span>6.4</span>城市土壤两层采样</a>
+    <a href="#depth"><span>6.5</span>污染事故三种形态</a>
+    <a href="#flow-s"><span>7</span>样品流转三道关</a>
+    <a href="#prep"><span>8</span>风干／粗磨／细磨／分装</a>
+    <a href="#keep"><span>9</span>保存温度、时间与样品库</a>
+    <a href="#freq"><span>4.5</span>监测项目与频次</a>
+    <a href="#qc"><span>13</span>平行样、加标回收、质控图、误差源</a>
+    <a href="#report"><span>11</span>记录、修约、有效数字、报告</a>
+    <a href="#report"><span>12</span>污染指数与内梅罗分级</a>
+    <a href="#doubt"><span>—</span>原文不一致处汇总</a>
+  </div>
+</section>
+
+<footer>
+  <p><b>资料说明：</b>本页依据《土壤环境监测技术规范》HJ/T 166-2004（2004-12-09 发布，2004-12-09 实施，国家环境保护总局发布）PDF 文本绘制。所有条款号、数值、单位、标准编号均取自原文；原文未作规定的内容一律未补，原文前后不一致处集中列在“存疑”一节，未作修改。</p>
+  <p><b>边界提示：</b>本页是学习与沟通用的图解，不能替代标准正文。涉及具体项目的判定、仲裁与出报告，请以中国环境出版社出版的标准文本为准——原文电子版开篇也写明：“本电子版内容如与中国环境出版社出版的标准文本有出入，以中国环境出版社出版的文本为准。”</p>
+  <p>单文件离线页面 · 无外部依赖 · 全部图形为内联 SVG</p>
+</footer>
+
+</div>
+<style>
+.env-contact-card{margin:34px auto 0;max-width:1080px;padding:18px 22px 20px;border-top:1px solid #d9d6cd;background:#f7f5ef;color:#3c3a34;font:12px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;text-align:left}
+.env-contact-card b{display:block;margin-bottom:5px;font-size:13px;color:#0f5c63}
+.env-contact-card a{color:#b4552e;text-decoration:none;border-bottom:1px solid rgba(180,85,46,.3)}
+.env-contact-card .env-contact-svc{display:block;margin-top:6px;font-size:11px;color:#6b675e}
+@media print{.env-contact-card{margin-top:16px;padding:9px 0 0;background:none;border-top:1px solid #999;font-size:10px}.env-contact-card a{color:#000;border:0}}
+</style>
+<div class="env-contact-card" role="contentinfo"><b>宋经理（宋工）</b>电话 / 微信：<a href="tel:15538889258">155 3888 9258</a>　邮箱：<a href="mailto:jinghao.song@gmail.com">jinghao.song@gmail.com</a>　地址：河南郑州<span class="env-contact-svc">实验室设计与 CMA 资质申请陪跑 · 人员培训 · 体系文件落地</span></div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>

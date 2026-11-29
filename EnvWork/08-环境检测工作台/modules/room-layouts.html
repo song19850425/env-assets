@@ -1,0 +1,546 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验室各房间间内平面布置</title>
+<style>
+:root{
+  --paper:#F6F4EF; --ink:#15181A; --ink2:#3E464B; --ink3:#7C848A;
+  --rule:#CFCCC1; --seal:#B7342C; --blue:#2E5C8A; --green:#2F6B45; --red:#A83B31;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+header{border-bottom:2px solid var(--ink);margin-top:34px;padding-bottom:12px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--seal)}
+h1{font-family:var(--serif);font-size:33px;margin:8px 0 4px;line-height:1.3}
+.sub{font-size:13px;color:var(--ink3);max-width:860px}
+h2{font-family:var(--serif);font-size:21px;margin:32px 0 8px}
+h2 span{font-size:11px;letter-spacing:.16em;color:var(--seal);display:block;font-family:var(--sans);margin-bottom:4px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:#fff;margin-top:10px}
+.rules div{padding:14px 16px;border-right:1px solid var(--rule)}
+.rules div:last-child{border-right:0}
+.rules b{font-family:var(--serif);font-size:14.5px;display:block;margin-bottom:4px}
+.rules p{margin:0;font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--rule);padding:14px 14px 12px}
+.card h3{font-family:var(--serif);font-size:15.5px;margin:0 0 6px;font-weight:600}
+.card .fig svg{display:block;width:100%;height:auto}
+.card p{margin:9px 0 0;font-size:11.8px;color:var(--ink2);border-top:1px dashed var(--rule);padding-top:8px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:12px}
+.legend div{display:flex;align-items:center;gap:6px}
+.lg{width:16px;height:12px;border:1px solid #3E464B;display:inline-block}
+footer{margin:40px 0 56px;border-top:1px dashed var(--rule);padding-top:12px;font-size:11.5px;color:var(--ink3);display:flex;gap:18px;flex-wrap:wrap}
+footer span:last-child{margin-left:auto}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.rules div{border-right:0;border-bottom:1px solid var(--rule)}}
+@media print{.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">环境监测实验室 · 间内布置</div>
+  <h1>实验室各房间的平面布置</h1>
+  <p class="sub">十六间房，一间一张小平面：门开在哪、设备靠哪面墙、柜子怎么分、通道留多宽、哪两样东西绝不能挨在一起。与总平面图配套看：总图定房间之间的位置，这一页定房间里面的位置。</p>
+</header>
+
+<h2><span>通用四条</span>每间房都成立，先记住这四条</h2>
+<div class="rules">
+  <div><b>门与门不对开</b><p>两间房的门不要正对，尤其污染间与洁净间；错开半个开间，或加过渡小间。</p></div>
+  <div><b>墙不共用风路</b><p>酸雾、溶剂、粉尘三条排风各自独立；共用一根支管，等于把污染送到隔壁。</p></div>
+  <div><b>柜前留净空</b><p>柜门全开不撞人：普通柜 0.8 m，通风柜与试剂柜 1.0 m，仪器后侧检修 0.8 m。</p></div>
+  <div><b>一物一线到底</b><p>器皿、刷子、抹布、晾干位按支线专用；混用一次，前面所有隔离都白做。</p></div>
+</div>
+
+<h2><span>十六张间内平面</span>按总平面顺序排列</h2>
+<div class="legend">
+  <div><span class="lg" style="background:#FCFAF5"></span>设备 / 操作台</div>
+  <div><span class="lg" style="background:#EFECE4"></span>柜体</div>
+  <div><span class="lg" style="border-color:#A83B31;background:#fff"></span>上锁 / 独立区</div>
+  <div><span class="lg" style="background:#FBEFEC;border-color:#A83B31"></span>废物</div>
+  <div><span class="lg" style="background:#E8EEEA;border-color:#2F6B45"></span>排风 / 净化</div>
+  <div><span class="lg" style="background:#E9E5DA"></span>通道</div>
+  <div><span style="color:#2E5C8A">虚线箭头＝物流方向</span></div>
+  <div><span style="color:#A83B31">红点＝温控点　红字＝禁止/隔离</span></div>
+</div>
+
+<div class="grid">
+<article class="card"><h3>01 收样验收室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="83" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="66" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">开箱台</text>
+  <text x="66" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">（外包装区）</text>
+  <rect x="118" y="40" width="88" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="162" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">核验台</text>
+  <text x="162" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">样品核对</text>
+  <rect x="217" y="40" width="88" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="261" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">登记台</text>
+  <text x="261" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">编号·封志</text>
+  <rect x="321" y="40" width="73" height="78" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="357" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">交接</text>
+  <text x="357" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">暂存架</text>
+  <rect x="24" y="149" width="94" height="73" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="71" y="182" text-anchor="middle" font-size="9.5" fill="#15181A">异常样品隔离柜</text>
+  <text x="71" y="196" text-anchor="middle" font-size="9.5" fill="#15181A">（上锁）</text>
+  <rect x="134" y="149" width="140" height="73" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="204" y="182" text-anchor="middle" font-size="9.5" fill="#15181A">通道</text>
+  <text x="204" y="196" text-anchor="middle" font-size="9.5" fill="#15181A">单向 3 段</text>
+  <rect x="290" y="149" width="104" height="73" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="342" y="182" text-anchor="middle" font-size="9.5" fill="#15181A">样品转出</text>
+  <text x="342" y="196" text-anchor="middle" font-size="9.5" fill="#15181A">至保存室</text>
+  <path d="M110,79 L118,79" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M209,79 L217,79" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M308,79 L321,79" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M336,121 L336,149" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">脏箱止步于此：开箱点与洁净台区物理分开</text>
+  <rect x="61" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M61,274 L61,254" stroke="#3E464B" stroke-width="1"/><text x="76" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>外包装 → 核验 → 登记 三段单向；异常样品柜上锁、单独交接，脏箱不进洁净台区。</p></article><article class="card"><h3>02 样品保存室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="166" height="62" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="108" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">常规水样柜 · 4–8℃</text>
+  <rect x="212" y="40" width="172" height="62" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="297" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">土壤/沉积物柜 · 避光</text>
+  <rect x="24" y="128" width="166" height="62" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="108" y="163" text-anchor="middle" font-size="9.5" fill="#15181A">固废及高污染柜 · 二次密闭</text>
+  <rect x="206" y="128" width="187" height="62" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="300" y="163" text-anchor="middle" font-size="9.5" fill="#15181A">VOC 低背景柜（独立小间）</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">取放通道 ≥0.8 m ｜ 温度记录点 T1 室内 · T2 / T3 冷藏</text>
+  <path d="M326,108 L326,123" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <rect x="264" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M264,274 L264,254" stroke="#3E464B" stroke-width="1"/><text x="279" y="296" text-anchor="middle" font-size="8" fill="#3E464B">独立门</text> <text x="14" y="7" font-size="8.6" fill="#A83B31">四柜之间不共用取放口；高污染柜不得与低浓度样同柜</text>
+  <rect x="76" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M76,274 L76,254" stroke="#3E464B" stroke-width="1"/><text x="92" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>四柜分四种样品，各有温控与独立取放；VOC 低背景柜单独成间、单独开门。</p></article><article class="card"><h3>03 固体制备室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="94" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="71" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">摊样台</text>
+  <text x="71" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">（垫纸·单样）</text>
+  <rect x="128" y="40" width="88" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="173" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">研磨</text>
+  <text x="173" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">球磨/盘磨</text>
+  <rect x="227" y="40" width="88" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="271" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">筛分</text>
+  <text x="271" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">套筛</text>
+  <rect x="321" y="40" width="73" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="357" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">缩分</text>
+  <text x="357" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">分样</text>
+  <rect x="24" y="128" width="187" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="118" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">制样台（样样清场）</text>
+  <rect x="222" y="128" width="88" height="68" fill="#E8EEEA" stroke="#2F6B45" stroke-width="1.0"/>
+  <text x="266" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">局部集尘口</text>
+  <rect x="321" y="128" width="73" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="357" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">样品暂存</text>
+  <path d="M115,74 L128,74" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M217,74 L227,74" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M316,74 L321,74" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">尘排独立 · 不与天平间、仪器室共用风路</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">VOC 原样不得进入本室</text>
+  <rect x="56" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M56,274 L56,254" stroke="#3E464B" stroke-width="1"/><text x="71" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>摊样、研磨、筛分、缩分一条线；尘排独立，VOC 原样不进本室。</p></article><article class="card"><h3>04 无机前处理室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="120" height="78" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="84" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">通风柜 ①</text>
+  <text x="84" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">酸消解</text>
+  <rect x="149" y="40" width="114" height="78" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="206" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">通风柜 ②</text>
+  <text x="206" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">酸消解/微波</text>
+  <rect x="274" y="40" width="120" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="334" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">电热板</text>
+  <text x="334" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">石墨消解</text>
+  <rect x="24" y="128" width="104" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="76" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">冷却/定容台</text>
+  <rect x="136" y="128" width="88" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="180" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">超纯水</text>
+  <rect x="232" y="128" width="83" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="274" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">器皿（酸专用）</text>
+  <rect x="323" y="128" width="70" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="359" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">废酸桶</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">酸排独立 · 与固体制备室实体墙分隔</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">酸雾不得排向仪器进气与天平间</text>
+  <rect x="61" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M61,274 L61,254" stroke="#3E464B" stroke-width="1"/><text x="76" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>两台通风柜担酸消解；酸雾走独立排风，与制样室实体墙分隔。</p></article><article class="card"><h3>05 有机前处理室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="125" height="83" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="87" y="78" text-anchor="middle" font-size="9.5" fill="#15181A">通风柜</text>
+  <text x="87" y="92" text-anchor="middle" font-size="9.5" fill="#15181A">萃取</text>
+  <rect x="154" y="40" width="94" height="83" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="201" y="78" text-anchor="middle" font-size="9.5" fill="#15181A">浓缩</text>
+  <text x="201" y="92" text-anchor="middle" font-size="9.5" fill="#15181A">旋蒸/氮吹</text>
+  <rect x="253" y="40" width="83" height="83" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="295" y="78" text-anchor="middle" font-size="9.5" fill="#15181A">净化</text>
+  <text x="295" y="92" text-anchor="middle" font-size="9.5" fill="#15181A">SPE/柱</text>
+  <rect x="342" y="40" width="52" height="83" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="368" y="85" text-anchor="middle" font-size="9.5" fill="#15181A">溶剂柜</text>
+  <rect x="24" y="134" width="83" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="66" y="171" text-anchor="middle" font-size="9.5" fill="#15181A">废液（密闭）</text>
+  <rect x="113" y="134" width="146" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="186" y="164" text-anchor="middle" font-size="9.5" fill="#15181A">VOC 专线小间</text>
+  <text x="186" y="178" text-anchor="middle" font-size="9.5" fill="#15181A">独立门·低背景</text>
+  <rect x="264" y="134" width="130" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="329" y="171" text-anchor="middle" font-size="9.5" fill="#15181A">前处理台/器皿</text>
+  <rect x="180" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M180,274 L180,254" stroke="#3E464B" stroke-width="1"/><text x="196" y="296" text-anchor="middle" font-size="8" fill="#3E464B">小间门</text> <text x="14" y="7" font-size="8.6" fill="#A83B31">高浓度标液、清洗剂、正己烷 不进低背景小间</text>
+  <rect x="56" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M56,274 L56,254" stroke="#3E464B" stroke-width="1"/><text x="71" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>萃取、浓缩、净化三区；VOC 专线单独成小间，高浓度标液与溶剂禁入。</p></article><article class="card"><h3>06 常规理化室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="94" height="62" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="71" y="68" text-anchor="middle" font-size="9.5" fill="#15181A">天平间</text>
+  <text x="71" y="82" text-anchor="middle" font-size="9.5" fill="#15181A">独立·避振</text>
+  <rect x="123" y="40" width="114" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="180" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">湿化学台</text>
+  <rect x="243" y="40" width="83" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="284" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">加热/消解</text>
+  <rect x="331" y="40" width="62" height="62" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="362" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">器皿</text>
+  <rect x="24" y="113" width="109" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="79" y="150" text-anchor="middle" font-size="9.5" fill="#15181A">分光光度计</text>
+  <rect x="139" y="113" width="88" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="183" y="150" text-anchor="middle" font-size="9.5" fill="#15181A">pH/电导/电极</text>
+  <rect x="232" y="113" width="78" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="271" y="150" text-anchor="middle" font-size="9.5" fill="#15181A">滴定台</text>
+  <rect x="316" y="113" width="78" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="355" y="143" text-anchor="middle" font-size="9.5" fill="#15181A">纯水</text>
+  <text x="355" y="157" text-anchor="middle" font-size="9.5" fill="#15181A">清洗池</text>
+  <rect x="24" y="196" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="218" text-anchor="middle" font-size="9.5" fill="#15181A">天平间远离门窗、空调直吹与振动源</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">天平不放走道边；称量前清场、关门</text>
+  <rect x="66" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M66,274 L66,254" stroke="#3E464B" stroke-width="1"/><text x="82" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>天平单独成间并避振避风；湿化学台、加热、分光、电极各就各位。</p></article><article class="card"><h3>07 无机仪器室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="114" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="82" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">ICP-MS</text>
+  <rect x="149" y="40" width="114" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="206" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">ICP-OES</text>
+  <rect x="274" y="40" width="120" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="334" y="76" text-anchor="middle" font-size="9.5" fill="#15181A">自动进样</text>
+  <text x="334" y="90" text-anchor="middle" font-size="9.5" fill="#15181A">与前室</text>
+  <rect x="24" y="128" width="83" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="66" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">冷却循环水</text>
+  <rect x="113" y="128" width="94" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="160" y="159" text-anchor="middle" font-size="9.5" fill="#15181A">载气瓶架</text>
+  <text x="160" y="173" text-anchor="middle" font-size="9.5" fill="#15181A">固定</text>
+  <rect x="212" y="128" width="94" height="68" fill="#E8EEEA" stroke="#2F6B45" stroke-width="1.0"/>
+  <text x="258" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">排风口</text>
+  <rect x="310" y="128" width="83" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="352" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">器皿/废液</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">仪器后侧检修通道 ≥0.8 m · 排气背离操作面</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">本室不得与酸解、制样共用风路</text>
+  <rect x="71" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M71,274 L71,254" stroke="#3E464B" stroke-width="1"/><text x="87" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>ICP-MS 与 ICP-OES 并列，后侧留检修通道；冷却水、载气、排风各成一列。</p></article><article class="card"><h3>08 有机仪器室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="109" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="79" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">GC-MS ①</text>
+  <rect x="141" y="40" width="109" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="196" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">GC-MS ②</text>
+  <rect x="258" y="40" width="135" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="326" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">LC-MS</text>
+  <rect x="24" y="128" width="94" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="71" y="159" text-anchor="middle" font-size="9.5" fill="#15181A">真空泵</text>
+  <text x="71" y="173" text-anchor="middle" font-size="9.5" fill="#15181A">独立排气</text>
+  <rect x="128" y="128" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="173" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">气瓶架</text>
+  <rect x="227" y="128" width="83" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="269" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">色谱柱柜</text>
+  <rect x="321" y="128" width="73" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="357" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">废液（密闭）</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">单机单路供电与接地 · 泵油按周期更换登记</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">泵排气管不得排在室内</text>
+  <rect x="66" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M66,274 L66,254" stroke="#3E464B" stroke-width="1"/><text x="82" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>两台 GC-MS 与 LC-MS 分区；真空泵独立排气，泵油与废液不敞口。</p></article><article class="card"><h3>09 VOC 分析室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="120" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="84" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">吹扫捕集</text>
+  <rect x="154" y="40" width="114" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="212" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">热脱附</text>
+  <rect x="279" y="40" width="114" height="78" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="336" y="83" text-anchor="middle" font-size="9.5" fill="#15181A">GC-MS</text>
+  <rect x="24" y="128" width="99" height="68" fill="#E8EEEA" stroke="#2F6B45" stroke-width="1.0"/>
+  <text x="74" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">零空气/净化</text>
+  <rect x="134" y="128" width="88" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="178" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">标液小冰箱</text>
+  <rect x="232" y="128" width="88" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="277" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">器皿（专用）</text>
+  <rect x="331" y="128" width="62" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="362" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">废气/废液</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">溶剂、清洗剂、正己烷 禁入 · 本室器皿不外借</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">与萃取室物理隔离，不在同一条风路上</text>
+  <rect x="76" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M76,274 L76,254" stroke="#3E464B" stroke-width="1"/><text x="92" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>低背景独立区：吹扫捕集、热脱附、GC-MS 一线排开，进出只此一门。</p></article><article class="card"><h3>10 试剂库</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="69" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">易燃品柜</text>
+  <rect x="118" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="162" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">氧化性柜</text>
+  <rect x="212" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="256" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">酸柜</text>
+  <rect x="305" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="349" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">碱柜</text>
+  <rect x="24" y="123" width="120" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="84" y="154" text-anchor="middle" font-size="9.5" fill="#15181A">领用登记</text>
+  <text x="84" y="168" text-anchor="middle" font-size="9.5" fill="#15181A">称量台</text>
+  <rect x="149" y="123" width="109" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="204" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">余料回收</text>
+  <rect x="264" y="123" width="130" height="68" fill="#E8EEEA" stroke="#2F6B45" stroke-width="1.0"/>
+  <text x="329" y="154" text-anchor="middle" font-size="9.5" fill="#15181A">机械排风</text>
+  <text x="329" y="168" text-anchor="middle" font-size="9.5" fill="#15181A">事故通风</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">不相容清单上墙 · 柜前净空 ≥1.0 m</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">酸与碱、氧化剂与易燃品 不同柜、不同架</text>
+  <rect x="66" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M66,274 L66,254" stroke="#3E464B" stroke-width="1"/><text x="82" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>易燃、氧化、酸、碱四柜分置；领用、余料、失效三段闭环。</p></article><article class="card"><h3>11 标准物质室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="120" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="84" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">有证标物柜</text>
+  <text x="84" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">（上锁）</text>
+  <rect x="149" y="40" width="114" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="206" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">储备液冷藏</text>
+  <text x="206" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">2–8℃</text>
+  <rect x="269" y="40" width="125" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="331" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">工作液配制台</text>
+  <rect x="24" y="123" width="104" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="76" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">天平（独立小台）</text>
+  <rect x="134" y="123" width="99" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="183" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">分装/稀释</text>
+  <rect x="238" y="123" width="156" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="316" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">台账 · 有效期看板</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">三级不混柜：有证 → 储备液 → 工作液，逐级可溯</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">工作液当日配当日用，过期即废</text>
+  <rect x="82" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M82,274 L82,254" stroke="#3E464B" stroke-width="1"/><text x="97" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>有证标物、储备液、工作液三级分开；有证柜上锁，配制在独立称量台。</p></article><article class="card"><h3>12 耗材清洗室</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="114" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="82" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">无机痕量支线</text>
+  <text x="82" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">（酸洗）</text>
+  <rect x="149" y="40" width="114" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="206" y="71" text-anchor="middle" font-size="9.5" fill="#15181A">有机支线</text>
+  <text x="206" y="84" text-anchor="middle" font-size="9.5" fill="#15181A">（溶剂洗）</text>
+  <rect x="269" y="40" width="125" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="331" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">微生物支线（单独）</text>
+  <rect x="24" y="123" width="94" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="71" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">超声/刷洗</text>
+  <rect x="123" y="123" width="88" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="167" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">纯水终洗</text>
+  <rect x="222" y="123" width="94" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="269" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">晾干位（密闭）</text>
+  <rect x="321" y="123" width="73" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="357" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">放行登记</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">三支线不共用池、不共用刷、不共用晾干位</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">不合格重洗 → 追溯记录，不得直接上架</text>
+  <rect x="71" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M71,274 L71,254" stroke="#3E464B" stroke-width="1"/><text x="87" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>三条支线三种池、三种刷、三处晾干位；清洗放行才进净耗材库。</p></article><article class="card"><h3>13 净耗材库</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="69" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">玻璃器皿柜</text>
+  <rect x="118" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="162" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">塑料/采样瓶</text>
+  <rect x="212" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="256" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">滤膜柜</text>
+  <rect x="305" y="40" width="88" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="349" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">吸附管柜</text>
+  <rect x="24" y="123" width="109" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="79" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">密闭周转箱</text>
+  <rect x="139" y="123" width="94" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="186" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">发放/登记</text>
+  <rect x="238" y="123" width="156" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="316" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">待检（未放行）隔离区</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">合格 / 待检 分区标识 · 柜门常闭、离地存放</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">开箱取样在库外完成，粉末与纸屑不入柜</text>
+  <rect x="66" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M66,274 L66,254" stroke="#3E464B" stroke-width="1"/><text x="82" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>玻璃、塑料、滤膜、吸附管分柜密闭；合格与待检分区，未放行不上架。</p></article><article class="card"><h3>14 现场设备回收与设备库</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="73" height="62" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="61" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">暂放区</text>
+  <rect x="102" y="40" width="73" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="139" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">去污台</text>
+  <rect x="180" y="40" width="73" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="217" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">附件清洗</text>
+  <rect x="258" y="40" width="73" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="295" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">干燥位</text>
+  <rect x="336" y="40" width="57" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="365" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">核查台</text>
+  <rect x="24" y="128" width="114" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="82" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">设备库 · 合格</text>
+  <rect x="144" y="128" width="114" height="68" fill="#EFECE4" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="201" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">设备库 · 待核查</text>
+  <rect x="264" y="128" width="130" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="329" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">设备库 · 停用/待修</text>
+  <path d="M97,71 L102,71" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M175,71 L180,71" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M253,71 L258,71" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <path d="M331,71 L336,71" stroke="#2E5C8A" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arw2E5C8A)" fill="none"/>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">单向流程：不允许多余设备从库房倒回暂放区</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">出库前必查：外观、编号、校准状态、附件齐套</text>
+  <rect x="76" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M76,274 L76,254" stroke="#3E464B" stroke-width="1"/><text x="92" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>暂放 → 去污 → 清洗 → 干燥 → 核查 → 入库，单向不返流。</p></article><article class="card"><h3>15 废物暂存间</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="88" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="69" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">酸性废液柜</text>
+  <rect x="118" y="40" width="88" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="162" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">含氰废液柜</text>
+  <rect x="212" y="40" width="88" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="256" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">含重金属柜</text>
+  <rect x="305" y="40" width="88" height="68" fill="#FBEFEC" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="349" y="77" text-anchor="middle" font-size="9.5" fill="#15181A">有机溶剂柜</text>
+  <rect x="24" y="123" width="114" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="82" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">封闭转运区</text>
+  <rect x="144" y="123" width="109" height="68" fill="#F4F1E8" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="199" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">台账 / 联单</text>
+  <rect x="258" y="123" width="135" height="68" fill="#E8EEEA" stroke="#2F6B45" stroke-width="1.0"/>
+  <text x="326" y="161" text-anchor="middle" font-size="9.5" fill="#15181A">围堰 · 吸附材料</text>
+  <rect x="24" y="206" width="369" height="36" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="209" y="228" text-anchor="middle" font-size="9.5" fill="#15181A">四类分柜、加盖密闭 · 停留时间按危废管理要求控制</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">含氰与酸性严禁同柜；混合收集即失控</text>
+  <rect x="71" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M71,274 L71,254" stroke="#3E464B" stroke-width="1"/><text x="87" y="296" text-anchor="middle" font-size="8" fill="#3E464B">门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>酸、含氰、含重金属、有机溶剂四柜；只进不出，唯一出口对持证单位。</p></article><article class="card"><h3>16 微生物区</h3><div class="fig"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arw2E5C8A" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2E5C8A"/></marker>
+    <marker id="arwA83B31" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#A83B31"/></marker>
+    <marker id="arw2F6B45" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto"><path d="M0,0 L6.4,3 L0,6 z" fill="#2F6B45"/></marker>
+  </defs>
+  <rect x="14" y="14" width="390" height="260" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.4"/>
+  <rect x="24" y="40" width="94" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="71" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">准备/培养基</text>
+  <rect x="123" y="40" width="99" height="62" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="173" y="68" text-anchor="middle" font-size="9.5" fill="#15181A">无菌操作</text>
+  <text x="173" y="82" text-anchor="middle" font-size="9.5" fill="#15181A">（超净台）</text>
+  <rect x="227" y="40" width="88" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="271" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">培养箱</text>
+  <rect x="321" y="40" width="73" height="62" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="357" y="75" text-anchor="middle" font-size="9.5" fill="#15181A">观察/计数</text>
+  <rect x="24" y="128" width="94" height="68" fill="#FCFAF5" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="71" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">高压灭菌</text>
+  <rect x="123" y="128" width="99" height="68" fill="#FFFFFF" stroke="#A83B31" stroke-width="1.3"/>
+  <text x="173" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">去污灭菌空间</text>
+  <rect x="227" y="128" width="166" height="68" fill="#E9E5DA" stroke="#3E464B" stroke-width="1.0"/>
+  <text x="310" y="166" text-anchor="middle" font-size="9.5" fill="#15181A">独立走廊 · 单向进出</text>
+  <text x="14" y="7" font-size="8.6" fill="#A83B31">无菌室与培养区不共用走道；污物出门即入灭菌</text>
+  <rect x="66" y="271" width="31" height="8" fill="#F6F4EF"/><path d="M66,274 L66,254" stroke="#3E464B" stroke-width="1"/><text x="82" y="296" text-anchor="middle" font-size="8" fill="#3E464B">独立门</text>
+  <text x="404" y="288" text-anchor="end" font-size="7.6" fill="#7C848A">示意 · 非等比</text>
+</svg></div><p>准备、无菌、培养、观察四段；去污灭菌独立成间，走独立走廊。</p></article>
+</div>
+
+<footer>
+  <span>间内布置为示意，非比例施工图；开间尺寸、风量、换气次数、柜体材质与承重须按方法标准与工程设计确定</span>
+  <span>宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</span>
+</footer>
+</div>
+<style>
+.env-print-watermark{display:none}
+.env-print-foot{display:none}
+.env-print-btn{position:fixed;right:18px;bottom:18px;z-index:9000;padding:10px 17px;border:0;border-radius:999px;background:#0f5c63;color:#fff;font:12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.env-print-btn:hover{background:#0b4a50}
+@media print{
+  .env-contact-card{display:none!important}
+  .env-print-btn{display:none!important}
+  .env-print-watermark{display:grid!important;position:fixed;inset:0;z-index:9998;pointer-events:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6mm 0;color:#0f5c63;opacity:.16;font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .env-print-watermark span{display:flex;align-items:center;justify-content:center;transform:rotate(-26deg);white-space:nowrap}
+  .env-print-foot{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:5px 12px;border-top:1px solid #d8d5cc;background:#fff;color:#4a4a45;text-align:center;font:9px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:22px}
+}
+</style>
+<div class="env-print-watermark" aria-hidden="true"><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span><span>宋经理（宋工） · 155 3888 9258</span></div>
+<div class="env-print-foot" aria-hidden="true">宋经理（宋工） · 155 3888 9258 · jinghao.song@gmail.com · 河南郑州</div>
+<button type="button" class="env-print-btn" onclick="window.print()" aria-label="导出 PDF">导出 PDF</button>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
