@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060b">
+<title>空气质量时空格局分析 · 导航中枢</title>
+<meta name="description" content="聚合河南、山东、山西三省空气质量时空格局、县域监测站点与县区压力排名分析页面。">
+<link rel="canonical" href="https://song19850425.github.io/env-assets/air-quality/">
+<meta property="og:url" content="https://song19850425.github.io/env-assets/air-quality/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 28 9v14L16 29.5 4 23V9L16 2.5Z' fill='none' stroke='%232de2e6' stroke-width='1.5'/%3E%3Cpath d='M10 21 16 9l6 12M12.2 17h7.6' fill='none' stroke='%23e8f2ff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#04060b;
+    --line:rgba(126,163,224,.14);
+    --line-strong:rgba(126,163,224,.24);
+    --text:#e8f2ff;
+    --muted:#8296b3;
+    --dim:#5b6f8c;
+    --cyan:#2de2e6;
+    --magenta:#ff2e88;
+    --purple:#b06bff;
+    --mono:"Cascadia Mono","JetBrains Mono",Consolas,"SFMono-Regular","Menlo",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(45,226,230,.28);color:#fff}
+
+  /* ---------- background layers ---------- */
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(to right,rgba(120,170,255,.055) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(120,170,255,.055) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 95% 72% at 50% 0%,#000 8%,transparent 78%);
+    mask-image:radial-gradient(ellipse 95% 72% at 50% 0%,#000 8%,transparent 78%);
+  }
+  .bg-glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 10% -6%,rgba(45,226,230,.13),transparent 70%),
+      radial-gradient(720px 500px at 94% 4%,rgba(255,46,136,.10),transparent 72%),
+      radial-gradient(900px 620px at 50% 112%,rgba(176,107,255,.10),transparent 72%);
+  }
+  .scanlines{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(170,205,255,.04) 0px,rgba(170,205,255,.04) 1px,transparent 1px,transparent 3px);
+    opacity:.45;
+    animation:scanShift 14s linear infinite;
+  }
+  .beam{
+    position:fixed;left:0;right:0;top:0;height:190px;z-index:1;pointer-events:none;
+    background:linear-gradient(to bottom,transparent,rgba(45,226,230,.055),transparent);
+    animation:beamMove 19s linear infinite;
+  }
+  @keyframes scanShift{from{background-position-y:0}to{background-position-y:3px}}
+  @keyframes beamMove{0%{transform:translateY(-240px)}100%{transform:translateY(105vh)}}
+
+  body::before{
+    content:"";position:fixed;top:0;left:0;right:0;height:1px;z-index:5;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(45,226,230,.65),rgba(255,46,136,.45),transparent);
+    opacity:.7;
+  }
+
+  /* ---------- layout ---------- */
+  .page{position:relative;z-index:2}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:26px 0;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit}
+  .brand svg{flex:none;filter:drop-shadow(0 0 9px rgba(45,226,230,.35))}
+  .brand strong{display:block;font-size:15px;font-weight:650;letter-spacing:.08em;color:#eef6ff}
+  .brand small{display:block;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--dim)}
+  .topbar-meta{display:flex;align-items:center;gap:18px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 12px;border:1px solid rgba(45,226,230,.24);border-radius:999px;
+    background:rgba(45,226,230,.05);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#9fe9ec;white-space:nowrap;
+  }
+  .pill i{
+    width:6px;height:6px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);animation:pulse 2.6s ease-in-out infinite;
+  }
+  .pill-mini{display:none}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+  .range{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(46px,6.5vw,82px) 0 clamp(34px,4.5vw,50px)}
+  .kicker{
+    display:flex;align-items:center;gap:12px;margin-bottom:24px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:#7fe6ea;text-transform:uppercase;
+  }
+  .kicker::before{content:"";width:36px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+  h1{
+    font-size:clamp(38px,6.4vw,74px);line-height:1.07;font-weight:800;letter-spacing:.015em;
+    color:#f2f8ff;
+  }
+  h1 .grad{
+    display:inline-block;
+    background:linear-gradient(100deg,#2de2e6 0%,#8b7bff 46%,#ff2e88 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(45,226,230,.16));
+  }
+  .h1-note{
+    display:flex;align-items:center;gap:12px;margin-top:20px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--dim);
+  }
+  .h1-note span{color:#5d88a8}
+  .lead{
+    max-width:60ch;margin-top:26px;font-size:15.5px;line-height:1.95;color:var(--muted);
+  }
+  .lead b{color:#c8d8ea;font-weight:600}
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:38px;padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .stat{padding-right:46px;margin-right:46px;border-right:1px solid var(--line)}
+  .stat:last-child{padding-right:0;margin-right:0;border-right:0}
+  .stat .num{
+    display:block;font-family:var(--mono);font-size:27px;font-weight:600;letter-spacing:.04em;
+    color:#eaf6ff;line-height:1;
+  }
+  .stat .num.range-num{font-size:19px;letter-spacing:.01em;line-height:1.3}
+  .stat .lbl{display:block;margin-top:9px;font-size:11px;letter-spacing:.18em;color:var(--dim)}
+
+  /* ---------- section head ---------- */
+  .modules{margin-top:clamp(28px,3.6vw,42px)}
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px;
+  }
+  .section-head h2{font-size:20px;font-weight:650;letter-spacing:.04em;color:#eef6ff;display:flex;align-items:baseline;gap:12px}
+  .section-head h2 .mono{font-size:10px;font-weight:400;letter-spacing:.24em;color:var(--dim)}
+  .legend{display:flex;align-items:center;gap:20px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:6px;height:6px;border-radius:50%}
+  .legend .n{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .legend .lh i{background:var(--cyan);box-shadow:0 0 7px rgba(45,226,230,.8)}
+  .legend .ls i{background:var(--magenta);box-shadow:0 0 7px rgba(255,46,136,.8)}
+  .legend .lx i{background:var(--purple);box-shadow:0 0 7px rgba(176,107,255,.8)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    min-height:248px;padding:24px 24px 22px;
+    border:1px solid var(--line);border-radius:6px;
+    background:linear-gradient(165deg,rgba(15,23,38,.92),rgba(6,10,18,.96));
+    text-decoration:none;color:inherit;
+    transition:transform .38s cubic-bezier(.2,.7,.3,1),border-color .38s,box-shadow .38s;
+  }
+  .card.span-4{grid-column:span 4}
+  .card.span-2{grid-column:span 2}
+  .c-henan{--accent:#2de2e6;--accent-rgb:45,226,230}
+  .c-shandong{--accent:#ff2e88;--accent-rgb:255,46,136}
+  .c-shanxi{--accent:#b06bff;--accent-rgb:176,107,255}
+  .card.feature{min-height:300px}
+  .card::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    opacity:.28;transition:opacity .38s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(var(--accent-rgb),.5);
+    box-shadow:0 0 0 1px rgba(var(--accent-rgb),.28),0 26px 64px -32px rgba(var(--accent-rgb),.55);
+  }
+  .card:hover::after{opacity:.95}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .card-glow{
+    position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+    background:radial-gradient(420px 220px at 78% -4%,rgba(var(--accent-rgb),.14),transparent 70%);
+    transition:opacity .38s;
+  }
+  .card:hover .card-glow{opacity:1}
+  .card-content{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+
+  .card-top{display:flex;align-items:center;gap:9px;margin-bottom:24px;white-space:nowrap}
+  .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#64799a}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 9px;
+    border:1px solid rgba(var(--accent-rgb),.28);border-radius:2px;
+    background:rgba(var(--accent-rgb),.06);
+    font-size:10px;letter-spacing:.1em;color:var(--accent);
+  }
+  .chip::before{content:"";width:5px;height:5px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  .yr{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:#7c90ad}
+
+  .card-icon{width:25px;height:25px;margin-bottom:16px;color:var(--accent);filter:drop-shadow(0 0 9px rgba(var(--accent-rgb),.35))}
+
+  .card h3{
+    font-size:18.5px;line-height:1.5;font-weight:650;letter-spacing:.01em;color:#edf5ff;margin-bottom:9px;
+  }
+  .card.feature h3{font-size:clamp(22px,2.3vw,27px);line-height:1.38;max-width:15ch}
+  .card p{font-size:13px;line-height:1.8;color:var(--muted);max-width:44ch}
+  .card.feature p{font-size:13.5px;max-width:40ch}
+
+  .card-foot{
+    display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:24px;
+    font-size:12px;letter-spacing:.06em;color:#c6d8ec;
+  }
+  .card-foot svg{width:13px;height:13px;color:var(--accent);transition:transform .3s}
+  .card:hover .card-foot svg{transform:translateX(4px)}
+  .card-foot .mono{margin-left:auto;font-size:9px;letter-spacing:.18em;color:#4e6482}
+
+  /* feature decoration */
+  .deco{
+    position:absolute;right:-8px;bottom:-6px;width:52%;max-width:330px;z-index:0;
+    opacity:.5;pointer-events:none;
+  }
+  @media(max-width:720px){.deco{display:none}}
+
+  /* ---------- footer ---------- */
+  .footer{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-top:clamp(56px,7vw,84px);padding:24px 0 40px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#4e6482;
+  }
+  .footer span{display:inline-flex;align-items:center;gap:8px}
+  .footer i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+
+  /* ---------- entrance ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .kicker,.hero h1,.h1-note,.lead,.stats,.section-head,.footer{animation:rise .85s cubic-bezier(.2,.7,.3,1) both}
+  .hero h1{animation-delay:.06s}
+  .h1-note{animation-delay:.12s}
+  .lead{animation-delay:.18s}
+  .stats{animation-delay:.24s}
+  .section-head{animation-delay:.3s}
+  .card{animation:rise .75s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(.38s + var(--i) * .07s)}
+  .footer{animation-delay:.8s}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:960px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .card.span-4{grid-column:span 2}
+    .card.span-2{grid-column:span 1}
+    .stat{padding-right:32px;margin-right:32px}
+  }
+  @media(max-width:720px){
+    .topbar{padding:20px 0}
+    .range{display:none}
+    .hero{padding-top:48px}
+    .lead{font-size:14.5px}
+    .stat{width:50%;padding-right:0;margin-right:0;border-right:0;margin-bottom:22px}
+    .stat .num{font-size:24px}
+    .legend{gap:14px}
+  }
+  @media(max-width:620px){
+    .cards{grid-template-columns:1fr}
+    .card.span-4,.card.span-2{grid-column:span 1}
+    .card{min-height:auto;padding:22px}
+    .chip{font-size:9.5px}
+    .footer{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  @media(max-width:480px){
+    .brand small{display:none}
+    .brand strong{font-size:14px}
+    .pill{padding:6px 10px;font-size:9.5px;letter-spacing:.12em}
+    .pill-full{display:none}
+    .pill-mini{display:inline}
+    .kicker{font-size:9.5px;letter-spacing:.2em;line-height:1.8}
+    .h1-note{font-size:9px;letter-spacing:.16em;flex-wrap:wrap;line-height:1.8}
+    .stat{padding-right:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+
+  <div class="page">
+    <div class="wrap">
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="空气质量观测站 · 首页">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2de2e6"/><stop offset="1" stop-color="#ff2e88"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 2.5 28 9v14L16 29.5 4 23V9L16 2.5Z" stroke="url(#brandGrad)" stroke-width="1.4"/>
+            <path d="M10 21 16 9l6 12" stroke="#e8f2ff" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M12.2 17h7.6" stroke="#2de2e6" stroke-width="1.4"/>
+          </svg>
+          <span>
+            <strong>空气质量观测站</strong>
+            <small>AIR QUALITY OBSERVATORY</small>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="pill"><i></i><span class="pill-full">ALL SYSTEMS ONLINE</span><span class="pill-mini">ONLINE</span></span>
+          <span class="range">2021 — 2026</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="kicker">Air Quality Observatory // Data Visualization</p>
+          <h1>空气质量<br><span class="grad">时空格局分析</span></h1>
+          <p class="h1-note"><span>//</span> NAVIGATION HUB · HENAN / SHANDONG / SHANXI</p>
+          <p class="lead">
+            汇集<b>河南、山东、山西</b>三省空气质量分析视图，覆盖多年时空格局、县域监测站点分布与县区压力排名。选择一个模块，开始探索。
+          </p>
+          <div class="stats">
+            <div class="stat"><span class="num">05</span><span class="lbl">分析视图</span></div>
+            <div class="stat"><span class="num">03</span><span class="lbl">覆盖省份</span></div>
+            <div class="stat"><span class="num range-num">2021—2026</span><span class="lbl">数据跨度</span></div>
+            <div class="stat"><span class="num">5/5</span><span class="lbl">页面在线</span></div>
+          </div>
+        </section>
+
+        <section class="modules" aria-labelledby="modules-title">
+          <div class="section-head">
+            <h2 id="modules-title"><span class="mono">01 /</span> 分析模块</h2>
+            <div class="legend" aria-label="省份页面数量">
+              <span class="lh"><i></i>河南 <b class="n">03</b></span>
+              <span class="ls"><i></i>山东 <b class="n">01</b></span>
+              <span class="lx"><i></i>山西 <b class="n">01</b></span>
+            </div>
+          </div>
+
+          <div class="cards">
+
+            <a class="card feature span-4 c-henan" style="--i:0" href="./henan-overview-2021-2025.html">
+              <span class="card-glow" aria-hidden="true"></span>
+              <svg class="deco" viewBox="0 0 320 150" fill="none" aria-hidden="true">
+                <g stroke="rgba(45,226,230,.16)" stroke-width="1">
+                  <path d="M0 30h320M0 60h320M0 90h320M0 120h320"/>
+                  <path d="M40 0v150M80 0v150M120 0v150M160 0v150M200 0v150M240 0v150M280 0v150"/>
+                </g>
+                <path d="M10 112 50 96 90 104 130 72 170 84 210 52 250 62 300 30" stroke="#2de2e6" stroke-width="2"/>
+                <path d="M10 126 50 118 90 120 130 104 170 110 210 92 250 98 300 76" stroke="rgba(255,46,136,.65)" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <circle cx="300" cy="30" r="3.5" fill="#2de2e6"/>
+              </svg>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="idx">01</span>
+                  <span class="chip">河南 · HENAN</span>
+                  <span class="yr">2021—2025</span>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>
+                </svg>
+                <h3>空气质量时空格局与区域差异</h3>
+                <p>全省多年空气质量时空演变、区域差异与污染特征对比，呈现 2021—2025 年的变化脉络。</p>
+                <div class="card-foot">
+                  查看完整分析
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span class="mono">REPORT</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card span-2 c-henan" style="--i:1" href="./henan-stations-2025.html">
+              <span class="card-glow" aria-hidden="true"></span>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="idx">02</span>
+                  <span class="chip">河南 · HENAN</span>
+                  <span class="yr">2025</span>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <h3>县域监测站点分布</h3>
+                <p>县域监测站点的空间分布与覆盖情况，一图查看全省监测网络。</p>
+                <div class="card-foot">
+                  进入分析
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span class="mono">MAP</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card span-2 c-henan" style="--i:2" href="./henan-county-ranking-2026.html">
+              <span class="card-glow" aria-hidden="true"></span>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="idx">03</span>
+                  <span class="chip">河南 · HENAN</span>
+                  <span class="yr">2026 · 1—11月</span>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 20V12M12 20V5M19 20v-5"/><path d="M3 20h18"/>
+                </svg>
+                <h3>县区空气质量压力排名</h3>
+                <p>2026 年 1—11 月县区环境空气压力综合排名，定位压力高值区域。</p>
+                <div class="card-foot">
+                  进入分析
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span class="mono">RANK</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card span-2 c-shandong" style="--i:3" href="./shandong-overview-2021-2025.html">
+              <span class="card-glow" aria-hidden="true"></span>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="idx">04</span>
+                  <span class="chip">山东 · SHANDONG</span>
+                  <span class="yr">2021—2025</span>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>
+                </svg>
+                <h3>空气质量时空格局与区域差异</h3>
+                <p>山东省多年空气质量时空格局与区域差异分析。</p>
+                <div class="card-foot">
+                  进入分析
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span class="mono">REPORT</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card span-2 c-shanxi" style="--i:4" href="./shanxi-overview-2021-2025.html">
+              <span class="card-glow" aria-hidden="true"></span>
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="idx">05</span>
+                  <span class="chip">山西 · SHANXI</span>
+                  <span class="yr">2021—2025</span>
+                </div>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/>
+                </svg>
+                <h3>空气质量时空格局与区域差异</h3>
+                <p>山西省多年空气质量时空格局与区域差异分析。</p>
+                <div class="card-foot">
+                  进入分析
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span class="mono">REPORT</span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span><i></i>AIR QUALITY OBSERVATORY · NAVIGATION</span>
+        <span>5 MODULES / 3 PROVINCES / 2021—2026</span>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
